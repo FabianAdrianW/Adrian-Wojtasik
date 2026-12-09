@@ -44,19 +44,17 @@ def hero(kick, h1, lead=None, page=False):
 
 def row(rid, title, body):
     return f'''
-  <li class="row" id="{rid}">
-   <h2><button type="button" aria-expanded="false" aria-controls="p-{rid}"><span class="t">{title}</span><span class="pm" aria-hidden="true"></span></button></h2>
-   <div class="panel" id="p-{rid}" role="region"><div class="pin"><div class="body">{body}
-   </div></div></div>
-  </li>'''
+  <li class="w-item" id="{rid}"><button class="w-t" type="button" aria-haspopup="dialog">{title}</button>
+   <div class="w-src" hidden>{body}
+   </div></li>'''
 
 def link(href, title, ext=False):
     rel = ' rel="noopener"' if ext else ""
     return f'''
-  <li class="row lnk"><a href="{href}"{rel}><span class="t">{title}</span><span class="ar" aria-hidden="true">↗</span></a></li>'''
+  <li class="w-item lnk"><a class="w-t" href="{href}"{rel}>{title}</a></li>'''
 
 def rows(*items):
-    return '\n<section class="idx">\n <ol class="rows">' + "".join(items) + '\n </ol>\n</section>'
+    return '\n<section class="wheel" aria-label="Spis treści">\n <div class="stage">\n <ol class="w-list">' + "".join(items) + '\n </ol>\n </div>\n</section>'
 
 def big(t): return f'\n    <p class="big">{t}</p>'
 def more(href, t): return f'\n    <a class="more" href="{href}">{t} {ARR}</a>'
@@ -135,6 +133,10 @@ FOOT = f'''
   <!-- TODO: NIP, forma działalności, polityka prywatności -->
   <p class="fine">Adrian Fabian Wojtasik · Nadolice Wielkie · © 2026</p>
 </footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
+  <div class="sh-top"><p class="sh-t" id="sheet-t"></p><button class="sh-x" type="button">Zamknij</button></div>
+  <div class="sh-in" id="sheet-in"></div>
+</div>
 <div class="shot" id="shot" aria-hidden="true"><img alt=""></div>
 <script src="indeks.js" defer></script>{{EXTRA_JS}}
 </body>

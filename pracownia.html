@@ -50,15 +50,15 @@
   </div>
   <p class="fine">Znaki dobiera model AI. Nie wpisuj danych osobowych. Kolejność kresek: <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (CC BY-SA 3.0).</p>
 </section>
-<section class="idx">
- <ol class="rows">
-  <li class="row lnk"><a href="strony.html"><span class="t">Strony internetowe</span><span class="ar" aria-hidden="true">↗</span></a></li>
-  <li class="row lnk"><a href="aplikacje.html"><span class="t">Aplikacje i programy</span><span class="ar" aria-hidden="true">↗</span></a></li>
-  <li class="row lnk"><a href="automatyzacje.html"><span class="t">Automatyzacje</span><span class="ar" aria-hidden="true">↗</span></a></li>
-  <li class="row lnk"><a href="realizacje.html"><span class="t">Realizacje</span><span class="ar" aria-hidden="true">↗</span></a></li>
-  <li class="row" id="kontakt">
-   <h2><button type="button" aria-expanded="false" aria-controls="p-kontakt"><span class="t">Kontakt</span><span class="pm" aria-hidden="true"></span></button></h2>
-   <div class="panel" id="p-kontakt" role="region"><div class="pin"><div class="body">
+<section class="wheel" aria-label="Spis treści">
+ <div class="stage">
+ <ol class="w-list">
+  <li class="w-item lnk"><a class="w-t" href="strony.html">Strony internetowe</a></li>
+  <li class="w-item lnk"><a class="w-t" href="aplikacje.html">Aplikacje i programy</a></li>
+  <li class="w-item lnk"><a class="w-t" href="automatyzacje.html">Automatyzacje</a></li>
+  <li class="w-item lnk"><a class="w-t" href="realizacje.html">Realizacje</a></li>
+  <li class="w-item" id="kontakt"><button class="w-t" type="button" aria-haspopup="dialog">Kontakt</button>
+   <div class="w-src" hidden>
     <p class="big">Opisz, czego potrzebujesz. Odpowiem z wyceną, zwykle tego samego dnia.</p>
     <div class="contact">
      <div class="ch-list">
@@ -75,9 +75,9 @@
       <p class="fnote" id="form-status" role="status" aria-live="polite">Otworzy się Twoja poczta z gotową wiadomością.</p>
      </form>
     </div>
-   </div></div></div>
-  </li>
+   </div></li>
  </ol>
+ </div>
 </section>
 </main>
 <footer class="foot">
@@ -86,6 +86,10 @@
   <!-- TODO: NIP, forma działalności, polityka prywatności -->
   <p class="fine">Adrian Fabian Wojtasik · Nadolice Wielkie · © 2026</p>
 </footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
+  <div class="sh-top"><p class="sh-t" id="sheet-t"></p><button class="sh-x" type="button">Zamknij</button></div>
+  <div class="sh-in" id="sheet-in"></div>
+</div>
 <div class="shot" id="shot" aria-hidden="true"><img alt=""></div>
 <script src="indeks.js" defer></script>
 <script src="pracownia.js" defer></script>
