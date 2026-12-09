@@ -3,24 +3,25 @@ Najpierw: python3 build/gen_v6.py"""
 import base64,re,os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(HERE,".."))
 B=lambda p,m:f"data:{m};base64,"+base64.b64encode(open(p,'rb').read()).decode()
-src=open("src/indeks.css",encoding="utf-8").read()
-d=0
-for n,l in enumerate(src.split('\n'),1):
-    d+=l.count('{')-l.count('}')
-    if d<0: sys.exit(f'indeks.css: nadmiarowa klamra w linii {n}')
-if d: sys.exit(f'indeks.css: {d} niedomkniętych klamer')
-css=src
-for f in sorted(set(re.findall(r"url\(fonts/([\w\-]+)\.woff2\)",css))):
-    css=css.replace(f"url(fonts/{f}.woff2)",f"url({B('fonts/'+f+'.woff2','font/woff2')})")
-open("indeks.css","w",encoding="utf-8").write(css)
+CSS={}
+for name in ["indeks.css","real.css"]:
+    src=open("src/"+name,encoding="utf-8").read();d=0
+    for n,l in enumerate(src.split('\n'),1):
+        d+=l.count('{')-l.count('}')
+        if d<0: sys.exit(f'{name}: nadmiarowa klamra w linii {n}')
+    if d: sys.exit(f'{name}: {d} niedomkniętych klamer')
+    for f in sorted(set(re.findall(r"url\(fonts/([\w\-]+)\.woff2\)",src))):
+        src=src.replace(f"url(fonts/{f}.woff2)",f"url({B('fonts/'+f+'.woff2','font/woff2')})")
+    CSS[name]=src;open(name,"w",encoding="utf-8").write(src)
 PAGES=["index","realizacje","strony","aplikacje","automatyzacje","pracownia"]
 os.makedirs("dist",exist_ok=True)
 for p in PAGES:
     h=open(f"src/{p}.html",encoding="utf-8").read()
     if p=="index": h=h.replace('href="index.html#','href="#')
     open(f"{p}.html","w",encoding="utf-8").write(h)
-    s=h.replace('<link rel="stylesheet" href="indeks.css">',"<style>"+css+"</style>")
-    for j in ["indeks.js","pracownia.js"]: s=s.replace(f'<script src="{j}" defer></script>',"<script>"+open(j,encoding="utf-8").read()+"</script>")
+    s=h
+    for name,c in CSS.items(): s=s.replace(f'<link rel="stylesheet" href="{name}">',"<style>"+c+"</style>")
+    for j in ["indeks.js","pracownia.js","real.js"]: s=s.replace(f'<script src="{j}" defer></script>',"<script>"+open(j,encoding="utf-8").read()+"</script>")
     for im in sorted(set(re.findall(r'img/[\w\-./]+\.(?:webp|svg)',s))):
         if os.path.exists(im): s=s.replace(im,B(im,{"webp":"image/webp","svg":"image/svg+xml"}[im.rsplit('.',1)[1]]))
     open(f"dist/{p}.html","w",encoding="utf-8").write(s)

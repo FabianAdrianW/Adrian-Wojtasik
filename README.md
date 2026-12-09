@@ -8,16 +8,20 @@ Czysty HTML, CSS i JavaScript, bez frameworka. Działa na każdym hostingu staty
 
 ## Wersja 6: „Indeks” (09.12.2026)
 
-Czarne tło, białe napisy, jeden krój (Inter Tight). Mało formy, dużo treści: każda strona to krótki hero na jeden ekran i lista pozycji, które rozwijają się po kliknięciu. Klikalne napisy są w spoczynku mniejsze i rosną po najechaniu albo gdy są na środku ekranu. Jedyne obrazy to zrzuty realizacji (`img/shots/`).
+Czarne tło, białe napisy, jeden krój (Inter Tight). Czytelność i jak najmniej kliknięć.
 
-Strony: `index.html`, `strony.html`, `aplikacje.html`, `automatyzacje.html`, `realizacje.html`, `pracownia.html`.
+- Strona główna: pionowy slider. Pozycja na środku jest aktywna, a jej treść stoi obok (bez klikania). Kontakt na dole każdej strony.
+- Strony internetowe: kalkulator ceny z objaśnieniami (ceny orientacyjne w `build/gen_v6.py`, funkcja `opt`).
+- Programy: cztery klikalne dema (rezerwacja, wycena, panel, Eyelingo).
+- Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
+- Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
 Poprzednie wersje: gałęzie `v5-ogrod`, `v4-czern-miod` i `v1-braz`.
 
 ## Praca nad stroną
 
-- Treść wszystkich stron: `build/gen_v6.py` (jeden szablon; pozycje to pionowy slider, treść otwiera się w pełnoekranowej karcie), potem `python3 build/gen_v6.py`.
-- Wygląd i zachowanie: `src/indeks.css`, `indeks.js`; pracownia kaligrafii: `pracownia.js`.
+- Treść wszystkich stron: `build/gen_v6.py` (jeden szablon), potem `python3 build/gen_v6.py`.
+- Wygląd i zachowanie: `src/indeks.css`, `indeks.js`; realizacje: `src/real.css`, `real.js`; pracownia kaligrafii: `pracownia.js`.
 - Budowanie: `python3 build/build.py` (pliki w katalogu głównym + samodzielne `dist/*.html` do podglądu).
 - Kontrola: `python3 build/check_site.py` (brak poziomego przewijania przy 320, 390 i 1440 px, brak błędów JS).
 

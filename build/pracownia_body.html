@@ -1,0 +1,32 @@
+
+<section class="hero sub prac" id="top">
+  <p class="kick"><span>Pracownia kaligrafii</span><span>Adrian Wojtasik</span></p>
+  <div class="prac-g">
+   <div class="prac-l">
+    <h1><span class="ln"><span>Napisz słowo.</span></span> <span class="ln dim"><span>Narysuję je pędzlem.</span></span></h1>
+    <p class="lead">Wpisz po polsku słowo albo krótką frazę (do pięciu słów). Model AI dobierze znaki kanji, a pędzel narysuje je w prawdziwej kolejności kresek.</p>
+    <form class="pform" id="pform" autocomplete="off" novalidate>
+      <label class="sr" for="pin">Słowo lub fraza po polsku</label>
+      <input id="pin" name="t" type="text" maxlength="60" placeholder="np. spokój, odwaga, nowy początek" enterkeyhint="go">
+      <button class="btn" type="submit" id="pgo">Pisz <i aria-hidden="true">→</i></button>
+    </form>
+    <div class="chips" id="chips" role="group" aria-label="Gotowe hasła">
+      <button type="button" data-k="道" data-r="michi" data-m="droga, ścieżka, sposób">droga</button>
+      <button type="button" data-k="風" data-r="kaze" data-m="wiatr">wiatr</button>
+      <button type="button" data-k="勇気" data-r="yūki" data-m="odwaga">odwaga</button>
+      <button type="button" data-k="平穏" data-r="heion" data-m="spokój, pokój ducha">spokój</button>
+      <button type="button" data-k="初心" data-r="shoshin" data-m="umysł początkującego, początek">początek</button>
+      <button type="button" data-k="絆" data-r="kizuna" data-m="więź, więzy między ludźmi">więź</button>
+    </div>
+   </div>
+   <div class="prac-r">
+    <figure class="washi" id="washi">
+      <svg id="pcanvas" viewBox="0 0 109 109" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Znaki kanji pisane pędzlem"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></defs><g id="pg" filter="url(#rough)"></g></svg>
+      <figcaption class="pmeta"><span id="pread">Wybierz hasło albo wpisz własne</span><p id="pmean">Tutaj pojawi się znaczenie znaków.</p></figcaption>
+    </figure>
+    <div class="pact"><button class="btn ghost" type="button" id="replay" disabled>Powtórz</button><button class="btn" type="button" id="dl" disabled>Pobierz PNG</button></div>
+    <p class="pstat" id="pstat" role="status" aria-live="polite"></p>
+   </div>
+  </div>
+  <p class="fine">Znaki dobiera model AI. Nie wpisuj danych osobowych. Kolejność kresek: <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (CC BY-SA 3.0).</p>
+</section>

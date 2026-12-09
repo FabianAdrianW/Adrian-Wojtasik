@@ -6,7 +6,7 @@
 <title>Pracownia kaligrafii | Adrian Wojtasik</title>
 <meta name="description" content="Wpisz słowo po polsku, a sztuczna inteligencja dobierze znaki kanji i narysuje je pędzlem, kreska po kresce.">
 <meta property="og:title" content="Pracownia kaligrafii | Adrian Wojtasik"><meta property="og:description" content="Wpisz słowo po polsku, a sztuczna inteligencja dobierze znaki kanji i narysuje je pędzlem, kreska po kresce.">
-<meta property="og:image" content="img/shots/eyelingo.webp"><meta property="og:locale" content="pl_PL"><meta property="og:type" content="website">
+<meta property="og:image" content="img/real/eyelingo-phone.webp"><meta property="og:locale" content="pl_PL"><meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="indeks.css">
@@ -50,34 +50,23 @@
   </div>
   <p class="fine">Znaki dobiera model AI. Nie wpisuj danych osobowych. Kolejność kresek: <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (CC BY-SA 3.0).</p>
 </section>
-<section class="wheel" aria-label="Spis treści">
- <div class="stage">
- <ol class="w-list">
-  <li class="w-item lnk"><a class="w-t" href="strony.html">Strony internetowe</a></li>
-  <li class="w-item lnk"><a class="w-t" href="aplikacje.html">Aplikacje i programy</a></li>
-  <li class="w-item lnk"><a class="w-t" href="automatyzacje.html">Automatyzacje</a></li>
-  <li class="w-item lnk"><a class="w-t" href="realizacje.html">Realizacje</a></li>
-  <li class="w-item" id="kontakt"><button class="w-t" type="button" aria-haspopup="dialog">Kontakt</button>
-   <div class="w-src" hidden>
-    <p class="big">Opisz, czego potrzebujesz. Odpowiem z wyceną, zwykle tego samego dnia.</p>
-    <div class="contact">
-     <div class="ch-list">
-      <a class="bignum" href="tel:+48791632675">791 632 675</a>
-      <a href="mailto:eyeamadrian@gmail.com">eyeamadrian@gmail.com</a>
-      <button class="copy" type="button" data-copy="eyeamadrian@gmail.com">Kopiuj e-mail</button>
-      <a href="https://wa.me/48791632675" rel="noopener">WhatsApp</a>
-     </div>
-     <form id="form" novalidate>
-      <label>Jak masz na imię?<input name="imie" autocomplete="given-name" required></label>
-      <label>Telefon albo e-mail<input name="kontakt" autocomplete="email"></label>
-      <label class="full">Co chcesz zbudować? <small>(opcjonalnie)</small><textarea name="wiadomosc" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
-      <button class="btn" type="submit">Wyślij wiadomość <i aria-hidden="true">→</i></button>
-      <p class="fnote" id="form-status" role="status" aria-live="polite">Otworzy się Twoja poczta z gotową wiadomością.</p>
-     </form>
-    </div>
-   </div></li>
- </ol>
- </div>
+<section class="sec contact-sec" id="kontakt">
+  <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
+  <div class="contact">
+   <div class="ch-list">
+    <a class="bignum" href="tel:+48791632675">791 632 675</a>
+    <a href="mailto:eyeamadrian@gmail.com">eyeamadrian@gmail.com</a>
+    <button class="copy" type="button" data-copy="eyeamadrian@gmail.com">Kopiuj e-mail</button>
+    <a href="https://wa.me/48791632675" rel="noopener">WhatsApp</a>
+   </div>
+   <form id="form" novalidate>
+    <label>Jak masz na imię?<input name="imie" autocomplete="given-name" required></label>
+    <label>Telefon albo e-mail<input name="kontakt" autocomplete="email"></label>
+    <label class="full">Co chcesz zbudować? <small>(opcjonalnie)</small><textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
+    <button class="btn" type="submit">Wyślij wiadomość <i aria-hidden="true">→</i></button>
+    <p class="fnote" role="status" aria-live="polite">Otworzy się Twoja poczta z gotową wiadomością.</p>
+   </form>
+  </div>
 </section>
 </main>
 <footer class="foot">
@@ -86,11 +75,6 @@
   <!-- TODO: NIP, forma działalności, polityka prywatności -->
   <p class="fine">Adrian Fabian Wojtasik · Nadolice Wielkie · © 2026</p>
 </footer>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" hidden>
-  <div class="sh-top"><p class="sh-t" id="sheet-t"></p><button class="sh-x" type="button">Zamknij</button></div>
-  <div class="sh-in" id="sheet-in"></div>
-</div>
-<div class="shot" id="shot" aria-hidden="true"><img alt=""></div>
 <script src="indeks.js" defer></script>
 <script src="pracownia.js" defer></script>
 </body>

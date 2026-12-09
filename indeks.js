@@ -1,49 +1,28 @@
-/* Adrian Wojtasik v6.2 · pionowy slider pozycji, karta z treścią, podgląd realizacji, formularz */
+/* Adrian Wojtasik v6.3 · slider z podglądem, kalkulator, dema, schematy, formularz */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
 R.classList.add('js');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 
 /* pasek górny */
 const bar=$('#top-bar');let tk=false;
 const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);tk=false};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
-/* karta z treścią */
-const sheet=$('#sheet'),sin=$('#sheet-in'),st=$('#sheet-t');let openItem=null,lastFocus=null;
-function openSheet(item){
-  if(!item||!sheet)return;if(openItem)closeSheet(true);
-  const src=item.querySelector('.w-src');if(!src)return;
-  openItem=item;lastFocus=document.activeElement;
-  st.textContent=item.querySelector('.w-t').textContent;
-  src.hidden=false;sin.appendChild(src);sin.scrollTop=0;
-  sheet.hidden=false;document.body.classList.add('locked');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('open')));
-  history.replaceState(null,'','#'+item.id);
-  setTimeout(()=>$('.sh-x').focus({preventScroll:true}),reduce?0:400)}
-function closeSheet(instant){
-  if(!openItem)return;const item=openItem,src=sin.querySelector('.w-src');openItem=null;
-  sheet.classList.remove('open');document.body.classList.remove('locked');
-  history.replaceState(null,'',location.pathname);
-  const done=()=>{if(src){src.hidden=true;item.appendChild(src)}if(!openItem)sheet.hidden=true};
-  if(instant||reduce)done();else setTimeout(done,900);
-  if(lastFocus&&!instant)lastFocus.focus({preventScroll:true})}
-if(sheet){$('.sh-x').addEventListener('click',()=>closeSheet());
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&openItem)closeSheet()})}
-
-/* slider: przewijanie przesuwa pozycje, środkowa jest aktywna */
+/* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
 const wheels=$$('.wheel').map(w=>{
-  const items=[...w.querySelectorAll('.w-item')],n=items.length;w.style.setProperty('--n',n);
+  const items=[...w.querySelectorAll('.w-item')],n=items.length,pvs=[...w.querySelectorAll('.pv')];w.style.setProperty('--n',n);
   for(let i=0;i<n;i++){const s=document.createElement('i');s.className='snap';s.style.top=`calc(${i} * var(--step))`;w.appendChild(s)}
-  const o={w,items,n,cur:0,active:-1};
+  const o={w,items,pvs,n,cur:0,active:-1};
   items.forEach((it,i)=>{const t=it.querySelector('.w-t');
-    t.addEventListener('click',e=>{if(i!==o.active){e.preventDefault();goTo(o,i)}else if(!it.classList.contains('lnk')){e.preventDefault();openSheet(it)}});
+    t.addEventListener('click',e=>{if(i!==o.active){e.preventDefault();goTo(o,i)}else if(!it.dataset.href)e.preventDefault()});
     t.addEventListener('focus',()=>{if(i!==o.active)goTo(o,i,true)})});
   return o});
-const stepPx=o=>(o.w.offsetHeight-innerHeight)/Math.max(1,o.n-1);
 const top=el=>el.getBoundingClientRect().top+scrollY;
+const stepPx=o=>(o.w.offsetHeight-innerHeight)/Math.max(1,o.n-1);
 function goTo(o,i,instant){scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'auto':'smooth'})}
-const gap=()=>Math.min(Math.max(innerHeight*.16,90),170);
+const gap=()=>innerWidth<760?innerHeight*.1:Math.min(Math.max(innerHeight*.15,80),150);
 let running=false;
 function frame(){
   let again=false;
@@ -52,31 +31,58 @@ function frame(){
     o.cur+=reduce?(p-o.cur):(p-o.cur)*.14;if(Math.abs(p-o.cur)>.0005)again=true;else o.cur=p;
     const G=gap(),a=Math.round(o.cur);
     o.items.forEach((it,i)=>{const d=i-o.cur,ad=Math.abs(d);
-      const sc=1-Math.min(ad,3)*.17,op=ad>3.2?0:Math.max(0,1-ad*.62);
+      const sc=1-Math.min(ad,3)*.17,op=ad>2.4?0:Math.max(0,1-ad*.6);
       it.style.transform=`translate3d(0,calc(${(d*G).toFixed(2)}px - 50%),0) scale(${sc.toFixed(4)})`;it.style.opacity=op.toFixed(3);
       it.style.visibility=op<.02?'hidden':'';it.style.transformOrigin='left center'});
-    if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.active=a}});
+    if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a}});
   if(again)requestAnimationFrame(frame);else running=false}
 const kick=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
 
-/* linki #pozycja otwierają kartę */
-const byId=id=>{const el=id&&document.getElementById(id);return el&&el.classList.contains('w-item')?el:null};
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const it=byId(a.getAttribute('href').slice(1));if(it){e.preventDefault();openSheet(it)}}));
-const h=byId(location.hash.slice(1));if(h)setTimeout(()=>{const o=wheels.find(o=>o.items.includes(h));if(o)goTo(o,o.items.indexOf(h),true);openSheet(h)},150);
-
-/* podgląd realizacji przy kursorze */
-const shot=$('#shot'),si=shot&&shot.querySelector('img');
-if(shot&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-  let x=0,y=0,cx=0,cy=0,run=false,on=false;
-  const loop=()=>{cx+=(x-cx)*.16;cy+=(y-cy)*.16;shot.style.transform=`translate3d(${cx+28}px,${cy-shot.offsetHeight/2}px,0)`;
-    if(on||Math.abs(x-cx)>.5)requestAnimationFrame(loop);else run=false};
-  const go=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
-  document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('.works a');if(!a)return;
-    si.src=a.dataset.shot;if(!on){cx=x=e.clientX;cy=y=e.clientY}on=true;shot.classList.add('on');go()});
-  document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;if(on)go()});
-  document.addEventListener('mouseout',e=>{const a=e.target.closest&&e.target.closest('.works a');if(a&&!a.contains(e.relatedTarget)){on=false;shot.classList.remove('on');go()}});
+/* kalkulator ceny strony */
+const calc=$('#calc');
+if(calc){
+  const pages=$('#c-pages'),po=$('#c-pages-o'),tot=$('#c-total'),mon=$('#c-month'),list=$('#c-list'),wk=$('#c-weeks'),send=$('#c-send');let last=0,anim;
+  const upd=()=>{
+    const typ=calc.querySelector('[name=typ]:checked'),op=calc.querySelector('[name=opieka]:checked'),ex=[...calc.querySelectorAll('.chk input:checked')];
+    const np=+pages.value;po.textContent=np;
+    const rows=[[typ.dataset.l,+typ.value]];if(np)rows.push([`${np} ${np===1?'podstrona':np<5?'podstrony':'podstron'}`,np*400]);
+    ex.forEach(x=>rows.push([x.dataset.l,+x.value]));
+    const sum=rows.reduce((a,r)=>a+r[1],0),weeks=+typ.dataset.w+Math.ceil(np/4)+ex.reduce((a,x)=>a+ +x.dataset.w,0)*.5;
+    list.innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${fmt(r[1])} zł</span></li>`).join('');
+    mon.textContent=+op.value?`+ ${op.dataset.l.toLowerCase()}: ${op.value} zł / mies.`:'';
+    const w=Math.round(weeks);wk.textContent=`ok. ${w} ${w<5?'tygodnie':'tygodni'}`;
+    cancelAnimationFrame(anim);const from=last,t0=performance.now();last=sum;
+    const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);tot.textContent=fmt(Math.round(from+(sum-from)*e));if(k<1)anim=requestAnimationFrame(step)};
+    if(reduce)tot.textContent=fmt(sum);else anim=requestAnimationFrame(step);
+    calc._summary=`Wycena z kalkulatora: ${rows.map(r=>r[0]+' ('+fmt(r[1])+' zł)').join(', ')}. Razem ok. ${fmt(sum)} zł netto${+op.value?', '+op.dataset.l.toLowerCase()+' '+op.value+' zł/mies.':''}.`};
+  calc.addEventListener('input',upd);calc.addEventListener('change',upd);upd();
+  send.addEventListener('click',()=>{const m=$('#f-msg');if(m)m.value=calc._summary+'\n\n'+m.value.replace(/^Wycena z kalkulatora:.*\n*/,'')});
 }
+
+/* dema programów */
+$$('[data-demo=rez]').forEach(d=>{const ok=d.querySelector('.dm-ok');let day=d.querySelector('.dm-days .on');
+  d.querySelectorAll('.dm-days button').forEach(b=>b.addEventListener('click',()=>{d.querySelectorAll('.dm-days button').forEach(x=>x.classList.toggle('on',x===b));day=b;ok.textContent='Kliknij wolną godzinę.';d.querySelectorAll('.dm-hours button').forEach(x=>x.classList.remove('on'))}));
+  d.querySelectorAll('.dm-hours button').forEach(b=>b.addEventListener('click',()=>{d.querySelectorAll('.dm-hours button').forEach(x=>x.classList.toggle('on',x===b));
+    ok.innerHTML=`<b>Zarezerwowano: ${day.textContent}, ${b.textContent}.</b><br>Klient dostał potwierdzenie, a dzień wcześniej dostanie SMS.`}))});
+$$('[data-demo=wyc]').forEach(d=>{const r=d.querySelector('input[type=range]'),o=d.querySelector('output'),pr=d.querySelector('.dm-price b');
+  const u=()=>{const m=+r.value,mat=d.querySelector('[data-k=mat]').checked,gl=d.querySelector('[data-k=gl]').checked;
+    o.textContent=m+' m²';pr.textContent=fmt(Math.round(m*(18+(mat?10:0)+(gl?22:0))/10)*10)+' zł'};d.addEventListener('input',u);u()});
+$$('[data-demo=pan]').forEach(d=>{const bx=[...d.querySelectorAll('input')],pg=d.querySelector('.dm-prog'),bi=d.querySelector('.dm-bar i');
+  const u=()=>{const c=bx.filter(x=>x.checked).length;pg.textContent=`${c} / ${bx.length}`;bi.style.width=(c/bx.length*100)+'%'};d.addEventListener('change',u);u()});
+$$('[data-demo=ey]').forEach(d=>{const words=[['querer','chcieć'],['la ventana','okno'],['aprender','uczyć się'],['el trabajo','praca']];let k=0,t;
+  const card=d.querySelector('.dm-card');
+  const cycle=()=>{d.classList.add('pop');t=setTimeout(()=>{d.classList.remove('pop');t=setTimeout(()=>{k=(k+1)%words.length;card.querySelector('b').textContent=words[k][0];card.querySelector('span').textContent=words[k][1];cycle()},900)},2600)};
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!t)cycle()}else{clearTimeout(t);t=0;d.classList.remove('pop')}},{threshold:.4}).observe(d)});
+
+/* schematy automatyzacji: kropka biegnie, węzły się zapalają, na końcu powiadomienie */
+$$('[data-flow]').forEach(f=>{const ns=[...f.querySelectorAll('.fn')];let timers=[];
+  const play=()=>{timers.forEach(clearTimeout);timers=[];f.classList.remove('run','done');ns.forEach(n=>n.classList.remove('hit'));void f.offsetWidth;
+    if(reduce){ns.forEach(n=>n.classList.add('hit'));f.classList.add('done');return}
+    ns[0].classList.add('hit');f.classList.add('run');
+    timers.push(setTimeout(()=>ns[1].classList.add('hit'),1100),setTimeout(()=>ns[2].classList.add('hit'),2400),setTimeout(()=>f.classList.add('done'),2700),setTimeout(play,7000))};
+  new IntersectionObserver(es=>{if(es[0].isIntersecting)play();else{timers.forEach(clearTimeout);timers=[]}},{threshold:.5}).observe(f)});
+
 
 /* kopiowanie e-maila */
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.copy');if(!b)return;
