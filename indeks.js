@@ -10,7 +10,7 @@ const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);tk=false};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
 /* indeks: jedna pozycja otwarta naraz */
-const rows=$$('.row');
+const rows=$$('.row:not(.lnk)');
 function setRow(row,open,scroll){
   const b=row.querySelector('button'),p=row.querySelector('.panel');
   if(open){p.classList.add('shown');clearTimeout(p._t)}
@@ -27,6 +27,10 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const r=document.ge
   if(r&&r.classList.contains('row')){e.preventDefault();openOnly(r,true)}}));
 const h=location.hash&&document.getElementById(location.hash.slice(1));
 if(h&&h.classList.contains('row'))setTimeout(()=>openOnly(h,true),200);
+
+/* klikalne napisy rosną, gdy są na środku ekranu */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('mid',e.isIntersecting)),{rootMargin:'-46% 0px -46% 0px'});
+  $$('.t,.g').forEach(el=>io.observe(el))}
 
 /* podgląd realizacji przy kursorze */
 const shot=$('#shot'),si=shot&&shot.querySelector('img');
