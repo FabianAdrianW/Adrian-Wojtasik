@@ -5,7 +5,7 @@
 .r-hero .lead{max-width:40ch}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2.2rem,3vw,3rem) clamp(1rem,1.6vw,1.5rem);padding:0 var(--pad);list-style:none;margin:0}
 .tile{position:relative;display:grid;gap:.9rem;color:var(--fg)}
-.tile-img{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#141414;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+.tile-img{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
 .tile-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
 .tile-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 1.1s var(--ease)}
 .tile-panel{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border-radius:12px;font-size:.9375rem;line-height:1.45;font-weight:500;color:#fff;background:rgba(10,10,10,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transform:translateY(calc(100% + 16px));transition:transform .55s var(--ease)}

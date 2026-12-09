@@ -8,7 +8,7 @@ Czysty HTML, CSS i JavaScript, bez frameworka. Działa na każdym hostingu staty
 
 ## Wersja 6: „Indeks” (09.12.2026)
 
-Czarne tło, białe napisy, jeden krój (Inter Tight). Czytelność i jak najmniej kliknięć.
+Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jasne sekcje (klasa `lt`, papier #EFECE6) przeplatają się z ciemnymi: kontakt na każdej stronie, kalkulator i „Jak to wygląda” na Stronach. Ziarno i nieruchoma poświata w ciemnych sekcjach. Pasek górny sam zmienia kolor nad jasną sekcją. Czytelność i jak najmniej kliknięć.
 
 - Strona główna: pionowy slider. Pozycja na środku jest aktywna, a jej treść stoi obok (bez klikania). Kontakt na dole każdej strony.
 - Strony internetowe: kalkulator ceny z objaśnieniami (ceny orientacyjne w `build/gen_v6.py`, funkcja `opt`).

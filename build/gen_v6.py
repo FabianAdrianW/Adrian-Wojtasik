@@ -26,7 +26,7 @@ def head(title, desc, og="img/real/amflowers.webp", cur="", css=("indeks.css",),
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og}"><meta property="og:locale" content="pl_PL"><meta property="og:type" content="website">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#141413">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">{links}{ld}
 </head>
 <body>
@@ -60,7 +60,7 @@ def sec(sid, h2, sub, body, cls=""):
 </section>'''
 
 CONTACT = f'''
-<section class="sec contact-sec" id="kontakt">
+<section class="sec contact-sec lt" id="kontakt">
   <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
   <div class="contact">
    <div class="ch-list">
@@ -220,9 +220,9 @@ def tiles_teaser(keys):
 page("strony", head("Strony internetowe dla firm: kalkulator cen | Adrian Wojtasik",
   "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", "img/real/brama.webp", cur="strony.html", css=("indeks.css", "real.css"))
  + hero("Strony internetowe", ["Strona, którą", "klienci", "zapamiętają."], "Wizytówki, strony firmowe i sklepy. Policz cenę w kalkulatorze, zanim do mnie napiszesz.", ("#kalkulator", "Policz cenę"))
- + sec("kalkulator", "Policz cenę strony.", "Zaznacz, czego potrzebujesz. Cena liczy się od razu.", CALC)
+ + sec("kalkulator", "Policz cenę strony.", "Zaznacz, czego potrzebujesz. Cena liczy się od razu.", CALC, "lt")
  + sec("w-cenie", "W każdej cenie.", "Niezależnie od rodzaju strony.", INCL_HTML)
- + sec("jak-pracuje", "Jak to wygląda.", "Siedem kroków, jedna osoba.", STEPS_HTML)
+ + sec("jak-pracuje", "Jak to wygląda.", "Siedem kroków, jedna osoba.", STEPS_HTML, "lt")
  + sec("przyklady", "Przykłady.", None, tiles_teaser(["brama", "eskander", "strelicja"]) + f'<a class="more" href="realizacje.html">Wszystkie realizacje {ARR}</a>')
  + CONTACT + foot())
 

@@ -1,4 +1,4 @@
-/* Adrian Wojtasik v6.3 · slider z podglądem, kalkulator, dema, schematy, formularz */
+/* Adrian Wojtasik v6.6 · slider z podglądem, kalkulator, dema, schematy, formularz */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
 R.classList.add('js');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
@@ -6,8 +6,10 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 
 /* pasek górny */
-const bar=$('#top-bar');let tk=false;
-const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);tk=false};
+const bar=$('#top-bar'),lts=$$('.lt'),tm=$('meta[name=theme-color]');let tk=false;
+const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
+  const y=bar.offsetHeight/2,on=lts.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>=y});
+  if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#efece6':'#141413'}tk=false};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
 /* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
