@@ -50,14 +50,21 @@ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);k
 const calc=$('#calc');
 if(calc){
   const pages=$('#c-pages'),po=$('#c-pages-o'),tot=$('#c-total'),mon=$('#c-month'),list=$('#c-list'),wk=$('#c-weeks'),send=$('#c-send');let last=0,anim;
+  /* jedna linijka objaśnienia pod opcjami: zaznaczona albo wskazana */
+  const desc=pv=>{const d=pv.querySelector('.opt-d');if(!d)return null;return d};
+  calc.querySelectorAll('.pv').forEach(pv=>{const d=desc(pv);if(!d||d.classList.contains('on'))return;
+    const show=l=>{d.textContent=l?l.dataset.d:'';};const cur=()=>{const c=[...pv.querySelectorAll('.opt')].filter(l=>l.querySelector('input').checked);show(c[c.length-1])};
+    pv.querySelectorAll('.opt').forEach(l=>{l.addEventListener('mouseenter',()=>show(l));l.addEventListener('mouseleave',cur);l.querySelector('input').addEventListener('change',()=>show(l))});cur()});
+  /* pasek z ceną widoczny tylko przy kalkulatorze */
+  const cb=$('#cbar');if(cb)new IntersectionObserver(es=>cb.classList.toggle('on',es[0].isIntersecting),{rootMargin:'-30% 0px -30% 0px'}).observe(calc);
   const upd=()=>{
     const typ=calc.querySelector('[name=typ]:checked'),op=calc.querySelector('[name=opieka]:checked'),ex=[...calc.querySelectorAll('.chk input:checked')];
     const np=+pages.value;po.textContent=np;
     const rows=[[typ.dataset.l,+typ.value]];if(np)rows.push([`${np} ${np===1?'podstrona':np<5?'podstrony':'podstron'}`,np*400]);
     ex.forEach(x=>rows.push([x.dataset.l,+x.value]));
     const sum=rows.reduce((a,r)=>a+r[1],0),weeks=+typ.dataset.w+Math.ceil(np/4)+ex.reduce((a,x)=>a+ +x.dataset.w,0)*.5;
-    list.innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${fmt(r[1])} zł</span></li>`).join('');
-    mon.textContent=+op.value?`+ ${op.dataset.l.toLowerCase()}: ${op.value} zł / mies.`:'';
+    if(list)list.innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${fmt(r[1])} zł</span></li>`).join('');
+    mon.textContent=+op.value?`+ opieka ${op.value} zł / mies.`:'';
     const w=Math.round(weeks);wk.textContent=`ok. ${w} ${w<5?'tygodnie':'tygodni'}`;
     cancelAnimationFrame(anim);const from=last,t0=performance.now();last=sum;
     const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);tot.textContent=fmt(Math.round(from+(sum-from)*e));if(k<1)anim=requestAnimationFrame(step)};

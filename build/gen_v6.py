@@ -170,60 +170,47 @@ page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik"
 # ---------------- strony + kalkulator ----------------
 def opt(kind, name, val, label, price, desc, w=0, checked=False):
     nm = f' name="{name}"' if name else ""
-    return (f'<label class="opt{" chk" if kind == "checkbox" else ""}"><input type="{kind}"{nm} value="{val}" data-l="{label}" data-w="{w}"{" checked" if checked else ""}>'
-            f'<span><b>{label}</b><em>{price}</em><small>{desc}</small></span></label>')
-CALC = f'''
-  <form class="calc" id="calc" novalidate>
-   <div class="calc-in">
-    <fieldset><legend>Rodzaj strony</legend>
-     {opt("radio","typ",2500,"Strona wizytówka","2 500 zł","Jedna strona z kilkoma sekcjami: kim jesteś, co robisz, jak dojechać.",2,True)}
-     {opt("radio","typ",4500,"Strona firmowa","4 500 zł","Do 5 podstron, np. osobna dla każdej usługi. Lepsza widoczność w Google.",4)}
-     {opt("radio","typ",8000,"Sklep internetowy","8 000 zł","Koszyk, płatność BLIK i kartą, powiadomienia o zamówieniach.",6)}
-    </fieldset>
-    <fieldset><legend>Dodatkowe podstrony <output id="c-pages-o">0</output></legend>
-     <input type="range" id="c-pages" min="0" max="15" value="0" aria-label="Dodatkowe podstrony">
-     <small class="hint-s">400 zł za każdą. Przydaje się, gdy masz dużo usług albo chcesz pisać aktualności.</small>
-    </fieldset>
-    <fieldset><legend>Dodatki</legend>
-     {opt("checkbox","",1500,"Rezerwacje online","+1 500 zł","Klient sam wybiera termin, a Ty dostajesz go w kalendarzu.",1)}
-     {opt("checkbox","",1200,"Panel do edycji treści","+1 200 zł","Sam zmieniasz ceny, zdjęcia i godziny, bez pisania do mnie.",1)}
-     {opt("checkbox","",1200,"Wersja angielska","+1 200 zł","Cała strona po angielsku, z przełącznikiem języka.",1)}
-     {opt("checkbox","",900,"Kalkulator wyceny","+900 zł","Taki jak ten. Klient liczy cenę, a Ty dostajesz gotowe zapytanie.",1)}
-     {opt("checkbox","",1500,"Logo i brand book","+1 500 zł","Znak, kolory i kroje pisma, spójne na stronie i w social mediach.",1)}
-    </fieldset>
-    <fieldset><legend>Opieka po publikacji</legend>
-     {opt("radio","opieka",0,"Bez opieki","0 zł","Poprawki zamawiasz, kiedy potrzebujesz.",0,True)}
-     {opt("radio","opieka",150,"Opieka podstawowa","150 zł / mies.","Aktualizacje, kopie zapasowe i drobne zmiany.")}
-     {opt("radio","opieka",300,"Opieka z rozwojem","300 zł / mies.","Do tego co miesiąc jedno małe ulepszenie strony.")}
-    </fieldset>
-   </div>
-   <aside class="calc-out" aria-live="polite">
-    <p class="co-l">Szacunkowa cena</p>
-    <p class="co-p"><span id="c-total">2 500</span> zł <small>netto</small></p>
-    <p class="co-m" id="c-month"></p>
-    <ul class="co-list" id="c-list"></ul>
-    <p class="co-t">Czas realizacji: <b id="c-weeks">ok. 2 tygodnie</b></p>
-    <a class="btn" id="c-send" href="#kontakt">Wyślij mi tę wycenę {ARR}</a>
-    <p class="co-n">Cena orientacyjna. Dokładną kwotę podaję po rozmowie i nie zmienia się, dopóki nie zmienia się zakres.</p>
-   </aside>
-  </form>'''
-INCL = [("Projekt od zera", "Bez szablonu. Wygląd wynika z Twojej firmy."),
- ("Jeden pomysł", "Coś, co klienci zapamiętają, np. tryb nocny."),
- ("Wygodna na telefonie", "Numer i przyciski zawsze pod kciukiem."),
- ("Teksty", "Piszę je na podstawie rozmowy i opinii."),
- ("SEO lokalne", "Miejscowości, Mapy Google, dane dla wyszukiwarek."),
- ("Publikacja", "Domena, hosting i zgłoszenie do Google.")]
-INCL_HTML = '<ul class="cells">' + "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in INCL) + "</ul>"
-def tiles_teaser(keys):
-    return '<ul class="grid teaser">' + "".join(f'<li><a class="tile" href="realizacje.html#{BY[k]["slug"]}"><div class="tile-img"><img src="img/real/{k}.webp" alt="{escape(BY[k]["alt"])}" loading="lazy" width="1440" height="900"></div><div class="tile-cap"><b>{escape(BY[k]["short"])}</b><span>{BY[k]["kind"]} · {BY[k]["place"]}</span></div></a></li>' for k in keys) + "</ul>"
+    return (f'<label class="opt{" chk" if kind == "checkbox" else ""}" data-d="{escape(desc)}"><input type="{kind}"{nm} value="{val}" data-l="{label}" data-w="{w}"{" checked" if checked else ""}>'
+            f'<b>{label}</b><em>{price}</em></label>')
+def step(sub, opts, cls="opts"):
+    return f'<p class="pv-big">{sub}</p><div class="{cls}">{opts}</div><p class="opt-d" aria-live="polite"></p>'
+CALC_ITEMS = [
+ ("k-rodzaj", "Rodzaj strony", None, step("Od czego zaczynamy?",
+   opt("radio","typ",2500,"Wizytówka","2 500 zł","Jedna strona z kilkoma sekcjami: kim jesteś, co robisz, jak dojechać.",2,True)
+  +opt("radio","typ",4500,"Strona firmowa","4 500 zł","Do 5 podstron, np. osobna dla każdej usługi. Lepsza widoczność w Google.",4)
+  +opt("radio","typ",8000,"Sklep","8 000 zł","Koszyk, płatność BLIK i kartą, powiadomienia o zamówieniach.",6), "opts three")),
+ ("k-podstrony", "Podstrony", None,
+   '<p class="pv-big">Ile dodatkowych podstron?</p><div class="range-row"><input type="range" id="c-pages" min="0" max="15" value="0" aria-label="Dodatkowe podstrony"><output id="c-pages-o">0</output></div>'
+   '<p class="opt-d on">400 zł za każdą. Przydaje się, gdy masz dużo usług albo chcesz pisać aktualności.</p>'),
+ ("k-dodatki", "Dodatki", None, step("Co jeszcze ma umieć?",
+   opt("checkbox","",1500,"Rezerwacje online","+1 500 zł","Klient sam wybiera termin, a Ty dostajesz go w kalendarzu.",1)
+  +opt("checkbox","",1200,"Panel do edycji","+1 200 zł","Sam zmieniasz ceny, zdjęcia i godziny, bez pisania do mnie.",1)
+  +opt("checkbox","",1200,"Wersja angielska","+1 200 zł","Cała strona po angielsku, z przełącznikiem języka.",1)
+  +opt("checkbox","",900,"Kalkulator wyceny","+900 zł","Taki jak ten. Klient liczy cenę, a Ty dostajesz gotowe zapytanie.",1)
+  +opt("checkbox","",1500,"Logo i brand book","+1 500 zł","Znak, kolory i kroje pisma, spójne na stronie i w social mediach.",1), "opts two")),
+ ("k-opieka", "Opieka", None, step("A po publikacji?",
+   opt("radio","opieka",0,"Bez opieki","0 zł","Poprawki zamawiasz, kiedy potrzebujesz.",0,True)
+  +opt("radio","opieka",150,"Podstawowa","150 zł / mies.","Aktualizacje, kopie zapasowe i drobne zmiany.")
+  +opt("radio","opieka",300,"Z rozwojem","300 zł / mies.","Do tego co miesiąc jedno małe ulepszenie strony."), "opts three")),
+ ("k-w-cenie", "W każdej cenie", None,
+   '<p class="pv-big">Niezależnie od wyboru.</p><ul class="mini">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in [
+   ("Projekt od zera", "bez szablonu"), ("Jeden pomysł", "który klienci zapamiętają"), ("Telefon", "numer zawsze pod kciukiem"),
+   ("Teksty", "z rozmowy i opinii"), ("SEO lokalne", "Mapy Google, miejscowości"), ("Publikacja", "domena i hosting")]) + "</ul>"),
+ ("k-jak", "Jak to wygląda", None,
+   '<p class="pv-big">Siedem kroków, jedna osoba.</p><ol class="pv-steps">' + "".join(f"<li>{a}</li>" for a, _ in STEPS) + "</ol>"),
+]
+CALC_BAR = f'''
+<div class="cbar" id="cbar" aria-live="polite">
+  <span class="cb-p"><b><span id="c-total">2 500</span> zł</b> netto</span>
+  <span class="cb-m" id="c-month"></span>
+  <span class="cb-t" id="c-weeks">ok. 2 tygodnie</span>
+  <a class="btn" id="c-send" href="#kontakt">Wyślij wycenę {ARR}</a>
+</div>'''
 
 page("strony", head("Strony internetowe dla firm: kalkulator cen | Adrian Wojtasik",
-  "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", "img/real/brama.webp", cur="strony.html", css=("indeks.css", "real.css"))
- + hero("Strony internetowe", ["Strona, którą", "klienci", "zapamiętają."], "Wizytówki, strony firmowe i sklepy. Policz cenę w kalkulatorze, zanim do mnie napiszesz.", ("#kalkulator", "Policz cenę"))
- + sec("kalkulator", "Policz cenę strony.", "Zaznacz, czego potrzebujesz. Cena liczy się od razu.", CALC, "lt")
- + sec("w-cenie", "W każdej cenie.", "Niezależnie od rodzaju strony.", INCL_HTML)
- + sec("jak-pracuje", "Jak to wygląda.", "Siedem kroków, jedna osoba.", STEPS_HTML, "lt")
- + sec("przyklady", "Przykłady.", None, tiles_teaser(["brama", "eskander", "strelicja"]) + f'<a class="more" href="realizacje.html">Wszystkie realizacje {ARR}</a>')
+  "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", "img/real/brama.webp", cur="strony.html")
+ + hero("Strony internetowe", ["Strona, którą", "klienci", "zapamiętają."], "Wizytówki, strony firmowe i sklepy. Policz cenę, zanim do mnie napiszesz.", ("#kalkulator", "Policz cenę"))
+ + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt") + '\n</form>' + CALC_BAR
  + CONTACT + foot())
 
 # ---------------- programy: dema ----------------

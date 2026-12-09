@@ -10,7 +10,6 @@
 <meta name="theme-color" content="#141413">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="indeks.css">
-<link rel="stylesheet" href="real.css">
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -24,60 +23,38 @@
   <p class="kick"><span>Strony internetowe</span><span>Adrian Wojtasik</span></p>
   <h1><span class="ln"><span>Strona, którą</span></span> <span class="ln"><span>klienci</span></span> <span class="ln dim"><span>zapamiętają.</span></span></h1>
   <div class="hero-b">
-    <p class="lead">Wizytówki, strony firmowe i sklepy. Policz cenę w kalkulatorze, zanim do mnie napiszesz.</p>
+    <p class="lead">Wizytówki, strony firmowe i sklepy. Policz cenę, zanim do mnie napiszesz.</p>
     <div class="acts"><a class="btn" href="#kalkulator">Policz cenę <i aria-hidden="true">→</i></a><a class="tel" href="tel:+48791632675">791 632 675</a></div>
   </div>
 </section>
-<section class="sec lt" id="kalkulator">
-  <div class="sec-h"><h2>Policz cenę strony.</h2><p class="sec-sub">Zaznacz, czego potrzebujesz. Cena liczy się od razu.</p></div>
-  
-  <form class="calc" id="calc" novalidate>
-   <div class="calc-in">
-    <fieldset><legend>Rodzaj strony</legend>
-     <label class="opt"><input type="radio" name="typ" value="2500" data-l="Strona wizytówka" data-w="2" checked><span><b>Strona wizytówka</b><em>2 500 zł</em><small>Jedna strona z kilkoma sekcjami: kim jesteś, co robisz, jak dojechać.</small></span></label>
-     <label class="opt"><input type="radio" name="typ" value="4500" data-l="Strona firmowa" data-w="4"><span><b>Strona firmowa</b><em>4 500 zł</em><small>Do 5 podstron, np. osobna dla każdej usługi. Lepsza widoczność w Google.</small></span></label>
-     <label class="opt"><input type="radio" name="typ" value="8000" data-l="Sklep internetowy" data-w="6"><span><b>Sklep internetowy</b><em>8 000 zł</em><small>Koszyk, płatność BLIK i kartą, powiadomienia o zamówieniach.</small></span></label>
-    </fieldset>
-    <fieldset><legend>Dodatkowe podstrony <output id="c-pages-o">0</output></legend>
-     <input type="range" id="c-pages" min="0" max="15" value="0" aria-label="Dodatkowe podstrony">
-     <small class="hint-s">400 zł za każdą. Przydaje się, gdy masz dużo usług albo chcesz pisać aktualności.</small>
-    </fieldset>
-    <fieldset><legend>Dodatki</legend>
-     <label class="opt chk"><input type="checkbox" value="1500" data-l="Rezerwacje online" data-w="1"><span><b>Rezerwacje online</b><em>+1 500 zł</em><small>Klient sam wybiera termin, a Ty dostajesz go w kalendarzu.</small></span></label>
-     <label class="opt chk"><input type="checkbox" value="1200" data-l="Panel do edycji treści" data-w="1"><span><b>Panel do edycji treści</b><em>+1 200 zł</em><small>Sam zmieniasz ceny, zdjęcia i godziny, bez pisania do mnie.</small></span></label>
-     <label class="opt chk"><input type="checkbox" value="1200" data-l="Wersja angielska" data-w="1"><span><b>Wersja angielska</b><em>+1 200 zł</em><small>Cała strona po angielsku, z przełącznikiem języka.</small></span></label>
-     <label class="opt chk"><input type="checkbox" value="900" data-l="Kalkulator wyceny" data-w="1"><span><b>Kalkulator wyceny</b><em>+900 zł</em><small>Taki jak ten. Klient liczy cenę, a Ty dostajesz gotowe zapytanie.</small></span></label>
-     <label class="opt chk"><input type="checkbox" value="1500" data-l="Logo i brand book" data-w="1"><span><b>Logo i brand book</b><em>+1 500 zł</em><small>Znak, kolory i kroje pisma, spójne na stronie i w social mediach.</small></span></label>
-    </fieldset>
-    <fieldset><legend>Opieka po publikacji</legend>
-     <label class="opt"><input type="radio" name="opieka" value="0" data-l="Bez opieki" data-w="0" checked><span><b>Bez opieki</b><em>0 zł</em><small>Poprawki zamawiasz, kiedy potrzebujesz.</small></span></label>
-     <label class="opt"><input type="radio" name="opieka" value="150" data-l="Opieka podstawowa" data-w="0"><span><b>Opieka podstawowa</b><em>150 zł / mies.</em><small>Aktualizacje, kopie zapasowe i drobne zmiany.</small></span></label>
-     <label class="opt"><input type="radio" name="opieka" value="300" data-l="Opieka z rozwojem" data-w="0"><span><b>Opieka z rozwojem</b><em>300 zł / mies.</em><small>Do tego co miesiąc jedno małe ulepszenie strony.</small></span></label>
-    </fieldset>
-   </div>
-   <aside class="calc-out" aria-live="polite">
-    <p class="co-l">Szacunkowa cena</p>
-    <p class="co-p"><span id="c-total">2 500</span> zł <small>netto</small></p>
-    <p class="co-m" id="c-month"></p>
-    <ul class="co-list" id="c-list"></ul>
-    <p class="co-t">Czas realizacji: <b id="c-weeks">ok. 2 tygodnie</b></p>
-    <a class="btn" id="c-send" href="#kontakt">Wyślij mi tę wycenę <i aria-hidden="true">→</i></a>
-    <p class="co-n">Cena orientacyjna. Dokładną kwotę podaję po rozmowie i nie zmienia się, dopóki nie zmienia się zakres.</p>
-   </aside>
-  </form>
+<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>
+<section class="wheel calc-wheel lt" aria-label="Spis treści">
+ <div class="stage">
+ <ol class="w-list">
+  <li class="w-item" id="k-rodzaj"><button class="w-t" type="button">Rodzaj strony</button></li>
+  <li class="w-item" id="k-podstrony"><button class="w-t" type="button">Podstrony</button></li>
+  <li class="w-item" id="k-dodatki"><button class="w-t" type="button">Dodatki</button></li>
+  <li class="w-item" id="k-opieka"><button class="w-t" type="button">Opieka</button></li>
+  <li class="w-item" id="k-w-cenie"><button class="w-t" type="button">W każdej cenie</button></li>
+  <li class="w-item" id="k-jak"><button class="w-t" type="button">Jak to wygląda</button></li>
+ </ol>
+ <div class="w-pv">
+  <div class="pv" data-for="k-rodzaj"><p class="pv-big">Od czego zaczynamy?</p><div class="opts three"><label class="opt" data-d="Jedna strona z kilkoma sekcjami: kim jesteś, co robisz, jak dojechać."><input type="radio" name="typ" value="2500" data-l="Wizytówka" data-w="2" checked><b>Wizytówka</b><em>2 500 zł</em></label><label class="opt" data-d="Do 5 podstron, np. osobna dla każdej usługi. Lepsza widoczność w Google."><input type="radio" name="typ" value="4500" data-l="Strona firmowa" data-w="4"><b>Strona firmowa</b><em>4 500 zł</em></label><label class="opt" data-d="Koszyk, płatność BLIK i kartą, powiadomienia o zamówieniach."><input type="radio" name="typ" value="8000" data-l="Sklep" data-w="6"><b>Sklep</b><em>8 000 zł</em></label></div><p class="opt-d" aria-live="polite"></p></div>
+  <div class="pv" data-for="k-podstrony"><p class="pv-big">Ile dodatkowych podstron?</p><div class="range-row"><input type="range" id="c-pages" min="0" max="15" value="0" aria-label="Dodatkowe podstrony"><output id="c-pages-o">0</output></div><p class="opt-d on">400 zł za każdą. Przydaje się, gdy masz dużo usług albo chcesz pisać aktualności.</p></div>
+  <div class="pv" data-for="k-dodatki"><p class="pv-big">Co jeszcze ma umieć?</p><div class="opts two"><label class="opt chk" data-d="Klient sam wybiera termin, a Ty dostajesz go w kalendarzu."><input type="checkbox" value="1500" data-l="Rezerwacje online" data-w="1"><b>Rezerwacje online</b><em>+1 500 zł</em></label><label class="opt chk" data-d="Sam zmieniasz ceny, zdjęcia i godziny, bez pisania do mnie."><input type="checkbox" value="1200" data-l="Panel do edycji" data-w="1"><b>Panel do edycji</b><em>+1 200 zł</em></label><label class="opt chk" data-d="Cała strona po angielsku, z przełącznikiem języka."><input type="checkbox" value="1200" data-l="Wersja angielska" data-w="1"><b>Wersja angielska</b><em>+1 200 zł</em></label><label class="opt chk" data-d="Taki jak ten. Klient liczy cenę, a Ty dostajesz gotowe zapytanie."><input type="checkbox" value="900" data-l="Kalkulator wyceny" data-w="1"><b>Kalkulator wyceny</b><em>+900 zł</em></label><label class="opt chk" data-d="Znak, kolory i kroje pisma, spójne na stronie i w social mediach."><input type="checkbox" value="1500" data-l="Logo i brand book" data-w="1"><b>Logo i brand book</b><em>+1 500 zł</em></label></div><p class="opt-d" aria-live="polite"></p></div>
+  <div class="pv" data-for="k-opieka"><p class="pv-big">A po publikacji?</p><div class="opts three"><label class="opt" data-d="Poprawki zamawiasz, kiedy potrzebujesz."><input type="radio" name="opieka" value="0" data-l="Bez opieki" data-w="0" checked><b>Bez opieki</b><em>0 zł</em></label><label class="opt" data-d="Aktualizacje, kopie zapasowe i drobne zmiany."><input type="radio" name="opieka" value="150" data-l="Podstawowa" data-w="0"><b>Podstawowa</b><em>150 zł / mies.</em></label><label class="opt" data-d="Do tego co miesiąc jedno małe ulepszenie strony."><input type="radio" name="opieka" value="300" data-l="Z rozwojem" data-w="0"><b>Z rozwojem</b><em>300 zł / mies.</em></label></div><p class="opt-d" aria-live="polite"></p></div>
+  <div class="pv" data-for="k-w-cenie"><p class="pv-big">Niezależnie od wyboru.</p><ul class="mini"><li><b>Projekt od zera</b><span>bez szablonu</span></li><li><b>Jeden pomysł</b><span>który klienci zapamiętają</span></li><li><b>Telefon</b><span>numer zawsze pod kciukiem</span></li><li><b>Teksty</b><span>z rozmowy i opinii</span></li><li><b>SEO lokalne</b><span>Mapy Google, miejscowości</span></li><li><b>Publikacja</b><span>domena i hosting</span></li></ul></div>
+  <div class="pv" data-for="k-jak"><p class="pv-big">Siedem kroków, jedna osoba.</p><ol class="pv-steps"><li>Rozmowa</li><li>Research</li><li>Jeden pomysł</li><li>Projekt</li><li>Budowa</li><li>Publikacja</li><li>Opieka</li></ol></div>
+ </div>
+ </div>
 </section>
-<section class="sec " id="w-cenie">
-  <div class="sec-h"><h2>W każdej cenie.</h2><p class="sec-sub">Niezależnie od rodzaju strony.</p></div>
-  <ul class="cells"><li><b>Projekt od zera</b><p>Bez szablonu. Wygląd wynika z Twojej firmy.</p></li><li><b>Jeden pomysł</b><p>Coś, co klienci zapamiętają, np. tryb nocny.</p></li><li><b>Wygodna na telefonie</b><p>Numer i przyciski zawsze pod kciukiem.</p></li><li><b>Teksty</b><p>Piszę je na podstawie rozmowy i opinii.</p></li><li><b>SEO lokalne</b><p>Miejscowości, Mapy Google, dane dla wyszukiwarek.</p></li><li><b>Publikacja</b><p>Domena, hosting i zgłoszenie do Google.</p></li></ul>
-</section>
-<section class="sec lt" id="jak-pracuje">
-  <div class="sec-h"><h2>Jak to wygląda.</h2><p class="sec-sub">Siedem kroków, jedna osoba.</p></div>
-  <ol class="steps"><li><b>Rozmowa</b><p>Pytam o klientów i o to, co dziś zabiera Ci czas.</p></li><li><b>Research</b><p>Czytam opinie, oglądam miejsce i konkurencję.</p></li><li><b>Jeden pomysł</b><p>Wybieram jedną rzecz, którą klienci zapamiętają.</p></li><li><b>Projekt</b><p>Pokazuję wygląd, zanim powstanie kod. Ustalamy stałą cenę.</p></li><li><b>Budowa</b><p>Koduję od zera. Postępy widzisz pod linkiem.</p></li><li><b>Publikacja</b><p>Domena, Google, test na telefonach.</p></li><li><b>Opieka</b><p>Zostaję. Za rok poprawia ta sama osoba.</p></li></ol>
-</section>
-<section class="sec " id="przyklady">
-  <div class="sec-h"><h2>Przykłady.</h2></div>
-  <ul class="grid teaser"><li><a class="tile" href="realizacje.html#brama-olesnicka"><div class="tile-img"><img src="img/real/brama.webp" alt="Restauracja Brama Oleśnicka: pierogi, rosół i hasło Obiad jak w domu, przy Lwowskiej 31" loading="lazy" width="1440" height="900"></div><div class="tile-cap"><b>Brama Oleśnicka</b><span>Restauracja · Oleśnica</span></div></a></li><li><a class="tile" href="realizacje.html#eskander"><div class="tile-img"><img src="img/real/eskander.webp" alt="Eskander w trybie nocnym: numer dyżurny i objawy, przy których trzeba jechać od razu" loading="lazy" width="1440" height="900"></div><div class="tile-cap"><b>Eskander</b><span>Weterynarz · Miłoszyce</span></div></a></li><li><a class="tile" href="realizacje.html#strelicja"><div class="tile-img"><img src="img/real/strelicja.webp" alt="Kwiaciarnia Strelicja: strelicja i hasło Świeże kwiaty o każdej porze" loading="lazy" width="1440" height="900"></div><div class="tile-cap"><b>Kwiaciarnia Strelicja</b><span>Kwiaciarnia · Oława</span></div></a></li></ul><a class="more" href="realizacje.html">Wszystkie realizacje <i aria-hidden="true">→</i></a>
-</section>
+</form>
+<div class="cbar" id="cbar" aria-live="polite">
+  <span class="cb-p"><b><span id="c-total">2 500</span> zł</b> netto</span>
+  <span class="cb-m" id="c-month"></span>
+  <span class="cb-t" id="c-weeks">ok. 2 tygodnie</span>
+  <a class="btn" id="c-send" href="#kontakt">Wyślij wycenę <i aria-hidden="true">→</i></a>
+</div>
 <section class="sec contact-sec lt" id="kontakt">
   <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
   <div class="contact">
