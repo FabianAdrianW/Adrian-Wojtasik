@@ -23,29 +23,27 @@
   <p class="kick"><span>Aplikacje i programy</span><span>Adrian Wojtasik</span></p>
   <h1><span class="ln"><span>Program, który</span></span> <span class="ln"><span>pasuje do</span></span> <span class="ln dim"><span>Twojej pracy.</span></span></h1>
   <div class="hero-b">
-    <p class="lead">Zamiast arkusza i karteczek jedno narzędzie w przeglądarce i na telefonie. Każde demo poniżej działa, możesz je kliknąć.</p>
+    <p class="lead">Zamiast arkusza i karteczek jedno narzędzie w przeglądarce i na telefonie. Każde demo obok listy działa, możesz je kliknąć.</p>
     <div class="acts"><a class="btn" href="#rezerwacje">Zobacz dema <i aria-hidden="true">→</i></a><a class="tel" href="tel:+48791632675">791 632 675</a></div>
   </div>
 </section>
-<section class="sec split" id="rezerwacje">
-  <div class="split-t"><h2>Rezerwacje bez telefonu.</h2><p class="sec-sub">Klient sam wybiera wolny termin. Ty nie przerywasz pracy, żeby odebrać.</p><ul class="ticks"><li>kalendarz z wolnymi godzinami</li><li>potwierdzenie i przypomnienie SMS</li><li>podgląd dnia dla Ciebie</li></ul></div>
-  <div class="split-d"><div class="dm dm-rez" data-demo="rez"><p class="dm-h">Wybierz termin</p><div class="dm-days"><button type="button">Pn 15</button><button type="button" class="on">Wt 16</button><button type="button">Śr 17</button><button type="button">Cz 18</button><button type="button">Pt 19</button></div><div class="dm-hours"><button type="button">9:00</button><button type="button" disabled>10:30</button><button type="button">12:00</button><button type="button">14:00</button><button type="button" disabled>15:30</button><button type="button">17:00</button></div><p class="dm-ok" aria-live="polite">Kliknij wolną godzinę.</p></div></div>
-</section>
-<section class="sec split flip" id="wyceny">
-  <div class="split-t"><h2>Wycena w 10 sekund.</h2><p class="sec-sub">Klient przesuwa suwak i od razu widzi cenę. Ty dostajesz konkretne zapytanie.</p><ul class="ticks"><li>Twoje stawki i zasady</li><li>zapytanie z danymi na maila</li><li>mniej pytań „ile to kosztuje?”</li></ul></div>
-  <div class="split-d"><div class="dm dm-wyc" data-demo="wyc"><p class="dm-h">Wycena: malowanie mieszkania</p><label class="dm-row"><span>Metraż ścian</span><output>120 m²</output><input type="range" min="20" max="400" step="10" value="120"></label><label class="dm-chk"><input type="checkbox" data-k="mat" checked> z materiałem</label><label class="dm-chk"><input type="checkbox" data-k="gl"> z gładzią</label><p class="dm-price">Szacunkowo <b>3 360 zł</b></p><p class="dm-s">Do Ciebie trafia gotowe zapytanie z tymi danymi.</p></div></div>
-</section>
-<section class="sec split" id="panel">
-  <div class="split-t"><h2>Panel dla zespołu.</h2><p class="sec-sub">Każdy widzi swoje zadania na dziś. Ty widzisz całość.</p><ul class="ticks"><li>zadania, grafik i notatki</li><li>działa na telefonie w terenie</li><li>historia: kto, co i kiedy</li></ul></div>
-  <div class="split-d"><div class="dm dm-pan" data-demo="pan"><p class="dm-h">Dzisiaj · Marek <span class="dm-prog">1 / 4</span></p><ul><li><label><input type="checkbox" checked><span>Oddzwonić do p. Nowak</span></label></li><li><label><input type="checkbox"><span>Zamówić materiał na wtorek</span></label></li><li><label><input type="checkbox"><span>Wysłać fakturę 12/2026</span></label></li><li><label><input type="checkbox"><span>Zdjęcia z realizacji</span></label></li></ul><div class="dm-bar"><i></i></div></div></div>
-</section>
-<section class="sec split flip" id="eyelingo">
-  <div class="split-t"><h2>Przykład: Eyelingo.</h2><p class="sec-sub">Moja aplikacja do nauki języków. Fiszki pojawiają się nad tym, nad czym pracujesz.</p><ul class="ticks"><li>14 języków, od A1 do C2</li><li>przeglądarka, telefon i komputer</li><li><a href="https://www.eyelingo.app" rel="noopener">eyelingo.app ↗</a></li></ul></div>
-  <div class="split-d"><div class="dm dm-ey" data-demo="ey"><div class="dm-win"><i></i><i></i><i></i><span>Raport_kwartalny.docx</span></div><div class="dm-doc"><p></p><p></p><p class="s"></p><p></p><p class="s"></p><p></p></div><div class="dm-card"><b>querer</b><span>chcieć</span></div></div></div>
-</section>
-<section class="sec slim" id="cena-programy">
-  <div class="sec-h"><h2>Ile to kosztuje?</h2><p class="sec-sub">Programy wyceniam po rozmowie, bo każdy robi co innego. Cenę znasz przed startem i nie rośnie, dopóki nie zmienia się zakres.</p></div>
-  <a class="btn" href="#kontakt">Opisz, czego potrzebujesz <i aria-hidden="true">→</i></a>
+<section class="wheel dm-wheel" aria-label="Spis treści">
+ <div class="stage">
+ <ol class="w-list">
+  <li class="w-item" id="rezerwacje"><button class="w-t" type="button">Rezerwacje online</button></li>
+  <li class="w-item" id="wyceny"><button class="w-t" type="button">Wycena na stronie</button></li>
+  <li class="w-item" id="panel"><button class="w-t" type="button">Panel dla zespołu</button></li>
+  <li class="w-item" id="eyelingo"><button class="w-t" type="button">Przykład: Eyelingo</button></li>
+  <li class="w-item" id="cena-programy" data-href="#kontakt"><a class="w-t" href="#kontakt">Ile to kosztuje?</a></li>
+ </ol>
+ <div class="w-pv">
+  <div class="pv" data-for="rezerwacje"><p class="pv-big">Klient sam wybiera wolny termin. Ty nie przerywasz pracy, żeby odebrać.</p><div class="dm dm-rez" data-demo="rez"><p class="dm-h">Wybierz termin</p><div class="dm-days"><button type="button">Pn 15</button><button type="button" class="on">Wt 16</button><button type="button">Śr 17</button><button type="button">Cz 18</button><button type="button">Pt 19</button></div><div class="dm-hours"><button type="button">9:00</button><button type="button" disabled>10:30</button><button type="button">12:00</button><button type="button">14:00</button><button type="button" disabled>15:30</button><button type="button">17:00</button></div><p class="dm-ok" aria-live="polite">Kliknij wolną godzinę.</p></div><ul class="ticks sm"><li>potwierdzenie i przypomnienie SMS</li><li>podgląd dnia dla Ciebie</li></ul></div>
+  <div class="pv" data-for="wyceny"><p class="pv-big">Klient przesuwa suwak i widzi cenę. Ty dostajesz konkretne zapytanie.</p><div class="dm dm-wyc" data-demo="wyc"><p class="dm-h">Wycena: malowanie mieszkania</p><label class="dm-row"><span>Metraż ścian</span><output>120 m²</output><input type="range" min="20" max="400" step="10" value="120"></label><label class="dm-chk"><input type="checkbox" data-k="mat" checked> z materiałem</label><label class="dm-chk"><input type="checkbox" data-k="gl"> z gładzią</label><p class="dm-price">Szacunkowo <b>3 360 zł</b></p><p class="dm-s">Do Ciebie trafia gotowe zapytanie z tymi danymi.</p></div><ul class="ticks sm"><li>Twoje stawki i zasady</li><li>zapytanie z danymi na maila</li></ul></div>
+  <div class="pv" data-for="panel"><p class="pv-big">Każdy widzi swoje zadania na dziś. Ty widzisz całość.</p><div class="dm dm-pan" data-demo="pan"><p class="dm-h">Dzisiaj · Marek <span class="dm-prog">1 / 4</span></p><ul><li><label><input type="checkbox" checked><span>Oddzwonić do p. Nowak</span></label></li><li><label><input type="checkbox"><span>Zamówić materiał na wtorek</span></label></li><li><label><input type="checkbox"><span>Wysłać fakturę 12/2026</span></label></li><li><label><input type="checkbox"><span>Zdjęcia z realizacji</span></label></li></ul><div class="dm-bar"><i></i></div></div><ul class="ticks sm"><li>działa na telefonie w terenie</li><li>historia: kto, co i kiedy</li></ul></div>
+  <div class="pv" data-for="eyelingo"><p class="pv-big">Moja aplikacja do nauki języków. Fiszki pojawiają się nad tym, nad czym pracujesz.</p><div class="dm dm-ey" data-demo="ey"><div class="dm-win"><i></i><i></i><i></i><span>Raport_kwartalny.docx</span></div><div class="dm-doc"><p></p><p></p><p class="s"></p><p></p><p class="s"></p><p></p></div><div class="dm-card"><b>querer</b><span>chcieć</span></div></div><ul class="ticks sm"><li>14 języków, od A1 do C2</li><li><a href="https://www.eyelingo.app" rel="noopener">eyelingo.app ↗</a></li></ul></div>
+  <div class="pv" data-for="cena-programy"><p class="pv-big">Programy wyceniam po rozmowie, bo każdy robi co innego.</p><p class="pv-txt">Cenę znasz przed startem i nie rośnie, dopóki nie zmienia się zakres.</p><a class="more" href="#kontakt">Opisz, czego potrzebujesz <i aria-hidden="true">→</i></a></div>
+ </div>
+ </div>
 </section>
 <section class="sec contact-sec" id="kontakt">
   <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>

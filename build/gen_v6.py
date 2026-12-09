@@ -145,14 +145,14 @@ HOME = [
   f'<a class="pv-tel" href="{TELH}">{TEL}</a><p class="pv-txt"><a href="mailto:{MAIL}">{MAIL}</a></p>'
   f'<a class="more" href="#kontakt">Napisz wiadomość {ARR}</a>'),
 ]
-def wheel(items):
+def wheel(items, cls=""):
     def li(i, t, h):
         tag = f'<a class="w-t" href="{h}">{t}</a>' if h else f'<button class="w-t" type="button">{t}</button>'
         return f'\n  <li class="w-item" id="{i}"{f" data-href=\"{h}\"" if h else ""}>{tag}</li>'
     lis = "".join(li(i, t, h) for i, t, h, _ in items)
     pv = "".join(f'\n  <div class="pv" data-for="{i}">{c}</div>' for i, _, _, c in items)
     return f'''
-<section class="wheel" aria-label="Spis treści">
+<section class="wheel {cls}" aria-label="Spis treści">
  <div class="stage">
  <ol class="w-list">{lis}
  </ol>
@@ -252,15 +252,19 @@ DEMO_EY = ('<div class="dm dm-ey" data-demo="ey"><div class="dm-win"><i></i><i><
   '<div class="dm-doc"><p></p><p></p><p class="s"></p><p></p><p class="s"></p><p></p></div>'
   '<div class="dm-card"><b>querer</b><span>chcieć</span></div></div>')
 
+def prog(sid, title, sub, xs, demo):
+    return (sid, title, None, f'<p class="pv-big">{sub}</p>{demo}' + ticks(xs).replace('class="ticks"', 'class="ticks sm"'))
+PROG = [
+ prog("rezerwacje", "Rezerwacje online", "Klient sam wybiera wolny termin. Ty nie przerywasz pracy, żeby odebrać.", ["potwierdzenie i przypomnienie SMS", "podgląd dnia dla Ciebie"], DEMO_REZ),
+ prog("wyceny", "Wycena na stronie", "Klient przesuwa suwak i widzi cenę. Ty dostajesz konkretne zapytanie.", ["Twoje stawki i zasady", "zapytanie z danymi na maila"], DEMO_WYC),
+ prog("panel", "Panel dla zespołu", "Każdy widzi swoje zadania na dziś. Ty widzisz całość.", ["działa na telefonie w terenie", "historia: kto, co i kiedy"], DEMO_PAN),
+ prog("eyelingo", "Przykład: Eyelingo", "Moja aplikacja do nauki języków. Fiszki pojawiają się nad tym, nad czym pracujesz.", ["14 języków, od A1 do C2", '<a href="https://www.eyelingo.app" rel="noopener">eyelingo.app ↗</a>'], DEMO_EY),
+ ("cena-programy", "Ile to kosztuje?", "#kontakt", f'<p class="pv-big">Programy wyceniam po rozmowie, bo każdy robi co innego.</p><p class="pv-txt">Cenę znasz przed startem i nie rośnie, dopóki nie zmienia się zakres.</p><a class="more" href="#kontakt">Opisz, czego potrzebujesz {ARR}</a>'),
+]
 page("aplikacje", head("Aplikacje i programy dla firm | Adrian Wojtasik",
   "Programy szyte pod Twoją firmę: rezerwacje, wyceny online, panele dla pracowników. Działają w przeglądarce i na telefonie.", "img/real/eyelingo-phone.webp", cur="aplikacje.html")
- + hero("Aplikacje i programy", ["Program, który", "pasuje do", "Twojej pracy."], "Zamiast arkusza i karteczek jedno narzędzie w przeglądarce i na telefonie. Każde demo poniżej działa, możesz je kliknąć.", ("#rezerwacje", "Zobacz dema"))
- + split("rezerwacje", "Rezerwacje bez telefonu.", "Klient sam wybiera wolny termin. Ty nie przerywasz pracy, żeby odebrać.", ticks(["kalendarz z wolnymi godzinami", "potwierdzenie i przypomnienie SMS", "podgląd dnia dla Ciebie"]), DEMO_REZ)
- + split("wyceny", "Wycena w 10 sekund.", "Klient przesuwa suwak i od razu widzi cenę. Ty dostajesz konkretne zapytanie.", ticks(["Twoje stawki i zasady", "zapytanie z danymi na maila", "mniej pytań „ile to kosztuje?”"]), DEMO_WYC, True)
- + split("panel", "Panel dla zespołu.", "Każdy widzi swoje zadania na dziś. Ty widzisz całość.", ticks(["zadania, grafik i notatki", "działa na telefonie w terenie", "historia: kto, co i kiedy"]), DEMO_PAN)
- + split("eyelingo", "Przykład: Eyelingo.", "Moja aplikacja do nauki języków. Fiszki pojawiają się nad tym, nad czym pracujesz.", ticks(["14 języków, od A1 do C2", "przeglądarka, telefon i komputer", '<a href="https://www.eyelingo.app" rel="noopener">eyelingo.app ↗</a>']), DEMO_EY, True)
- + sec("cena-programy", "Ile to kosztuje?", "Programy wyceniam po rozmowie, bo każdy robi co innego. Cenę znasz przed startem i nie rośnie, dopóki nie zmienia się zakres.", f'<a class="btn" href="#kontakt">Opisz, czego potrzebujesz {ARR}</a>', "slim")
- + CONTACT + foot())
+ + hero("Aplikacje i programy", ["Program, który", "pasuje do", "Twojej pracy."], "Zamiast arkusza i karteczek jedno narzędzie w przeglądarce i na telefonie. Każde demo obok listy działa, możesz je kliknąć.", ("#rezerwacje", "Zobacz dema"))
+ + wheel(PROG, "dm-wheel") + CONTACT + foot())
 
 # ---------------- automatyzacje: schematy ----------------
 def flow(nodes, toast):
@@ -328,14 +332,19 @@ def case(p):
             f'<div class="blk"><h3>Decyzje</h3><ul>{decs}</ul></div>'
             f'<dl class="kv">{kv}</dl></div></div></div></article>')
 
+def rprev(p):
+    tri = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in zip(("Wyzwanie", "Rozwiązanie", "Wyróżnik"), p["tri"]))
+    return (f'<a class="tile pv-tile" href="#{p["slug"]}" data-case="{p["slug"]}">{tile_img(p)}</a>'
+            f'<p class="pv-meta">{status(p)}<span>{p["kind"]} · {p["place"]}</span></p>'
+            f'<dl class="pv-dl pv-tri">{tri}</dl>'
+            f'<a class="more" href="#{p["slug"]}" data-case="{p["slug"]}">Zobacz całą stronę {ARR}</a>')
+RW = [("r-" + p["slug"], escape(p["short"]), None, rprev(p)) for p in P]
 REAL = f'''
 <section class="r-hero" id="top">
   <h1>Realizacje<sup>{len(P)}</sup></h1>
-  <p class="lead">Każdy projekt od pomysłu do gotowej strony. Kliknij kartę, żeby zobaczyć całą stronę od góry do dołu.</p>
+  <p class="lead">Każdy projekt od pomysłu do gotowej strony, z podglądem całej strony.</p>
 </section>
-<ul class="grid" aria-label="Wszystkie realizacje">
-''' + "\n".join(f"  <li>{tile(p)}</li>" for p in P) + f'''
-</ul>
+''' + wheel(RW, "rl-wheel") + f'''
 <div class="r-end"><p>Następna może być Twoja firma.</p><a class="btn" href="#kontakt">Opisz pomysł {ARR}</a></div>
 <dialog class="cs" id="cs" aria-label="Realizacja">
   <div class="cs-bg" aria-hidden="true"><img alt=""><img alt=""></div>

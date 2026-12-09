@@ -17,7 +17,8 @@
   var idx=function(s){for(var k=0;k<items.length;k++)if(items[k].dataset.slug===s)return k;return -1};
   var close=function(){if(cs.open)cs.close()};
   cs.addEventListener('close',function(){root.classList.remove('cs-open');cur=-1;if(location.hash)history.replaceState(null,'',location.pathname);if(last)last.focus()});
-  d.querySelectorAll('.tile[data-case]').forEach(function(a){a.addEventListener('click',function(e){var k=idx(a.dataset.case);if(k<0)return;e.preventDefault();last=a;show(k,true)})});
+  d.querySelectorAll('[data-case]').forEach(function(a){a.addEventListener('click',function(e){var k=idx(a.dataset.case);if(k<0)return;e.preventDefault();last=a;show(k,true)})});
+  d.querySelectorAll('.rl-wheel .w-item').forEach(function(li){li.querySelector('.w-t').addEventListener('click',function(){if(!li.classList.contains('on'))return;var k=idx(li.id.slice(2));if(k>=0){last=li.querySelector('.w-t');show(k,true)}})});
   d.getElementById('csX').addEventListener('click',close);
   d.getElementById('csPrev').addEventListener('click',function(){show(cur-1,false)});
   d.getElementById('csNext').addEventListener('click',function(){show(cur+1,false)});

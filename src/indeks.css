@@ -98,6 +98,18 @@ h1 .dim{color:var(--faint)}
 .pv-prices b{color:var(--fg);font-weight:500;white-space:nowrap}
 .pv-tel{display:block;font-size:clamp(1.8rem,3.4vw,3rem);font-weight:500;letter-spacing:-.04em;margin-bottom:.4rem}
 .pv .more{margin-top:1.8rem}
+.pv .dm{max-width:none;padding:1.3rem 1.4rem}
+.pv .dm-ey{aspect-ratio:16/10}
+.ticks.sm{margin-top:1.2rem;gap:.4rem;font-size:.9375rem;color:var(--mut)}
+.pv-tile{display:block}
+.pv-tile .tile-img{border-radius:12px}
+.pv-meta{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:1rem 0 .9rem;font-size:.84rem;color:var(--mut)}
+.pv-meta .st{color:var(--fg)}
+.pv-tri{gap:.55rem;font-size:.9375rem}
+.pv-tri div{grid-template-columns:6.5rem 1fr}
+.pv-tri dd{color:var(--fg)}
+.rl-wheel .pv .more{margin-top:1.2rem}
+.rl-wheel .pv,.dm-wheel .pv{max-width:36rem}
 .top nav a[aria-current]{color:var(--fg)}
 
 /* sekcje podstron */
@@ -312,6 +324,10 @@ html:not(.js) .pv{position:static;opacity:1;visibility:visible;margin-bottom:3re
   .w-pv{left:var(--pad);right:var(--pad);top:48%;transform:none}
   .pv{top:0;transform:translateY(16px)}.pv.on{transform:none}
   .pv-steps{columns:1}
+  .pv-tri div:not(:last-child),.pv .ticks.sm{display:none}
+  .pv .dm{padding:1rem}
+  .rl-wheel .w-pv,.dm-wheel .w-pv{top:42%}
+  .rl-wheel .w-list,.dm-wheel .w-list{inset:11% 0 auto 0;height:28%}
   .split,.split.flip{grid-template-columns:1fr}.split.flip .split-t{order:0}
   .calc{grid-template-columns:1fr}.calc-out{position:static}
   .cells{grid-template-columns:1fr}
