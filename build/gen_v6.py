@@ -248,8 +248,14 @@ DEMO_WYC = ('<div class="dm dm-wyc" data-demo="wyc"><p class="dm-h">Wycena: malo
 TASKS = ["Oddzwonić do p. Nowak", "Zamówić materiał na wtorek", "Wysłać fakturę 12/2026", "Zdjęcia z realizacji"]
 DEMO_PAN = ('<div class="dm dm-pan" data-demo="pan"><p class="dm-h">Dzisiaj · Marek <span class="dm-prog">1 / 4</span></p><ul>' +
   "".join(f'<li><label><input type="checkbox"{" checked" if i == 0 else ""}><span>{t}</span></label></li>' for i, t in enumerate(TASKS)) + '</ul><div class="dm-bar"><i></i></div></div>')
-DEMO_EY = ('<div class="dm dm-ey" data-demo="ey"><div class="dm-win"><i></i><i></i><i></i><span>Raport_kwartalny.docx</span></div>'
-  '<div class="dm-doc"><p></p><p></p><p class="s"></p><p></p><p class="s"></p><p></p></div>'
+XL = [('Raport sprzedaży: IV kwartał 2026', '', '', ''), ('Klient', 'Miasto', 'Zamówienia', 'Wartość netto'), ('Kwiaciarnia Strelicja', 'Oława', '14', '8 420,00'), ('Phở Việt', 'Oława', '9', '5 130,00'), ('Brama Oleśnicka', 'Oleśnica', '11', '6 975,00'), ('Eskander', 'Miłoszyce', '6', '3 240,00'), ('Polfinans', 'Wrocław', '8', '4 880,00'), ('qmala.pl', 'Wrocław', '5', '2 950,00'), ('', '', 'Suma', '31 595,00')]
+DEMO_EY = ('<div class="dm dm-ey" data-demo="ey"><div class="xl">'
+  '<div class="xl-top"><span class="xl-logo">X</span><span>Sprzedaz_Q4.xlsx</span><em>Zapisano</em></div>'
+  '<div class="xl-tabs"><b>Narzędzia główne</b><span>Wstawianie</span><span>Formuły</span><span>Dane</span><span>Widok</span></div>'
+  '<div class="xl-fx"><span class="xl-ref">D9</span><i>fx</i><span>=SUMA(D3:D8)</span></div>'
+  '<table class="xl-grid"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>' +
+  "".join(f'<tr><th>{i+1}</th>' + "".join(f'<td{" class=\"h\"" if i == 1 else (" class=\"n\"" if j >= 2 and c else "")}{" id=\"xl-sel\"" if (i, j) == (8, 3) else ""}>{c}</td>' for j, c in enumerate(r)) + '</tr>' for i, r in enumerate(XL)) +
+  '</tbody></table><div class="xl-sheets"><b>Q4 2026</b><span>Klienci</span><span>+</span></div></div>'
   '<div class="dm-card"><b>querer</b><span>chcieć</span></div></div>')
 
 def prog(sid, title, sub, xs, demo):
@@ -258,7 +264,7 @@ PROG = [
  prog("rezerwacje", "Rezerwacje online", "Klient sam wybiera wolny termin. Ty nie przerywasz pracy, żeby odebrać.", ["potwierdzenie i przypomnienie SMS", "podgląd dnia dla Ciebie"], DEMO_REZ),
  prog("wyceny", "Wycena na stronie", "Klient przesuwa suwak i widzi cenę. Ty dostajesz konkretne zapytanie.", ["Twoje stawki i zasady", "zapytanie z danymi na maila"], DEMO_WYC),
  prog("panel", "Panel dla zespołu", "Każdy widzi swoje zadania na dziś. Ty widzisz całość.", ["działa na telefonie w terenie", "historia: kto, co i kiedy"], DEMO_PAN),
- prog("eyelingo", "Przykład: Eyelingo", "Moja aplikacja do nauki języków. Fiszki pojawiają się nad tym, nad czym pracujesz.", ["14 języków, od A1 do C2", '<a href="https://www.eyelingo.app" rel="noopener">eyelingo.app ↗</a>'], DEMO_EY),
+ prog("eyelingo", "Przykład: Eyelingo", "Moja aplikacja do nauki języków. Fiszki pojawiają się w tle Twojej pracy, a nauka odbywa się ambientowo.", ["14 języków, od A1 do C2", '<a href="https://www.eyelingo.app" rel="noopener">eyelingo.app ↗</a>'], DEMO_EY),
  ("cena-programy", "Ile to kosztuje?", "#kontakt", f'<p class="pv-big">Programy wyceniam po rozmowie, bo każdy robi co innego.</p><p class="pv-txt">Cenę znasz przed startem i nie rośnie, dopóki nie zmienia się zakres.</p><a class="more" href="#kontakt">Opisz, czego potrzebujesz {ARR}</a>'),
 ]
 page("aplikacje", head("Aplikacje i programy dla firm | Adrian Wojtasik",

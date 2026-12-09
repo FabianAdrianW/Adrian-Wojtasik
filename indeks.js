@@ -34,8 +34,13 @@ function frame(){
       const sc=1-Math.min(ad,3)*.17,op=ad>2.4?0:Math.max(0,1-ad*.6);
       it.style.transform=`translate3d(0,calc(${(d*G).toFixed(2)}px - 50%),0) scale(${sc.toFixed(4)})`;it.style.opacity=op.toFixed(3);
       it.style.visibility=op<.02?'hidden':'';it.style.transformOrigin='left center'});
-    if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a}});
+    if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a;fit(o)}});
   if(again)requestAnimationFrame(frame);else running=false}
+/* podgląd zawsze mieści się w oknie: w razie potrzeby lekko się zmniejsza */
+function fit(o){const pv=o.pvs[o.active],box=o.w.querySelector('.w-pv');if(!pv||!box)return;
+  const mob=innerWidth<760,avail=mob?innerHeight*(1-.42)-24:innerHeight-150,h=pv.offsetHeight;
+  box.style.setProperty('--fit',h>avail?Math.max(.6,avail/h).toFixed(3):1)}
+addEventListener('resize',()=>wheels.forEach(fit));
 const kick=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
 
