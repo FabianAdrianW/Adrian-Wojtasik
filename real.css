@@ -117,3 +117,14 @@ html.cs-open{overflow:hidden}
   .tile-cap{flex-direction:column;gap:2px}
   .ey-cover{grid-template-columns:1fr;padding:8%}.ey-cover .phone{display:none}
 }
+
+/* suwaki w podglądzie: cienkie, w kolorach strony */
+.win-view,.cs-side,.cs-item{scrollbar-width:thin;scrollbar-color:rgba(20,20,19,.38) transparent}
+.cs-side,.cs-item{scrollbar-color:rgba(236,234,228,.28) transparent}
+.win-view::-webkit-scrollbar,.cs-side::-webkit-scrollbar,.cs-item::-webkit-scrollbar{width:6px;height:6px}
+.win-view::-webkit-scrollbar-track,.cs-side::-webkit-scrollbar-track,.cs-item::-webkit-scrollbar-track{background:transparent;margin:14px 0}
+.win-view::-webkit-scrollbar-button,.cs-side::-webkit-scrollbar-button,.cs-item::-webkit-scrollbar-button{display:none;height:0;width:0}
+.win-view::-webkit-scrollbar-thumb{background:rgba(20,20,19,.38);border-radius:99px;border:1px solid rgba(255,255,255,.4)}
+.cs-side::-webkit-scrollbar-thumb,.cs-item::-webkit-scrollbar-thumb{background:rgba(236,234,228,.28);border-radius:99px}
+.win-view::-webkit-scrollbar-thumb:hover{background:rgba(20,20,19,.6)}
+.cs-side::-webkit-scrollbar-thumb:hover,.cs-item::-webkit-scrollbar-thumb:hover{background:rgba(236,234,228,.5)}

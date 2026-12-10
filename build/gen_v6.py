@@ -297,7 +297,7 @@ def ext_links(p):
     return "".join(out)
 def win(k, label, hidden=False):
     return (f'<div class="win-view" id="w-{k}" tabindex="0" role="region" aria-label="Cała strona {escape(label)}, przewijana"{" hidden" if hidden else ""}>'
-            f'<img src="img/real/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="1200" loading="lazy" decoding="async"></div>')
+            f'<img src="img/real/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="1440" loading="lazy" decoding="async"></div>')
 def case(p):
     if p.get("ey"):
         view = ('<div class="ey-cover"><div><img class="ey-logo" src="img/real/eyelingo-logo.webp" alt="Eyelingo, see the progress" width="900" height="209" loading="lazy">'

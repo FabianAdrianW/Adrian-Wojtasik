@@ -25,7 +25,7 @@ P = [
   dict(
     slug="nasza-tattoo", tri=("Klient szuka konkretnego artysty, nie studia.", "Profil każdego z 10 artystów i galeria z filtrami.", "Studio samo dodaje prace w prostym panelu."), key="tattoo", name="NASZA Tattoo Shop", short="NASZA Tattoo Shop",
     kind="Studio tatuażu", place="Wrocław", status=WIP, links=[], home="l",
-    alt="NASZA Tattoo Shop: galeria prac z filtrami po stylu, miejscu na ciele i artyście",
+    alt="NASZA Tattoo Shop: ściana z grafikami w studiu i hasło Twój wzór. Nasze miejsce.",
     teaser="Kamienica z wysokimi sufitami i dziesięcioro artystów. Każdy ma swoją podstronę z kolażem prac, a galerię filtrujesz po stylu albo po osobie. Studio samo dodaje zdjęcia w prostym panelu.",
     start="Do studia nie przychodzi się po „tatuaż”, tylko do konkretnej osoby. W NASZA Tattoo Shop pracuje dziesięcioro artystów, każdy w innym stylu, do tego goście z innych studiów i makijaż permanentny. Strona musiała pomóc wybrać, do kogo napisać.",
     did="Brand book i moodboard, potem strona z <strong>20 podstronami</strong>. Każdy artysta ma profil z kolażem prac. Galeria pokazuje wszystkie prace w mozaice na całą szerokość, z filtrami po stylu, miejscu na ciele i artyście. Doszły vouchery z podglądem karty, strona gości, makijaż permanentny i FAQ z wyszukiwarką. Formularz „Opisz swój pomysł” trafia do studia, które dobiera osobę.",
@@ -54,8 +54,8 @@ P = [
   dict(
     slug="eskander", tri=("Klienci nie znali cen ani dopłaty nocnej.", "Cennik orientacyjny i podstrona „Nagły przypadek”.", "Po zamknięciu strona sama przechodzi w tryb nocny."), key="eskander", name="Eskander, przychodnia weterynaryjna", short="Eskander",
     kind="Weterynarz", place="Miłoszyce", status=PREVIEW,
-    links=[("Eskander", "https://fabianadrianw.github.io/eskander_vet/")], home="c", swap="eskander-noc",
-    alt="Eskander w trybie nocnym: numer dyżurny i objawy, przy których trzeba jechać od razu",
+    links=[("Eskander", "https://fabianadrianw.github.io/eskander_vet/")], home="c",
+    alt="Eskander w trybie dziennym: hasło Z miłości do zwierząt. O każdej porze. i zdjęcie przychodni",
     teaser="Po zamknięciu przychodni strona sama przechodzi w tryb nocny: na górze numer dyżurny i objawy, przy których trzeba jechać od razu. W dzień pokazuje usługi, zespół i cennik.",
     start="Przychodnia na osiedlu Przylesie w Miłoszycach przyjmuje w dzień, a po godzinach odbiera telefon dyżurny. W opiniach ludzie chwalili jedno: telefon zawsze odbierany, także w nocy i w święta. Narzekali na drugie: nie wiedzieli, ile zapłacą, a dopłata nocna była zaskoczeniem.",
     did="Lekki brand book i strona z podstronami: <strong>usługi, zespół, cennik, pierwsza wizyta, nagły przypadek i kontakt</strong>. Całość opowiada jedną historię: od dnia do nocy.",
