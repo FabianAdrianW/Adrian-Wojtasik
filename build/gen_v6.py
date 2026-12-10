@@ -235,15 +235,15 @@ DEMO_WYC = ('<div class="dm dm-wyc" data-demo="wyc"><p class="dm-h">Wycena: malo
 TASKS = ["Oddzwonić do p. Nowak", "Zamówić materiał na wtorek", "Wysłać fakturę 12/2026", "Zdjęcia z realizacji"]
 DEMO_PAN = ('<div class="dm dm-pan" data-demo="pan"><p class="dm-h">Dzisiaj · Marek <span class="dm-prog">1 / 4</span></p><ul>' +
   "".join(f'<li><label><input type="checkbox"{" checked" if i == 0 else ""}><span>{t}</span></label></li>' for i, t in enumerate(TASKS)) + '</ul><div class="dm-bar"><i></i></div></div>')
-XL = [('Raport sprzedaży: IV kwartał 2026', '', '', ''), ('Klient', 'Miasto', 'Zamówienia', 'Wartość netto'), ('Kwiaciarnia Strelicja', 'Oława', '14', '8 420,00'), ('Phở Việt', 'Oława', '9', '5 130,00'), ('Brama Oleśnicka', 'Oleśnica', '11', '6 975,00'), ('Eskander', 'Miłoszyce', '6', '3 240,00'), ('Polfinans', 'Wrocław', '8', '4 880,00'), ('qmala.pl', 'Wrocław', '5', '2 950,00'), ('', '', 'Suma', '31 595,00')]
+XL = [('Wydatki firmowe: grudzień 2026', '', '', ''), ('Pozycja', 'Kategoria', 'Data', 'Kwota brutto'), ('Czynsz za biuro', 'Lokal', '01.12', '1 800,00'), ('Biuro rachunkowe', 'Usługi', '03.12', '450,00'), ('Paliwo', 'Transport', '05.12', '612,40'), ('Telefon i internet', 'Media', '08.12', '189,00'), ('Hosting i domena', 'IT', '10.12', '96,00'), ('Materiały biurowe', 'Biuro', '11.12', '143,70'), ('', '', 'Suma', '3 291,10')]
 DEMO_EY = ('<div class="dm dm-ey" data-demo="ey"><div class="xl">'
-  '<div class="xl-top"><span class="xl-logo">X</span><span>Sprzedaz_Q4.xlsx</span><em>Zapisano</em></div>'
+  '<div class="xl-top"><span class="xl-logo">X</span><span>Wydatki_2026.xlsx</span><em>Zapisano</em></div>'
   '<div class="xl-tabs"><b>Narzędzia główne</b><span>Wstawianie</span><span>Formuły</span><span>Dane</span><span>Widok</span></div>'
   '<div class="xl-fx"><span class="xl-ref">D9</span><i>fx</i><span>=SUMA(D3:D8)</span></div>'
   '<table class="xl-grid"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>' +
   "".join(f'<tr><th>{i+1}</th>' + "".join(f'<td{" class=\"h\"" if i == 1 else (" class=\"n\"" if j >= 2 and c else "")}{" id=\"xl-sel\"" if (i, j) == (8, 3) else ""}>{c}</td>' for j, c in enumerate(r)) + '</tr>' for i, r in enumerate(XL)) +
-  '</tbody></table><div class="xl-sheets"><b>Q4 2026</b><span>Klienci</span><span>+</span></div></div>'
-  '<div class="dm-card"><b>querer</b><span>chcieć</span></div></div>')
+  '</tbody></table><div class="xl-sheets"><b>Grudzień</b><span>Listopad</span><span>+</span></div></div>'
+  '<div class="dm-card" aria-hidden="true"><div class="fc-top"><span>Praca  ·  A2  ·  Hiszpański</span><em>✓ 128 słów</em></div><b>el trabajo</b><span class="fc-tr">praca</span></div></div>')
 
 def prog(sid, title, sub, xs, demo):
     return (sid, title, None, f'<p class="pv-big">{sub}</p>{demo}' + ticks(xs).replace('class="ticks"', 'class="ticks sm"'))

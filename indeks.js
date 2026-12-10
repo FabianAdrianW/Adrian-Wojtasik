@@ -84,9 +84,9 @@ $$('[data-demo=wyc]').forEach(d=>{const r=d.querySelector('input[type=range]'),o
     o.textContent=m+' m²';pr.textContent=fmt(Math.round(m*(18+(mat?10:0)+(gl?22:0))/10)*10)+' zł'};d.addEventListener('input',u);u()});
 $$('[data-demo=pan]').forEach(d=>{const bx=[...d.querySelectorAll('input')],pg=d.querySelector('.dm-prog'),bi=d.querySelector('.dm-bar i');
   const u=()=>{const c=bx.filter(x=>x.checked).length;pg.textContent=`${c} / ${bx.length}`;bi.style.width=(c/bx.length*100)+'%'};d.addEventListener('change',u);u()});
-$$('[data-demo=ey]').forEach(d=>{const words=[['querer','chcieć'],['la ventana','okno'],['aprender','uczyć się'],['el trabajo','praca']];let k=0,t;
+$$('[data-demo=ey]').forEach(d=>{const words=[['el trabajo','praca'],['el gasto','wydatek'],['la factura','faktura'],['el presupuesto','budżet']];let k=0,t;
   const card=d.querySelector('.dm-card');
-  const cycle=()=>{d.classList.add('pop');t=setTimeout(()=>{d.classList.remove('pop');t=setTimeout(()=>{k=(k+1)%words.length;card.querySelector('b').textContent=words[k][0];card.querySelector('span').textContent=words[k][1];cycle()},900)},2600)};
+  const cycle=()=>{d.classList.add('pop');t=setTimeout(()=>{d.classList.remove('pop');t=setTimeout(()=>{k=(k+1)%words.length;card.querySelector('b').textContent=words[k][0];card.querySelector('.fc-tr').textContent=words[k][1];cycle()},900)},2600)};
   new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!t)cycle()}else{clearTimeout(t);t=0;d.classList.remove('pop')}},{threshold:.4}).observe(d)});
 
 /* schematy automatyzacji: kropka biegnie, węzły się zapalają, na końcu powiadomienie */
