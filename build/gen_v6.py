@@ -43,7 +43,7 @@ def hero(kick, h1, lead=None, cta=("#kontakt", "Zapytaj o wycenę"), sub=True):
     left = f'<p class="lead">{lead}</p>' if lead else '<p class="facts"><span><b>od 2 500 zł</b> netto za wizytówkę</span><span><b>1 dzień</b> na odpowiedź</span><span><b>1 osoba</b> od rozmowy do publikacji</span></p>'
     return f'''
 <section class="hero{' sub' if sub else ''}" id="top">
-  <p class="kick"><span>{kick}</span><span>Adrian Wojtasik</span></p>
+  {"" if sub else f'<p class="kick"><span>{kick}</span><span>Adrian Wojtasik</span></p>'}
   <h1>{ln.strip()}</h1>
   <div class="hero-b">
     {left}
@@ -334,7 +334,7 @@ def rprev(p):
 RW = [("r-" + p["slug"], escape(p["short"]), None, rprev(p)) for p in P]
 REAL = f'''
 <section class="r-hero" id="top">
-  <h1>Realizacje<sup>{len(P)}</sup></h1>
+  <h1>Realizacje</h1>
   <p class="lead">Każdy projekt od pomysłu do gotowej strony, z podglądem całej strony.</p>
 </section>
 ''' + wheel(RW, "rl-wheel") + f'''
