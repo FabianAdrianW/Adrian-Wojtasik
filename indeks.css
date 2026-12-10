@@ -226,6 +226,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--fg);width:1.05rem;heig
 .dm-ey .dm-card b{margin-top:auto;font-size:1.375rem;font-weight:700;letter-spacing:0;line-height:1.2}
 .dm-ey .dm-card .fc-tr{margin-bottom:auto;font-size:.95rem;color:rgba(200,220,255,.82);opacity:1}
 .dm-ey.pop .dm-card{opacity:.9;transform:none}
+.dm-ey .dm-card b,.dm-ey .dm-card .fc-tr{transition:opacity .18s cubic-bezier(.4,0,.2,1)}.dm-ey .dm-card.sw b,.dm-ey .dm-card.sw .fc-tr{opacity:0}
 @media(prefers-reduced-motion:reduce){.dm-ey .dm-card{transition:none}}
 
 
