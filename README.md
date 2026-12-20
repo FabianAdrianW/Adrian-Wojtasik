@@ -1,5 +1,7 @@
 # Adrian Wojtasik
 
+**Live:** https://fabianadrianw.github.io/Adrian-Wojtasik/
+
 Strona osobista i wizytówka, przez którą firmy zamawiają u mnie strony internetowe, programy i automatyzacje.
 
 **Hasło:** Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.
@@ -25,6 +27,6 @@ Poprzednie wersje: gałęzie `v5-ogrod`, `v4-czern-miod` i `v1-braz`.
 - Budowanie: `python3 build/build.py` (pliki w katalogu głównym + samodzielne `dist/*.html` do podglądu).
 - Kontrola: `python3 build/check_site.py` (brak poziomego przewijania przy 320, 390 i 1440 px, brak błędów JS).
 
-## Do uzupełnienia
+## Status
 
-Zdjęcia scen w 2K, domena (canonical `TODO-domena.pl`), ceny poza wizytówką, NIP i polityka prywatności, zgody klientów na pokazanie realizacji, opinie.
+Strona działa na GitHub Pages: https://fabianadrianw.github.io/Adrian-Wojtasik/
