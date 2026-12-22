@@ -149,9 +149,10 @@ h1 .ln>span{display:inline-block}
 .w-item:not(.on) .w-t{cursor:pointer}
 
 /* podgląd aktywnej pozycji obok slidera */
-.w-pv{position:absolute;left:52%;right:var(--pad);top:50%;transform:translateY(-50%)}
-.pv{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + 16px));opacity:0;visibility:hidden;transition:opacity .5s,transform .8s var(--ease),visibility 0s .5s;max-width:38rem}
-.pv.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .6s .08s,transform .9s .08s var(--ease),visibility 0s}
+.w-pv{position:absolute;left:52%;right:var(--pad);top:50%}
+/* położenie, skalę i przezroczystość ustawia indeks.js razem z listą po lewej, dlatego bez transition */
+.pv{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);transform-origin:left center;opacity:0;visibility:hidden;pointer-events:none;backface-visibility:hidden;max-width:38rem}
+.pv.on{pointer-events:auto}
 .pv-big{text-wrap:balance;margin:0 0 1.6rem;font-size:clamp(1.15rem,1.6vw,1.5rem);line-height:1.3;letter-spacing:-.02em;font-weight:500}
 .pv-txt{margin:0;color:var(--mut)}
 .pv-txt a:hover{color:var(--fg)}
@@ -194,7 +195,6 @@ h1 .ln>span{display:inline-block}
 .dm-wheel .dm-pan label{padding:.55rem .8rem;font-size:.875rem}
 .dm-wheel .dm-wheel .dm-card{padding:.7rem 1rem}.dm-wheel .dm-card b{font-size:1.05rem}
 .dm-wheel .ticks.sm{margin-top:.9rem;font-size:.875rem}
-.w-pv{transform:translateY(-50%) scale(var(--fit,1));transform-origin:left center}
 
 .ticks.sm{margin-top:1.2rem;gap:.4rem;font-size:.9375rem;color:var(--mut)}
 .pv-tile{display:block}
@@ -458,7 +458,7 @@ html:not(.js) .wheel{height:auto}
 html:not(.js) .stage{position:static;height:auto;padding:4rem var(--pad)}
 html:not(.js) .w-item{position:static;margin-bottom:4rem}
 html:not(.js) .w-list,html:not(.js) .w-pv{position:static}
-html:not(.js) .pv{position:static;opacity:1;visibility:visible;margin-bottom:3rem}
+html:not(.js) .pv{position:static;transform:none;pointer-events:auto;opacity:1;visibility:visible;margin-bottom:3rem}
 
 /* menu na telefonie i pasek z telefonem pod kciukiem */
 .menu{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:6.5rem var(--pad) calc(2rem + env(safe-area-inset-bottom));background:var(--bg);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
@@ -516,8 +516,8 @@ html:not(.js) .pv{position:static;opacity:1;visibility:visible;margin-bottom:3re
   .w-t{font-size:7vw;gap:.8rem}
   .w-list{inset:10% 0 auto 0;height:31%;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
   .w-item{left:var(--pad);right:var(--pad)}
-  .w-pv{left:var(--pad);right:var(--pad);top:44%;transform:scale(var(--fit,1));transform-origin:left top}
-  .pv{top:0;transform:translateY(16px)}.pv.on{transform:none}
+  .w-pv{left:var(--pad);right:var(--pad);top:44%}
+  .pv{top:0;transform:none;transform-origin:left top}
   .pv-steps{columns:1}.pv-steps.more-s{grid-template-columns:1fr;gap:.55rem}.more-s span{display:none}
   .opts.three,.opts.two{grid-template-columns:1fr 1fr}
   .calc-wheel .opt{padding:.7rem .8rem}

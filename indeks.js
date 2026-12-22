@@ -1,4 +1,4 @@
-/* Adrian Wojtasik v8.0 · slider z podglądem, kalkulator, dema, schematy, formularz */
+/* Adrian Wojtasik v8.1 · slider z podglądem, kalkulator, dema, schematy, formularz */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
 R.classList.add('js');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
@@ -64,37 +64,53 @@ const wheels=$$('.wheel').map(w=>{
 const top=el=>el.getBoundingClientRect().top+scrollY;
 const stepPx=o=>(o.w.offsetHeight-innerHeight)/Math.max(1,o.n-1);
 function goTo(o,i,instant){scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'instant':'smooth'})}
-const gap=()=>innerWidth<760?innerHeight*.1:Math.min(Math.max(innerHeight*.15,80),150);
-let running=false;
-function frame(){
-  let again=false;
+const stageH=()=>wheels.length?wheels[0].w.querySelector('.stage').offsetHeight:innerHeight;let SH=stageH();
+const gap=()=>innerWidth<=760?SH*.1:Math.min(Math.max(SH*.15,80),150);
+const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),soft=t=>t*t*(3-2*t);
+/* Lewa lista i prawa treść jadą z jednej wartości (o.cur), więc ruszają się razem i płynnie w obie strony.
+   Między pozycjami jest lekki magnes, a po zatrzymaniu przewijania slider sam dochodzi do najbliższej. */
+let running=false,last=0,idle=false,idleT=0;
+function paint(o){
+  const G=gap(),a=clamp(Math.round(o.cur),0,o.n-1),mob=innerWidth<=760,way=mob?44:84;
+  o.items.forEach((it,i)=>{const d=i-o.cur,ad=Math.abs(d);
+    const sc=1-Math.min(ad,3)*.17,op=ad>2.4?0:Math.max(0,1-ad*.6);
+    it.style.transform=`translate3d(0,calc(${(d*G).toFixed(2)}px - 50%),0) scale(${sc.toFixed(4)})`;it.style.opacity=op.toFixed(3);
+    it.style.visibility=op<.02?'hidden':'';it.style.transformOrigin='left center'});
+  /* treść gaśnie do zera w połowie drogi, dopiero wtedy wchodzi następna: nic się na siebie nie nakłada */
+  o.pvs.forEach((p,i)=>{const d=i-o.cur,ad=Math.abs(d),op=reduce?+(i===a):soft(clamp((.5-ad)/.34,0,1)),y=reduce?0:d*way;
+    if(op<=0){if(p.style.visibility!=='hidden'){p.style.visibility='hidden';p.style.opacity='0'}}
+    else{p.style.visibility='visible';p.style.opacity=op.toFixed(3);p.style.transform=`translate3d(0,${mob?`${y.toFixed(2)}px`:`calc(-50% + ${y.toFixed(2)}px)`},0) scale(${o.fits[i].toFixed(4)})`}
+    p.style.willChange=ad<1.2?'transform,opacity':'auto'});
+  if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a;warm(o);clearTimeout(o.ct);o.ct=setTimeout(()=>clips(o),220)}}
+function frame(now){
+  let again=false;const dt=Math.min(now-last||16,50),k=1-Math.exp(-dt/95);last=now;
   wheels.forEach(o=>{
-    const len=o.w.offsetHeight-innerHeight,p=len>0?Math.min(Math.max((scrollY-top(o.w))/len,0),1)*(o.n-1):0;
-    o.cur+=reduce?(p-o.cur):(p-o.cur)*.14;if(Math.abs(p-o.cur)>.0005)again=true;else o.cur=p;
-    const G=gap(),a=Math.round(o.cur);
-    o.items.forEach((it,i)=>{const d=i-o.cur,ad=Math.abs(d);
-      const sc=1-Math.min(ad,3)*.17,op=ad>2.4?0:Math.max(0,1-ad*.6);
-      it.style.transform=`translate3d(0,calc(${(d*G).toFixed(2)}px - 50%),0) scale(${sc.toFixed(4)})`;it.style.opacity=op.toFixed(3);
-      it.style.visibility=op<.02?'hidden':'';it.style.transformOrigin='left center'});
-    if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a;fit(o);clips(o)}});
+    const len=o.w.offsetHeight-innerHeight,raw=len>0?clamp((scrollY-top(o.w))/len,0,1)*(o.n-1):0,b=Math.floor(raw),p=idle?Math.round(raw):b+(raw-b+soft(raw-b))/2;
+    const was=o.cur;o.cur+=reduce?(p-o.cur):(p-o.cur)*k;if(Math.abs(p-o.cur)>.0008)again=true;else o.cur=p;
+    if(o.cur!==was||o.active<0)paint(o)});
   if(again)requestAnimationFrame(frame);else running=false}
+/* każdy panel ma własną skalę, policzoną z góry: w trakcie przewijania nic nie zmienia rozmiaru */
+function fit(o){const box=o.w.querySelector('.w-pv');if(!box)return;
+  const avail=innerWidth<=760?SH-box.offsetTop-88:SH-150;
+  o.fits=o.pvs.map(p=>{const h=p.offsetHeight;return h>avail?Math.max(.6,avail/h):1});paint(o)}
+/* zdjęcia sąsiednich paneli są dekodowane wcześniej, żeby nie przycinały przy wejściu */
+function warm(o){[o.active,o.active+1,o.active-1].forEach(i=>{const p=o.pvs[i];if(p)p.querySelectorAll('img').forEach(m=>{if(!m.dataset.w){m.dataset.w='1';m.loading='eager';if(m.decode)m.decode().catch(()=>{})}})})}
 /* realizacje: w kafelku aktywnej pozycji leci nagranie strony */
 function clips(o){o.pvs.forEach((p,i)=>{const v=p.querySelector('video[data-clip]');if(!v)return;
   if(i===o.active&&o.seen&&!reduce&&!save){if(!v.src){v.src=clipSrc(v.dataset.clip);v.addEventListener('playing',()=>v.classList.add('go'))}const r=v.play();if(r)r.catch(()=>{})}
   else if(v.src){v.pause();if(i!==o.active){v.classList.remove('go');try{v.currentTime=0}catch(e){}}}})}
 wheels.forEach(o=>{if(o.w.querySelector('video[data-clip]'))new IntersectionObserver(es=>{o.seen=es[0].isIntersecting;clips(o)},{rootMargin:'-20% 0px -20% 0px'}).observe(o.w)});
-/* podgląd zawsze mieści się w oknie: w razie potrzeby lekko się zmniejsza */
-function fit(o){const pv=o.pvs[o.active],box=o.w.querySelector('.w-pv');if(!pv||!box)return;
-  const mob=innerWidth<=760,avail=mob?innerHeight-box.offsetTop-88:innerHeight-150,h=pv.offsetHeight;
-  box.style.setProperty('--fit',h>avail?Math.max(.6,avail/h).toFixed(3):1)}
-addEventListener('resize',()=>wheels.forEach(fit));
+let fitQ=0;const refit=()=>{if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;SH=stageH();wheels.forEach(fit)})};
+wheels.forEach(o=>{o.fits=o.pvs.map(()=>1);fit(o);if(window.ResizeObserver){const ro=new ResizeObserver(refit);o.pvs.forEach(p=>ro.observe(p))}});
+addEventListener('resize',refit);
 /* linki do pozycji slidera (np. „O mnie” z menu) trafiają na właściwą pozycję */
 const toItem=(h,inst)=>{for(const o of wheels){const i=o.items.findIndex(x=>'#'+x.id===h);if(i>=0){goTo(o,i,inst);return true}}return false};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||a.closest('.w-item')||a.pathname!==location.pathname||!a.hash)return;
   if(toItem(a.hash)){e.preventDefault();history.replaceState(null,'',a.hash)}});
 if(location.hash&&wheels.some(o=>o.items.some(x=>'#'+x.id===location.hash))){let mv=false;const go=()=>{if(!mv)toItem(location.hash,true)};
   ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>mv=true,{once:true,passive:true}));requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,150);setTimeout(go,500)})}
-const kick=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
+const kick=()=>{idle=false;clearTimeout(idleT);idleT=setTimeout(()=>{idle=true;go1()},160);go1()};
+const go1=()=>{if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
 
 /* kalkulator ceny strony */
