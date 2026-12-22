@@ -1,8 +1,8 @@
 /* Realizacje: układ i podgląd jak na mogetopomoge.pl, w czerni i bieli */
-.r-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;padding:clamp(8rem,20vh,12rem) var(--pad) clamp(2.5rem,6vh,4rem)}
-.r-hero h1{font-size:clamp(2.6rem,6vw,6rem);line-height:.9}
+.r-hero{display:grid;gap:1.2rem;padding:clamp(6.5rem,16vh,9.5rem) var(--pad) clamp(2.6rem,7vh,4.5rem)}
+.r-hero h1{font-size:clamp(2.6rem,6vw,6rem)}
 .r-hero h1 sup{font-size:.22em;font-weight:400;letter-spacing:0;vertical-align:top;margin-left:.3em;color:var(--mut)}
-.r-hero .lead{max-width:40ch}
+.r-hero .lead{max-width:52ch;font-size:clamp(1.0625rem,1.3vw,1.25rem)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2.2rem,3vw,3rem) clamp(1rem,1.6vw,1.5rem);padding:0 var(--pad);list-style:none;margin:0}
 .tile{position:relative;display:grid;gap:.9rem;color:var(--fg)}
 .tile-img{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
@@ -128,3 +128,8 @@ html.cs-open{overflow:hidden}
 .cs-side::-webkit-scrollbar-thumb,.cs-item::-webkit-scrollbar-thumb{background:rgba(236,234,228,.28);border-radius:99px}
 .win-view::-webkit-scrollbar-thumb:hover{background:rgba(20,20,19,.6)}
 .cs-side::-webkit-scrollbar-thumb:hover,.cs-item::-webkit-scrollbar-thumb:hover{background:rgba(236,234,228,.5)}
+
+/* nagranie strony w kafelku aktywnej realizacji */
+.tile-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.tile-img video.go{opacity:1}
+.tile-img::after{z-index:1}.tile-panel{z-index:2}

@@ -24,8 +24,8 @@ P = [
   ),
   dict(
     slug="nasza-tattoo", tri=("Klient szuka konkretnego artysty, nie studia.", "Profil każdego z 10 artystów i galeria z filtrami.", "Studio samo dodaje prace w prostym panelu."), key="tattoo", name="NASZA Tattoo Shop", short="NASZA Tattoo Shop",
-    kind="Studio tatuażu", place="Wrocław", status=WIP, links=[], home="l",
-    alt="NASZA Tattoo Shop: ściana z grafikami w studiu i hasło Twój wzór. Nasze miejsce.",
+    kind="Studio tatuażu", place="Wrocław", status=LIVE, links=[("naszatattooshop.pl", "https://naszatattooshop.pl")], home="l",
+    alt="NASZA Tattoo Shop: film ze studia i hasło Twój wzór. Nasze miejsce.",
     teaser="Kamienica z wysokimi sufitami i dziesięcioro artystów. Każdy ma swoją podstronę z kolażem prac, a galerię filtrujesz po stylu albo po osobie. Studio samo dodaje zdjęcia w prostym panelu.",
     start="Do studia nie przychodzi się po „tatuaż”, tylko do konkretnej osoby. W NASZA Tattoo Shop pracuje dziesięcioro artystów, każdy w innym stylu, do tego goście z innych studiów i makijaż permanentny. Strona musiała pomóc wybrać, do kogo napisać.",
     did="Brand book i moodboard, potem strona z <strong>20 podstronami</strong>. Każdy artysta ma profil z kolażem prac. Galeria pokazuje wszystkie prace w mozaice na całą szerokość, z filtrami po stylu, miejscu na ciele i artyście. Doszły vouchery z podglądem karty, strona gości, makijaż permanentny i FAQ z wyszukiwarką. Formularz „Opisz swój pomysł” trafia do studia, które dobiera osobę.",
@@ -34,7 +34,7 @@ P = [
       ("Prace grają pierwsze skrzypce", "Ciemne tło, róż i zieleń z brand booka, krój Fraunces w nagłówkach. Interfejs cofa się, żeby tatuaże było widać najlepiej."),
       ("Formularz i vouchery bez skrzynki na zapleczu", "Zapytania i zamówienia voucherów obsługuje mały serwer na Cloudflare, który od razu wysyła wiadomość do studia."),
     ],
-    kv=[("Podstrony", "20"), ("Artyści", "10"), ("Treści", "panel do samodzielnej edycji"), ("Etap", "przed publikacją")],
+    kv=[("Podstrony", "20"), ("Artyści", "10"), ("Treści", "panel do samodzielnej edycji"), ("Etap", "działa online")],
   ),
   dict(
     slug="brama-olesnicka", tri=("Rezerwacje, przyjęcia i catering szły tylko przez telefon.", "Strona z kartą i trzema formularzami.", "Złoty łuk bramy na powitanie."), key="brama", name="Brama Oleśnicka", short="Brama Oleśnicka",
@@ -68,13 +68,13 @@ P = [
     kv=[("Podstrony", "7"), ("Tryby", "dzień i noc"), ("Najważniejsze", "telefon dyżurny"), ("Etap", "podgląd roboczy")],
   ),
   dict(
-    slug="polfinans", tri=("Zamiast strony wisiał komunikat o przerwie technicznej.", "Brand book, dziewięć podstron i wersja angielska.", "Firmowa poczta działa bez zmian."), key="polfinans", name="Polfinans Grupa Partnerska", short="Polfinans",
+    slug="polfinans", tri=("Zamiast strony wisiał komunikat o przerwie technicznej.", "Dziewięć podstron i wersja angielska.", "Firmowa poczta działa bez zmian."), key="polfinans", name="Polfinans Grupa Partnerska", short="Polfinans",
     kind="Ubezpieczenia", place="Wrocław", status=LIVE,
     links=[("gppolfinans.pl", "https://www.gppolfinans.pl")], home="n",
     alt="Strona Polfinans Grupa Partnerska: nagłówek o doradztwie ubezpieczeniowym i zdjęcie domu",
-    teaser="Multiagencja ubezpieczeniowa, od 30 lat na rynku. Pierwsze zlecenie z tej strony: brand book, dziewięć podstron, wersja angielska i formularz prosto do biura.",
+    teaser="Multiagencja ubezpieczeniowa, od 30 lat na rynku. Pierwsze zlecenie z tej strony: dziewięć podstron, wersja angielska i formularz prosto do biura.",
     start="Rodzinna multiagencja ubezpieczeniowa z Wrocławia, od 30 lat na rynku. Zamiast strony klienci widzieli komunikat o przerwie technicznej na starym WordPressie. To było pierwsze zlecenie, które przyszło przez mogetopomoge.pl.",
-    did="Brand book z kolorami i krojami pisma, potem strona główna, <strong>sześć podstron o ubezpieczeniach</strong> (dom i majątek, samochód, życie, podróże, firma, gospodarstwo), poradnik na wypadek szkody i pełna wersja angielska. Formularz trafia prosto do biura, a strona ma dane strukturalne dla Google.",
+    did="Strona główna, <strong>sześć podstron o ubezpieczeniach</strong> (dom i majątek, samochód, życie, podróże, firma, gospodarstwo), poradnik na wypadek szkody i pełna wersja angielska. Formularz trafia prosto do biura, a strona ma dane strukturalne dla Google.",
     dec=[
       ("Poczta działa jak przedtem", "Domena i firmowa poczta zostały u dotychczasowego dostawcy. Zmiana strony nie dotknęła skrzynek."),
       ("Teksty z rodziną właściciela", "Treści dopracowywaliśmy razem, poprawka po poprawce, aż brzmiały tak, jak biuro rozmawia z klientami."),
@@ -140,8 +140,8 @@ P = [
   dict(
     slug="eyelingo", tri=("Czy słówka zostają w głowie, gdy widzisz je kątem oka?", "Aplikacja i program na komputer, 14 języków.", "Fiszki nad Twoją pracą, bez punktów i serii."), key="eyelingo", name="Eyelingo", short="Eyelingo",
     kind="Moja aplikacja", place="telefon i komputer", status=LIVE,
-    links=[("eyelingo.app", "https://www.eyelingo.app")], ey=True,
-    alt="",
+    links=[("eyelingo.app", "https://www.eyelingo.app")],
+    alt="Strona Eyelingo: fiszka ze słówkiem i hasło Codziennie spędzasz godziny przed ekranem. Niech coś z tego zostanie.",
     start="Eyelingo zaczęło się od badania do magisterki: czy słówka zostają w głowie, kiedy widzisz je kątem oka podczas zwykłej pracy przy komputerze.",
     did="Aplikacja w przeglądarce, którą można zainstalować na telefonie, i program na komputer. <strong>14 języków od A1 do C2</strong>, nauczyciel AI Lex, partner do rozmowy Alex i powtórki ułożone według krzywej zapominania. Program na komputer pokazuje półprzezroczyste fiszki nad tym, nad czym akurat pracujesz.",
     dec=[
@@ -153,6 +153,8 @@ P = [
   ),
 ]
 
-# Kolejność na podstronie Realizacje: pierwsze te, które działają pod własną domeną
-ORDER = ["polfinans", "am-flowers", "qmala", "eskander", "pho-viet", "nasza-tattoo", "brama-olesnicka", "strelicja", "alan", "eyelingo"]
-P.sort(key=lambda p: ORDER.index(p["slug"]))
+# Kolejność ustalił Fabian (22.12.2026): od najlepszych. WEAK = słabsza realizacja:
+# zawsze na końcu listy, nigdy w hero ani na stronie głównej. Oznaczenie jest tylko w kodzie, klienci go nie widzą.
+ORDER = ["brama-olesnicka", "alan", "eyelingo", "qmala", "eskander", "nasza-tattoo", "am-flowers", "pho-viet", "strelicja", "polfinans"]
+WEAK = {"polfinans"}
+P.sort(key=lambda p: (p["slug"] in WEAK, ORDER.index(p["slug"])))

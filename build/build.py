@@ -25,6 +25,8 @@ for p in PAGES:
     s=re.sub(r' (?:data-)?srcset="[^"]*"| sizes="[^"]*"','',h);s=re.sub(r'<link rel="preload"[^>]*>\n?','',s)
     for name,c in CSS.items(): s=s.replace(f'<link rel="stylesheet" href="{name}">',"<style>"+c+"</style>")
     for j in ["indeks.js","pracownia.js","real.js"]: s=s.replace(f'<script src="{j}" defer></script>',"<script>"+open(j,encoding="utf-8").read()+"</script>")
+    clips=[k for k in re.findall(r'data-(?:k|clip)="([a-z]+)"',h) if os.path.exists(f"img/clip/{k}.mp4")]
+    if clips: s=s.replace("</head>","<script>window.CLIPS={"+",".join(f'"{k}":"{B(f"img/clip/{k}.mp4","video/mp4")}"' for k in sorted(set(clips)))+"}</script>\n</head>",1)
     for im in sorted(set(re.findall(r'img/[\w\-./]+\.(?:webp|svg)',s))):
         if os.path.exists(im): s=s.replace(im,B(im,{"webp":"image/webp","svg":"image/svg+xml"}[im.rsplit('.',1)[1]]))
     open(f"dist/{p}.html","w",encoding="utf-8").write(s)

@@ -1,4 +1,4 @@
-/* Adrian Wojtasik v7.0 · slider z podglądem, kalkulator, dema, schematy, formularz */
+/* Adrian Wojtasik v8.0 · slider z podglądem, kalkulator, dema, schematy, formularz */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
 R.classList.add('js');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
@@ -6,14 +6,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 
 /* pasek górny */
-const bar=$('#top-bar'),lts=$$('.lt'),tm=$('meta[name=theme-color]');let tk=false;
+const bar=$('#top-bar'),lts=$$('main .lt'),tm=$('meta[name=theme-color]');let tk=false;
 const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
   const y=bar.offsetHeight/2,on=lts.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>=y});
-  if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#efece6':'#141413'}dockS();tk=false};
+  if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#e9e4da':'#141413'}dockS();tk=false};
 /* pasek na telefonie: telefon i wycena pod kciukiem, znika przy kalkulatorze i przy formularzu */
 const dock=$('#dock'),kon=$('#kontakt'),cbar=$('#cbar');
-const dockS=()=>{if(!dock)return;const k=kon?kon.getBoundingClientRect().top<innerHeight*.75:false,c=$('#calc'),cr=c&&c.getBoundingClientRect(),inC=cr&&cr.top<innerHeight*.75&&cr.bottom>innerHeight*.25;
-  dock.classList.toggle('on',scrollY>innerHeight*.55&&!k&&!inC)};
+const dockS=()=>{if(!dock)return;const k=kon?kon.getBoundingClientRect().top<innerHeight*.75:false,at=(q,a,b)=>{const e=$(q);if(!e)return false;const r=e.getBoundingClientRect();return r.top<innerHeight*a&&r.bottom>innerHeight*b};
+  dock.classList.toggle('on',scrollY>innerHeight*.55&&!k&&!at('#calc',.75,.25)&&!at('#o-mnie',.7,.3));
+  dock.classList.toggle('lt',lts.some(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight-40&&r.bottom>innerHeight-40}))};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
 /* menu na telefonie */
@@ -26,25 +27,30 @@ if(mb&&menu){menu.hidden=false;menu.inert=true;const main=$('#main');
   addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);mb.focus()}});
   matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)set(false)})}
 
-/* okno w hero: prawdziwa strona przewija się w dół, potem wchodzi następna */
-$$('[data-show]').forEach(sh=>{const box=sh.querySelector('.show-w'),fr=[...sh.querySelectorAll('.sh')],cap=sh.querySelector('.show-t'),btn=sh.querySelector('.show-p');
-  let i=0,anim=null,user=reduce,hold=false,vis=true;
-  const img=k=>fr[k].querySelector('img');
-  const load=k=>{const m=img(k);if(m.dataset.src){m.srcset=m.dataset.srcset||'';m.src=m.dataset.src;delete m.dataset.src;delete m.dataset.srcset}return m.decode?m.decode().catch(()=>{}):Promise.resolve()};
-  const sync=()=>{if(anim)(user||hold||!vis)?anim.pause():anim.play()};
-  const run=()=>{const m=img(i),d=Math.max(0,Math.min(m.offsetHeight-box.clientHeight,box.clientHeight*1.5));if(anim)anim.cancel();
-    anim=m.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,0,0)',offset:.14,easing:'cubic-bezier(.4,0,.3,1)'},{transform:`translate3d(0,${-d}px,0)`,offset:.92},{transform:`translate3d(0,${-d}px,0)`}],{duration:9500,fill:'forwards'});
-    anim.onfinish=next;sync();load((i+1)%fr.length)};
-  const next=async()=>{const n=(i+1)%fr.length;await load(n);const o=fr[i],m=fr[n],a=anim;
-    fr.forEach((f,k)=>{const on=k===n;f.classList.toggle('on',on);f.tabIndex=on?0:-1;f.toggleAttribute('aria-hidden',!on);if(!on)f.setAttribute('aria-hidden','true')});
-    cap.classList.add('sw');setTimeout(()=>{cap.querySelector('b').textContent=m.dataset.n;cap.querySelector('span').textContent=m.dataset.k;cap.classList.remove('sw')},350);
-    i=n;anim=null;run();setTimeout(()=>a&&a.cancel(),1200)};
-  const label=()=>{btn.setAttribute('aria-pressed',user);btn.setAttribute('aria-label',user?'Wznów przewijanie':'Zatrzymaj przewijanie')};
+/* nagrania prawdziwych stron: mniejszy plik na telefonie, przy oszczędzaniu danych zostają zdjęcia */
+const small=innerWidth<=760,save=navigator.connection&&navigator.connection.saveData;
+const clipSrc=k=>(window.CLIPS&&CLIPS[k])||`img/clip/${k}${small?'-s':''}.mp4`;
+
+/* ekran w hero: film z jednej strony, potem następna; nazwy pod spodem przełączają */
+$$('[data-show]').forEach(sh=>{const fr=[...sh.querySelectorAll('.sh')],nm=[...sh.querySelectorAll('.show-n button:not(.show-p)')],btn=sh.querySelector('.show-p'),n=fr.length;
+  let i=0,user=reduce||!!save,vis=true,t0=0,raf=0;
+  const vid=k=>{let v=fr[k].querySelector('video');if(!v){v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.loop=n===1;v.src=clipSrc(fr[k].dataset.k);
+      v.addEventListener('playing',()=>v.classList.add('go'));v.addEventListener('ended',()=>go((k+1)%n));fr[k].appendChild(v)}return v};
+  const img=k=>{const m=fr[k].querySelector('img');if(m.dataset.src){m.srcset=m.dataset.srcset;m.src=m.dataset.src;delete m.dataset.src;delete m.dataset.srcset}};
+  const tick=()=>{raf=0;const v=fr[i].querySelector('video');if(!v||user||!vis)return;const p=v.duration?v.currentTime/v.duration:0;if(nm[i])nm[i].style.setProperty('--p',p.toFixed(3));
+    if(p>.4&&n>1){img((i+1)%n);if(p>.55)vid((i+1)%n)}raf=requestAnimationFrame(tick)};
+  const sync=()=>{if(user||!vis){fr.forEach(f=>{const v=f.querySelector('video');if(v)v.pause()});return}
+    const v=vid(i);const pr=v.play();if(pr)pr.catch(()=>{});if(!raf)raf=requestAnimationFrame(tick)};
+  const go=k=>{if(k===i&&n>1)return;const o=fr[i];img(k);if(nm[i]){nm[i].style.removeProperty('--p');nm[i].removeAttribute('aria-current')}
+    fr.forEach((f,q)=>{const on=q===k;f.classList.toggle('on',on);f.tabIndex=on?0:-1;if(on)f.removeAttribute('aria-hidden');else f.setAttribute('aria-hidden','true')});
+    i=k;if(nm[i])nm[i].setAttribute('aria-current','true');const v=fr[i].querySelector('video');if(v)try{v.currentTime=0}catch(e){}
+    setTimeout(()=>{const ov=o.querySelector('video');if(ov&&o!==fr[i]){ov.pause();ov.classList.remove('go')}},950);sync()};
+  nm.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+  const label=()=>{btn.setAttribute('aria-pressed',user);btn.setAttribute('aria-label',user?'Włącz film':'Zatrzymaj film')};
   btn.addEventListener('click',()=>{user=!user;label();sync()});label();
-  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;sync()}});box.addEventListener('pointerleave',()=>{hold=false;sync()});
-  box.addEventListener('focusin',()=>{hold=true;sync()});box.addEventListener('focusout',()=>{hold=false;sync()});
-  new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()}).observe(sh);
-  const m0=img(0);(m0.complete?Promise.resolve():new Promise(r=>m0.addEventListener('load',r,{once:true}))).then(()=>setTimeout(run,900))});
+  /* film startuje po załadowaniu strony, żeby nie opóźniać pierwszego obrazu */
+  const start=()=>new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()},{threshold:.2}).observe(sh);
+  if(document.readyState==='complete')start();else addEventListener('load',start)});
 
 /* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
 const wheels=$$('.wheel').map(w=>{
@@ -70,8 +76,13 @@ function frame(){
       const sc=1-Math.min(ad,3)*.17,op=ad>2.4?0:Math.max(0,1-ad*.6);
       it.style.transform=`translate3d(0,calc(${(d*G).toFixed(2)}px - 50%),0) scale(${sc.toFixed(4)})`;it.style.opacity=op.toFixed(3);
       it.style.visibility=op<.02?'hidden':'';it.style.transformOrigin='left center'});
-    if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a;fit(o)}});
+    if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a;fit(o);clips(o)}});
   if(again)requestAnimationFrame(frame);else running=false}
+/* realizacje: w kafelku aktywnej pozycji leci nagranie strony */
+function clips(o){o.pvs.forEach((p,i)=>{const v=p.querySelector('video[data-clip]');if(!v)return;
+  if(i===o.active&&o.seen&&!reduce&&!save){if(!v.src){v.src=clipSrc(v.dataset.clip);v.addEventListener('playing',()=>v.classList.add('go'))}const r=v.play();if(r)r.catch(()=>{})}
+  else if(v.src){v.pause();if(i!==o.active){v.classList.remove('go');try{v.currentTime=0}catch(e){}}}})}
+wheels.forEach(o=>{if(o.w.querySelector('video[data-clip]'))new IntersectionObserver(es=>{o.seen=es[0].isIntersecting;clips(o)},{rootMargin:'-20% 0px -20% 0px'}).observe(o.w)});
 /* podgląd zawsze mieści się w oknie: w razie potrzeby lekko się zmniejsza */
 function fit(o){const pv=o.pvs[o.active],box=o.w.querySelector('.w-pv');if(!pv||!box)return;
   const mob=innerWidth<=760,avail=mob?innerHeight-box.offsetTop-88:innerHeight-150,h=pv.offsetHeight;

@@ -18,6 +18,15 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
 - Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
+## Wersja 8: jasno i otwarcie (22.12.2026)
+
+- Zasada kolorów: tam, gdzie klient czyta i decyduje, jest jasna ściana ze światłem z okna (`img/okno.webp`). Ciemno robi się tylko w Realizacjach i w stopce, żeby prace świeciły.
+- Jeden układ pierwszego ekranu na wszystkich podstronach (`hero()` w `build/gen_v6.py`): tekst po lewej na środku wysokości, obraz po prawej.
+- Ekran na stronie głównej pokazuje nagrania prawdziwych stron (`img/clip/`, nagrywa je `tools/rec.py`, zrzuty robi `tools/full.py`). Te same nagrania lecą w Realizacjach.
+- „O mnie” to osobna sekcja z portretem bez tła (`tools/portret.py`).
+- Kolejność realizacji i oznaczenie słabszych: `ORDER` i `WEAK` na końcu `build/projekty.py`. Słabsze są zawsze na końcu i nigdy na stronie głównej.
+- Źródła zrzutów: qmala.pl to repo `Qmala-website` (nie `qmala_v2`), naszatattooshop.pl to `tattoo_website`.
+
 ## Wersja 7: strona ma zbierać zapytania (22.12.2026)
 
 - Hero strony głównej i podstrony Strony: okno, w którym prawdziwe strony klientów przewijają się same (`show()` w `build/gen_v6.py`, obrazy w `img/hero/`). Zatrzymuje się po najechaniu i przyciskiem.
