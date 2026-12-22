@@ -54,7 +54,7 @@ html.cs-open{overflow:hidden}
 .tabs button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:.875rem;font-weight:500;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:all .25s}
 .tabs button[aria-selected="true"]{background:#fff;color:#0a0a0a;border-color:#fff}
 .win{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:20px;padding:6px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 40px 80px -40px rgba(0,0,0,.8)}
-.win-view{flex:1;min-height:320px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:15px;background:#fff}
+.win-view{flex:1;min-height:320px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:15px;background:#fff var(--g) top left/100% auto no-repeat local}
 .win-view[hidden]{display:none}
 .win-view img{width:100%}
 .hint{position:absolute;right:18px;bottom:18px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:.875rem;font-weight:500;color:#fff;background:rgba(10,10,10,.62)!important;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
@@ -112,6 +112,7 @@ html.cs-open{overflow:hidden}
   .win-view{min-height:0;height:58svh;flex:none}
   .ey-cover{min-height:260px}
 }
+@media (max-width:760px){.win-view{background-image:var(--gs)}}
 @media (max-width:640px){
   .grid{grid-template-columns:1fr}.kv{grid-template-columns:1fr}
   .tile-cap{flex-direction:column;gap:2px}

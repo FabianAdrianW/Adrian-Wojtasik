@@ -340,9 +340,11 @@ def ext_links(p):
         txt = f"Zobacz {label}" if p["status"] == LIVE else (f"Podgląd: {label}" if len(p["links"]) > 1 else "Podgląd roboczy")
         out.append(f'<a class="tl ext" href="{url}" target="_blank" rel="noopener">{txt}{SVG_EXT}</a>')
     return "".join(out)
+import json
+CALA = json.load(open("img/real/cala.json"))   # wymiary pełnych stron, zapisuje je tools/gora.py
 def win(k, label, hidden=False):
-    return (f'<div class="win-view" id="w-{k}" tabindex="0" role="region" aria-label="Cała strona {escape(label)}, przewijana"{" hidden" if hidden else ""}>'
-            f'<img src="img/real/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="1440" loading="lazy" decoding="async"></div>')
+    return (f'<div class="win-view" id="w-{k}" tabindex="0" role="region" aria-label="Cała strona {escape(label)}, przewijana" style="--g:url(img/real/{k}-gora.webp);--gs:url(img/real/{k}-gora-s.webp)"{" hidden" if hidden else ""}>'
+            f'<img src="img/real/{k}-cala.webp" alt="Cała strona {escape(label)}, od nagłówka do stopki" width="{CALA[k][0]}" height="{CALA[k][1]}" loading="lazy" decoding="async"></div>')
 def case(p):
     keys = [("amflowers", "AM Flowers"), ("malgorzata", "Kwiaciarnia Małgorzata")] if p.get("duo") else [(p["key"], p["short"])]
     tabs = ""
