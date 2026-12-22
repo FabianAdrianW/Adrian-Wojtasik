@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /src/
+Disallow: /brand/
+Disallow: /docs/
+
+Sitemap: https://fabianadrianw.github.io/Adrian-Wojtasik/sitemap.xml

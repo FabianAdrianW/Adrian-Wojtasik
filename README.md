@@ -18,13 +18,20 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
 - Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
+## Wersja 7: strona ma zbierać zapytania (22.12.2026)
+
+- Hero strony głównej i podstrony Strony: okno, w którym prawdziwe strony klientów przewijają się same (`show()` w `build/gen_v6.py`, obrazy w `img/hero/`). Zatrzymuje się po najechaniu i przyciskiem.
+- Telefon: menu na cały ekran i pasek „Zadzwoń / Zapytaj o wycenę” pod kciukiem.
+- Formularz: gotowa wiadomość otwiera się w WhatsAppie albo w poczcie; kontakt jest wymagany, tekst można skopiować.
+- Adres strony ustawia jedna stała `SITE` w `build/gen_v6.py` (canonical, og, sitemap, robots, 404). Po podpięciu domeny zmień tylko ją.
+
 Poprzednie wersje: gałęzie `v5-ogrod`, `v4-czern-miod` i `v1-braz`.
 
 ## Praca nad stroną
 
 - Treść wszystkich stron: `build/gen_v6.py` (jeden szablon), potem `python3 build/gen_v6.py`.
 - Wygląd i zachowanie: `src/indeks.css`, `indeks.js`; realizacje: `src/real.css`, `real.js`; pracownia kaligrafii: `pracownia.js`.
-- Budowanie: `python3 build/build.py` (pliki w katalogu głównym + samodzielne `dist/*.html` do podglądu).
+- Budowanie: `python3 build/gen_v6.py && python3 build/build.py` (pliki w katalogu głównym + samodzielne `dist/*.html` do podglądu).
 - Kontrola: `python3 build/check_site.py` (brak poziomego przewijania przy 320, 390 i 1440 px, brak błędów JS).
 
 ## Status

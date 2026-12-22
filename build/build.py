@@ -10,16 +10,17 @@ for name in ["indeks.css","real.css"]:
         d+=l.count('{')-l.count('}')
         if d<0: sys.exit(f'{name}: nadmiarowa klamra w linii {n}')
     if d: sys.exit(f'{name}: {d} niedomkniętych klamer')
-    for f in sorted(set(re.findall(r"url\(fonts/([\w\-]+)\.woff2\)",src))):
+    open(name,"w",encoding="utf-8").write(src)  # na serwer: fonty jako osobne pliki (szybszy pierwszy ekran)
+    for f in sorted(set(re.findall(r"url\(fonts/([\w\-]+)\.woff2\)",src))):  # do dist/: wszystko w jednym pliku
         src=src.replace(f"url(fonts/{f}.woff2)",f"url({B('fonts/'+f+'.woff2','font/woff2')})")
-    CSS[name]=src;open(name,"w",encoding="utf-8").write(src)
-PAGES=["index","realizacje","strony","aplikacje","automatyzacje","pracownia"]
+    CSS[name]=src
+PAGES=["index","realizacje","strony","aplikacje","automatyzacje","pracownia","404"]
 os.makedirs("dist",exist_ok=True)
 for p in PAGES:
     h=open(f"src/{p}.html",encoding="utf-8").read()
     if p=="index": h=h.replace('href="index.html#','href="#')
     open(f"{p}.html","w",encoding="utf-8").write(h)
-    s=h
+    s=re.sub(r' (?:data-)?srcset="[^"]*"| sizes="[^"]*"','',h);s=re.sub(r'<link rel="preload"[^>]*>\n?','',s)
     for name,c in CSS.items(): s=s.replace(f'<link rel="stylesheet" href="{name}">',"<style>"+c+"</style>")
     for j in ["indeks.js","pracownia.js","real.js"]: s=s.replace(f'<script src="{j}" defer></script>',"<script>"+open(j,encoding="utf-8").read()+"</script>")
     for im in sorted(set(re.findall(r'img/[\w\-./]+\.(?:webp|svg)',s))):

@@ -6,9 +6,12 @@
 <title>Automatyzacje dla firm | Adrian Wojtasik</title>
 <meta name="description" content="Automatyzacje, które robią powtarzalną pracę za Ciebie: rezerwacje, faktury, raporty i prośby o opinie.">
 <meta property="og:title" content="Automatyzacje dla firm | Adrian Wojtasik"><meta property="og:description" content="Automatyzacje, które robią powtarzalną pracę za Ciebie: rezerwacje, faktury, raporty i prośby o opinie.">
-<meta property="og:image" content="img/real/phoviet.webp"><meta property="og:locale" content="pl_PL"><meta property="og:type" content="website">
+<meta property="og:url" content="https://fabianadrianw.github.io/Adrian-Wojtasik/automatyzacje.html"><meta property="og:image" content="https://fabianadrianw.github.io/Adrian-Wojtasik/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL"><meta property="og:type" content="website"><meta property="og:site_name" content="Adrian Wojtasik"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fabianadrianw.github.io/Adrian-Wojtasik/automatyzacje.html">
 <meta name="theme-color" content="#141413">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="indeks.css">
 </head>
 <body>
@@ -17,40 +20,46 @@
   <a class="wm" href="index.html#top">Adrian Wojtasik</a>
   <nav aria-label="Główna"><a href="strony.html">Strony</a><a href="aplikacje.html">Programy</a><a href="automatyzacje.html" aria-current="page">Automatyzacje</a><a href="realizacje.html">Realizacje</a></nav>
   <a class="cta-s" href="#kontakt">Zapytaj o wycenę</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu na telefonie"><a href="index.html">Start</a><a href="strony.html">Strony</a><a href="aplikacje.html">Programy</a><a href="automatyzacje.html" aria-current="page">Automatyzacje</a><a href="realizacje.html">Realizacje</a><a href="index.html#o-mnie">O mnie</a></nav>
+  <div class="menu-b"><a class="btn" href="tel:+48791632675">Zadzwoń: 791 632 675</a><a class="more" href="https://wa.me/48791632675" rel="noopener">WhatsApp <i aria-hidden="true">→</i></a></div>
+</div>
 <main id="main">
 <section class="hero sub" id="top">
-  
   <h1><span class="ln"><span>Praca, która</span></span> <span class="ln"><span>dzieje się</span></span> <span class="ln dim"><span>sama.</span></span></h1>
+  
   <div class="hero-b">
     <p class="lead">Każdą automatyzację zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?</p>
     <div class="acts"><a class="btn" href="#rezerwacje">Zobacz przykłady <i aria-hidden="true">→</i></a><a class="tel" href="tel:+48791632675">791 632 675</a></div>
   </div>
 </section>
 <section class="sec split" id="rezerwacje">
-  <div class="split-t"><h2>Rezerwacje same trafiają do kalendarza.</h2><p class="sec-sub">Zapytanie ze strony staje się terminem, a klient dostaje przypomnienie dzień wcześniej.</p><p class="num"><b>ok. 3 h</b> tygodniowo mniej przy telefonie <small>przykład</small></p></div>
+  <div class="split-t"><h2>Rezerwacje same trafiają do kalendarza.</h2><p class="sec-sub">Zapytanie ze strony staje się terminem, a klient dostaje przypomnienie dzień wcześniej.</p><p class="num"><b>1 SMS</b> dzień przed wizytą, wysyła się sam</p></div>
   <div class="split-d"><div class="flow" data-flow><div class="fr"><span class="fn">Formularz</span><i class="fl"><b></b></i><span class="fn">Kalendarz</span><i class="fl"><b></b></i><span class="fn">SMS</span></div><div class="toast"><b>SMS · 18:00</b><span>Przypominamy o wizycie jutro o 10:00.</span></div></div></div>
 </section>
 <section class="sec split flip" id="faktury">
-  <div class="split-t"><h2>Zamówienie od razu z fakturą.</h2><p class="sec-sub">Nic nie przepisujesz. Klient dostaje fakturę, zanim spakujesz paczkę.</p><p class="num"><b>0 min</b> przepisywania danych <small>przykład</small></p></div>
+  <div class="split-t"><h2>Zamówienie od razu z fakturą.</h2><p class="sec-sub">Nic nie przepisujesz. Klient dostaje fakturę, zanim spakujesz paczkę.</p><p class="num"><b>0 min</b> przepisywania danych do faktury</p></div>
   <div class="split-d"><div class="flow" data-flow><div class="fr"><span class="fn">Zamówienie</span><i class="fl"><b></b></i><span class="fn">Faktura</span><i class="fl"><b></b></i><span class="fn">E-mail</span></div><div class="toast"><b>E-mail · teraz</b><span>Faktura FV/12/2026 w załączniku.</span></div></div></div>
 </section>
 <section class="sec split" id="raport">
-  <div class="split-t"><h2>Raport, który pisze się sam.</h2><p class="sec-sub">W piątek rano dostajesz podsumowanie tygodnia w jednej wiadomości.</p><p class="num"><b>1 wiadomość</b> zamiast pięciu arkuszy <small>przykład</small></p></div>
+  <div class="split-t"><h2>Raport, który pisze się sam.</h2><p class="sec-sub">W piątek rano dostajesz podsumowanie tygodnia w jednej wiadomości.</p><p class="num"><b>1 wiadomość</b> w piątek o 7:00, zamiast szukania po arkuszach</p></div>
   <div class="split-d"><div class="flow" data-flow><div class="fr"><span class="fn">Zamówienia</span><i class="fl"><b></b></i><span class="fn">Zestawienie</span><i class="fl"><b></b></i><span class="fn">Piątek 7:00</span></div><div class="toast"><b>Raport tygodnia</b><span>23 zamówienia · 9 zapytań · 4 terminy</span></div></div></div>
 </section>
 <section class="sec split flip" id="opinie">
-  <div class="split-t"><h2>Więcej opinii w Google.</h2><p class="sec-sub">Dzień po wizycie klient dostaje krótką prośbę z bezpośrednim linkiem.</p><p class="num"><b>2–3×</b> więcej opinii w miesiącu <small>przykład</small></p></div>
+  <div class="split-t"><h2>Więcej opinii w Google.</h2><p class="sec-sub">Dzień po wizycie klient dostaje krótką prośbę z bezpośrednim linkiem.</p><p class="num"><b>1 dotknięcie</b> i klient jest w oknie opinii Google</p></div>
   <div class="split-d"><div class="flow" data-flow><div class="fr"><span class="fn">Wizyta</span><i class="fl"><b></b></i><span class="fn">Następny dzień</span><i class="fl"><b></b></i><span class="fn">Prośba o opinię</span></div><div class="toast"><b>SMS · wtorek</b><span>Dziękujemy za wizytę! Zostaw opinię w Google.</span></div></div></div>
 </section>
 <section class="sec " id="narzedzia">
-  <div class="sec-h"><h2>Z czym łączę.</h2><p class="sec-sub">Działa na Twoich kontach, a dane zostają na serwerach w UE. Każdą automatyzację możesz w każdej chwili wyłączyć.</p></div>
+  <div class="sec-h"><h2>Z czym łączę.</h2><p class="sec-sub">Automatyzacja działa na Twoich kontach i w każdej chwili możesz ją wyłączyć.</p></div>
   <ul class="chips-l"><li>Gmail</li><li>Kalendarz Google</li><li>Arkusze Google</li><li>SMS</li><li>Fakturownia</li><li>inFakt</li><li>Messenger</li><li>WhatsApp</li><li>formularze na stronie</li><li>Make</li><li>n8n</li></ul>
 </section>
 <section class="sec contact-sec lt" id="kontakt">
   <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
   <div class="contact">
    <div class="ch-list">
+    <img class="face" src="img/adrian.webp" alt="Adrian Wojtasik" width="160" height="160" loading="lazy">
     <a class="bignum" href="tel:+48791632675">791 632 675</a>
     <a href="mailto:eyeamadrian@gmail.com">eyeamadrian@gmail.com</a>
     <button class="copy" type="button" data-copy="eyeamadrian@gmail.com">Kopiuj e-mail</button>
@@ -58,18 +67,20 @@
    </div>
    <form id="form" novalidate>
     <label>Jak masz na imię?<input name="imie" autocomplete="given-name" required></label>
-    <label>Telefon albo e-mail<input name="kontakt" autocomplete="email"></label>
-    <label class="full">Co chcesz zbudować? <small>(opcjonalnie)</small><textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
-    <button class="btn" type="submit">Wyślij wiadomość <i aria-hidden="true">→</i></button>
-    <p class="fnote" role="status" aria-live="polite">Otworzy się Twoja poczta z gotową wiadomością.</p>
+    <label>Telefon albo e-mail<input name="kontakt" autocomplete="tel" required></label>
+    <label class="full">Co chcesz zbudować?<textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
+    <div class="full sends"><button class="btn" type="submit" value="wa">Wyślij przez WhatsApp <i aria-hidden="true">→</i></button><button class="btn ghost" type="submit" value="mail">Wyślij e-mailem</button></div>
+    <p class="fnote" role="status" aria-live="polite">Otworzy się gotowa wiadomość, wystarczy ją wysłać.</p>
+    <button class="copy fcopy" type="button" hidden>Skopiuj wiadomość</button>
    </form>
   </div>
 </section>
 </main>
+<div class="dock" id="dock"><a class="btn ghost" href="tel:+48791632675">Zadzwoń</a><a class="btn" href="#kontakt">Zapytaj o wycenę</a></div>
 <footer class="foot">
   <p class="sig">Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.</p>
+  <nav class="fl" aria-label="Podstrony"><a href="strony.html">Strony</a><a href="aplikacje.html">Programy</a><a href="automatyzacje.html">Automatyzacje</a><a href="realizacje.html">Realizacje</a></nav>
   <div class="fl"><a href="tel:+48791632675">791 632 675</a><a href="mailto:eyeamadrian@gmail.com">eyeamadrian@gmail.com</a><a href="https://www.linkedin.com/in/adrian-wojtasik-224a4741a/" rel="noopener">LinkedIn</a><a href="https://github.com/FabianAdrianW" rel="noopener">GitHub</a><a href="pracownia.html">Pracownia kaligrafii</a></div>
-  <!-- TODO: NIP, forma działalności, polityka prywatności -->
   <p class="fine">Adrian Fabian Wojtasik · Nadolice Wielkie · © 2026</p>
 </footer>
 <script src="indeks.js" defer></script>

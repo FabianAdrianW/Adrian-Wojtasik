@@ -152,3 +152,7 @@ P = [
     kv=[("Języki", "14, od A1 do C2"), ("Platformy", "przeglądarka, telefon, komputer"), ("Etap", "działa online")],
   ),
 ]
+
+# Kolejność na podstronie Realizacje: pierwsze te, które działają pod własną domeną
+ORDER = ["polfinans", "am-flowers", "qmala", "eskander", "pho-viet", "nasza-tattoo", "brama-olesnicka", "strelicja", "alan", "eyelingo"]
+P.sort(key=lambda p: ORDER.index(p["slug"]))

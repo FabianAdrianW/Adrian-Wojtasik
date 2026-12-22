@@ -6,9 +6,12 @@
 <title>Aplikacje i programy dla firm | Adrian Wojtasik</title>
 <meta name="description" content="Programy szyte pod Twoją firmę: rezerwacje, wyceny online, panele dla pracowników. Działają w przeglądarce i na telefonie.">
 <meta property="og:title" content="Aplikacje i programy dla firm | Adrian Wojtasik"><meta property="og:description" content="Programy szyte pod Twoją firmę: rezerwacje, wyceny online, panele dla pracowników. Działają w przeglądarce i na telefonie.">
-<meta property="og:image" content="img/real/eyelingo-phone.webp"><meta property="og:locale" content="pl_PL"><meta property="og:type" content="website">
+<meta property="og:url" content="https://fabianadrianw.github.io/Adrian-Wojtasik/aplikacje.html"><meta property="og:image" content="https://fabianadrianw.github.io/Adrian-Wojtasik/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL"><meta property="og:type" content="website"><meta property="og:site_name" content="Adrian Wojtasik"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fabianadrianw.github.io/Adrian-Wojtasik/aplikacje.html">
 <meta name="theme-color" content="#141413">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="indeks.css">
 </head>
 <body>
@@ -17,11 +20,16 @@
   <a class="wm" href="index.html#top">Adrian Wojtasik</a>
   <nav aria-label="Główna"><a href="strony.html">Strony</a><a href="aplikacje.html" aria-current="page">Programy</a><a href="automatyzacje.html">Automatyzacje</a><a href="realizacje.html">Realizacje</a></nav>
   <a class="cta-s" href="#kontakt">Zapytaj o wycenę</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu na telefonie"><a href="index.html">Start</a><a href="strony.html">Strony</a><a href="aplikacje.html" aria-current="page">Programy</a><a href="automatyzacje.html">Automatyzacje</a><a href="realizacje.html">Realizacje</a><a href="index.html#o-mnie">O mnie</a></nav>
+  <div class="menu-b"><a class="btn" href="tel:+48791632675">Zadzwoń: 791 632 675</a><a class="more" href="https://wa.me/48791632675" rel="noopener">WhatsApp <i aria-hidden="true">→</i></a></div>
+</div>
 <main id="main">
 <section class="hero sub" id="top">
-  
   <h1><span class="ln"><span>Program, który</span></span> <span class="ln"><span>pasuje do</span></span> <span class="ln dim"><span>Twojej pracy.</span></span></h1>
+  
   <div class="hero-b">
     <p class="lead">Zamiast arkusza i karteczek jedno narzędzie w przeglądarce i na telefonie. Każde demo obok listy działa, możesz je kliknąć.</p>
     <div class="acts"><a class="btn" href="#rezerwacje">Zobacz dema <i aria-hidden="true">→</i></a><a class="tel" href="tel:+48791632675">791 632 675</a></div>
@@ -49,6 +57,7 @@
   <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
   <div class="contact">
    <div class="ch-list">
+    <img class="face" src="img/adrian.webp" alt="Adrian Wojtasik" width="160" height="160" loading="lazy">
     <a class="bignum" href="tel:+48791632675">791 632 675</a>
     <a href="mailto:eyeamadrian@gmail.com">eyeamadrian@gmail.com</a>
     <button class="copy" type="button" data-copy="eyeamadrian@gmail.com">Kopiuj e-mail</button>
@@ -56,18 +65,20 @@
    </div>
    <form id="form" novalidate>
     <label>Jak masz na imię?<input name="imie" autocomplete="given-name" required></label>
-    <label>Telefon albo e-mail<input name="kontakt" autocomplete="email"></label>
-    <label class="full">Co chcesz zbudować? <small>(opcjonalnie)</small><textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
-    <button class="btn" type="submit">Wyślij wiadomość <i aria-hidden="true">→</i></button>
-    <p class="fnote" role="status" aria-live="polite">Otworzy się Twoja poczta z gotową wiadomością.</p>
+    <label>Telefon albo e-mail<input name="kontakt" autocomplete="tel" required></label>
+    <label class="full">Co chcesz zbudować?<textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
+    <div class="full sends"><button class="btn" type="submit" value="wa">Wyślij przez WhatsApp <i aria-hidden="true">→</i></button><button class="btn ghost" type="submit" value="mail">Wyślij e-mailem</button></div>
+    <p class="fnote" role="status" aria-live="polite">Otworzy się gotowa wiadomość, wystarczy ją wysłać.</p>
+    <button class="copy fcopy" type="button" hidden>Skopiuj wiadomość</button>
    </form>
   </div>
 </section>
 </main>
+<div class="dock" id="dock"><a class="btn ghost" href="tel:+48791632675">Zadzwoń</a><a class="btn" href="#kontakt">Zapytaj o wycenę</a></div>
 <footer class="foot">
   <p class="sig">Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.</p>
+  <nav class="fl" aria-label="Podstrony"><a href="strony.html">Strony</a><a href="aplikacje.html">Programy</a><a href="automatyzacje.html">Automatyzacje</a><a href="realizacje.html">Realizacje</a></nav>
   <div class="fl"><a href="tel:+48791632675">791 632 675</a><a href="mailto:eyeamadrian@gmail.com">eyeamadrian@gmail.com</a><a href="https://www.linkedin.com/in/adrian-wojtasik-224a4741a/" rel="noopener">LinkedIn</a><a href="https://github.com/FabianAdrianW" rel="noopener">GitHub</a><a href="pracownia.html">Pracownia kaligrafii</a></div>
-  <!-- TODO: NIP, forma działalności, polityka prywatności -->
   <p class="fine">Adrian Fabian Wojtasik · Nadolice Wielkie · © 2026</p>
 </footer>
 <script src="indeks.js" defer></script>

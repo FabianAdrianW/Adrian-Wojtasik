@@ -1,4 +1,4 @@
-/* Adrian Wojtasik v6.6 · slider z podglądem, kalkulator, dema, schematy, formularz */
+/* Adrian Wojtasik v7.0 · slider z podglądem, kalkulator, dema, schematy, formularz */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
 R.classList.add('js');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
@@ -9,8 +9,42 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const bar=$('#top-bar'),lts=$$('.lt'),tm=$('meta[name=theme-color]');let tk=false;
 const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
   const y=bar.offsetHeight/2,on=lts.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>=y});
-  if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#efece6':'#141413'}tk=false};
+  if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#efece6':'#141413'}dockS();tk=false};
+/* pasek na telefonie: telefon i wycena pod kciukiem, znika przy kalkulatorze i przy formularzu */
+const dock=$('#dock'),kon=$('#kontakt'),cbar=$('#cbar');
+const dockS=()=>{if(!dock)return;const k=kon?kon.getBoundingClientRect().top<innerHeight*.75:false,c=$('#calc'),cr=c&&c.getBoundingClientRect(),inC=cr&&cr.top<innerHeight*.75&&cr.bottom>innerHeight*.25;
+  dock.classList.toggle('on',scrollY>innerHeight*.55&&!k&&!inC)};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
+
+/* menu na telefonie */
+const mb=$('#mbtn'),menu=$('#menu');
+if(mb&&menu){menu.hidden=false;menu.inert=true;const main=$('#main');
+  const set=o=>{menu.classList.toggle('open',o);menu.inert=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Zamknij':'Menu';document.body.classList.toggle('locked',o);if(main)main.inert=o;
+    if(o){bar.classList.remove('lt')}else onS()};
+  mb.addEventListener('click',()=>set(!menu.classList.contains('open')));
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);mb.focus()}});
+  matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)set(false)})}
+
+/* okno w hero: prawdziwa strona przewija się w dół, potem wchodzi następna */
+$$('[data-show]').forEach(sh=>{const box=sh.querySelector('.show-w'),fr=[...sh.querySelectorAll('.sh')],cap=sh.querySelector('.show-t'),btn=sh.querySelector('.show-p');
+  let i=0,anim=null,user=reduce,hold=false,vis=true;
+  const img=k=>fr[k].querySelector('img');
+  const load=k=>{const m=img(k);if(m.dataset.src){m.srcset=m.dataset.srcset||'';m.src=m.dataset.src;delete m.dataset.src;delete m.dataset.srcset}return m.decode?m.decode().catch(()=>{}):Promise.resolve()};
+  const sync=()=>{if(anim)(user||hold||!vis)?anim.pause():anim.play()};
+  const run=()=>{const m=img(i),d=Math.max(0,Math.min(m.offsetHeight-box.clientHeight,box.clientHeight*1.5));if(anim)anim.cancel();
+    anim=m.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,0,0)',offset:.14,easing:'cubic-bezier(.4,0,.3,1)'},{transform:`translate3d(0,${-d}px,0)`,offset:.92},{transform:`translate3d(0,${-d}px,0)`}],{duration:9500,fill:'forwards'});
+    anim.onfinish=next;sync();load((i+1)%fr.length)};
+  const next=async()=>{const n=(i+1)%fr.length;await load(n);const o=fr[i],m=fr[n],a=anim;
+    fr.forEach((f,k)=>{const on=k===n;f.classList.toggle('on',on);f.tabIndex=on?0:-1;f.toggleAttribute('aria-hidden',!on);if(!on)f.setAttribute('aria-hidden','true')});
+    cap.classList.add('sw');setTimeout(()=>{cap.querySelector('b').textContent=m.dataset.n;cap.querySelector('span').textContent=m.dataset.k;cap.classList.remove('sw')},350);
+    i=n;anim=null;run();setTimeout(()=>a&&a.cancel(),1200)};
+  const label=()=>{btn.setAttribute('aria-pressed',user);btn.setAttribute('aria-label',user?'Wznów przewijanie':'Zatrzymaj przewijanie')};
+  btn.addEventListener('click',()=>{user=!user;label();sync()});label();
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;sync()}});box.addEventListener('pointerleave',()=>{hold=false;sync()});
+  box.addEventListener('focusin',()=>{hold=true;sync()});box.addEventListener('focusout',()=>{hold=false;sync()});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()}).observe(sh);
+  const m0=img(0);(m0.complete?Promise.resolve():new Promise(r=>m0.addEventListener('load',r,{once:true}))).then(()=>setTimeout(run,900))});
 
 /* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
 const wheels=$$('.wheel').map(w=>{
@@ -23,7 +57,7 @@ const wheels=$$('.wheel').map(w=>{
   return o});
 const top=el=>el.getBoundingClientRect().top+scrollY;
 const stepPx=o=>(o.w.offsetHeight-innerHeight)/Math.max(1,o.n-1);
-function goTo(o,i,instant){scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'auto':'smooth'})}
+function goTo(o,i,instant){scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'instant':'smooth'})}
 const gap=()=>innerWidth<760?innerHeight*.1:Math.min(Math.max(innerHeight*.15,80),150);
 let running=false;
 function frame(){
@@ -40,9 +74,15 @@ function frame(){
   if(again)requestAnimationFrame(frame);else running=false}
 /* podgląd zawsze mieści się w oknie: w razie potrzeby lekko się zmniejsza */
 function fit(o){const pv=o.pvs[o.active],box=o.w.querySelector('.w-pv');if(!pv||!box)return;
-  const mob=innerWidth<760,avail=mob?innerHeight*(1-.42)-24:innerHeight-150,h=pv.offsetHeight;
+  const mob=innerWidth<=760,avail=mob?innerHeight-box.offsetTop-88:innerHeight-150,h=pv.offsetHeight;
   box.style.setProperty('--fit',h>avail?Math.max(.6,avail/h).toFixed(3):1)}
 addEventListener('resize',()=>wheels.forEach(fit));
+/* linki do pozycji slidera (np. „O mnie” z menu) trafiają na właściwą pozycję */
+const toItem=(h,inst)=>{for(const o of wheels){const i=o.items.findIndex(x=>'#'+x.id===h);if(i>=0){goTo(o,i,inst);return true}}return false};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||a.closest('.w-item')||a.pathname!==location.pathname||!a.hash)return;
+  if(toItem(a.hash)){e.preventDefault();history.replaceState(null,'',a.hash)}});
+if(location.hash&&wheels.some(o=>o.items.some(x=>'#'+x.id===location.hash))){let mv=false;const go=()=>{if(!mv)toItem(location.hash,true)};
+  ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>mv=true,{once:true,passive:true}));requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,150);setTimeout(go,500)})}
 const kick=()=>{if(!running){running=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
 
@@ -102,11 +142,16 @@ $$('[data-flow]').forEach(f=>{const ns=[...f.querySelectorAll('.fn')];let timers
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.copy');if(!b)return;
   try{await navigator.clipboard.writeText(b.dataset.copy);const t=b.textContent;b.textContent='Skopiowano';setTimeout(()=>b.textContent=t,1800)}catch(er){}});
 
-/* formularz: mailto */
+/* formularz: gotowa wiadomość otwiera się w WhatsAppie albo w poczcie, tekst można też skopiować */
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='form')return;e.preventDefault();
-  const d=new FormData(f),imie=(d.get('imie')||'').trim(),stt=f.querySelector('.fnote');
-  if(!imie){stt.textContent='Wpisz imię, żebym wiedział, jak się zwracać.';f.imie.focus();return}
-  const body=`Cześć, tu ${imie}.\n\n${(d.get('wiadomosc')||'').trim()}\n\nKontakt: ${(d.get('kontakt')||'').trim()}`;
-  location.href=`mailto:eyeamadrian@gmail.com?subject=${encodeURIComponent('Wycena: '+imie)}&body=${encodeURIComponent(body)}`;
-  stt.textContent='Otwieram pocztę z gotową wiadomością.'});
+  const v=n=>(f.elements[n].value||'').trim(),stt=f.querySelector('.fnote'),cp=f.querySelector('.fcopy');
+  const bad=(n,t)=>{f.elements[n].setAttribute('aria-invalid','true');stt.textContent=t;f.elements[n].focus()};
+  ['imie','kontakt'].forEach(n=>f.elements[n].removeAttribute('aria-invalid'));
+  if(!v('imie'))return bad('imie','Wpisz imię, żebym wiedział, jak się zwracać.');
+  const k=v('kontakt');if(!/\S+@\S+\.\S+/.test(k)&&k.replace(/\D/g,'').length<9)return bad('kontakt','Zostaw numer telefonu albo e-mail, żebym mógł odpisać.');
+  const body=`Cześć, tu ${v('imie')}.\n\n${v('wiadomosc')||'Chcę zapytać o wycenę.'}\n\nKontakt: ${k}`,wa=!e.submitter||e.submitter.value==='wa';
+  if(wa)open('https://wa.me/48791632675?text='+encodeURIComponent(body),'_blank','noopener');
+  else location.href=`mailto:eyeamadrian@gmail.com?subject=${encodeURIComponent('Wycena: '+v('imie'))}&body=${encodeURIComponent(body)}`;
+  stt.textContent=(wa?'Otwieram WhatsApp':'Otwieram pocztę')+' z gotową wiadomością. Nic się nie otworzyło? Skopiuj ją i wyślij na eyeamadrian@gmail.com.';
+  cp.dataset.copy=body;cp.hidden=false});
 })();

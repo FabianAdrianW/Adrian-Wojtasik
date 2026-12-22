@@ -8,15 +8,21 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 os.chdir(os.path.join(HERE, ".."))
 from projekty import P, STATUS, LIVE
 
+# Adres strony: po podpięciu domeny zmień tylko tę linijkę (canonical, og, sitemap, robots)
+SITE = "https://fabianadrianw.github.io/Adrian-Wojtasik/"
+WA = "https://wa.me/48791632675"
 TEL, TELH, MAIL = "791 632 675", "tel:+48791632675", "eyeamadrian@gmail.com"
 ARR = '<i aria-hidden="true">→</i>'
 SVG_ARROW = '<svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 SVG_EXT = '<svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
 NAV = [("strony.html", "Strony"), ("aplikacje.html", "Programy"), ("automatyzacje.html", "Automatyzacje"), ("realizacje.html", "Realizacje")]
 
-def head(title, desc, og="img/real/amflowers.webp", cur="", css=("indeks.css",), ld=""):
+def head(title, desc, cur="", css=("indeks.css",), ld="", url=None, robots=""):
+    here = cur or ("index.html" if url is None else "")
+    url = SITE + (cur if url is None else url)
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a>' for h, t in NAV)
     links = "".join(f'\n<link rel="stylesheet" href="{c}">' for c in css)
+    big = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == here else ""}>{t}</a>' for h, t in [("index.html", "Start")] + NAV + [("index.html#o-mnie", "O mnie")])
     return f'''<!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -25,9 +31,12 @@ def head(title, desc, og="img/real/amflowers.webp", cur="", css=("indeks.css",),
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="{og}"><meta property="og:locale" content="pl_PL"><meta property="og:type" content="website">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL"><meta property="og:type" content="website"><meta property="og:site_name" content="Adrian Wojtasik"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">{robots}
 <meta name="theme-color" content="#141413">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">{links}{ld}
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-tight-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>{links}{ld}
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -35,16 +44,34 @@ def head(title, desc, og="img/real/amflowers.webp", cur="", css=("indeks.css",),
   <a class="wm" href="index.html#top">Adrian Wojtasik</a>
   <nav aria-label="Główna">{nav}</nav>
   <a class="cta-s" href="#kontakt">Zapytaj o wycenę</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu na telefonie">{big}</nav>
+  <div class="menu-b"><a class="btn" href="{TELH}">Zadzwoń: {TEL}</a><a class="more" href="{WA}" rel="noopener">WhatsApp {ARR}</a></div>
+</div>
 <main id="main">'''
 
-def hero(kick, h1, lead=None, cta=("#kontakt", "Zapytaj o wycenę"), sub=True):
+SHOW = {"amflowers": ("AM Flowers", "Kwiaciarnia, Oława", "am-flowers"), "polfinans": ("Polfinans", "Ubezpieczenia, Wrocław", "polfinans"),
+ "eskander": ("Eskander", "Weterynarz, Miłoszyce", "eskander"), "phoviet": ("Phở Việt", "Restauracja, Oława", "pho-viet"), "qmala": ("Qmala", "Elektrycy, Wrocław", "qmala"),
+ "brama": ("Brama Oleśnicka", "Restauracja, Oleśnica", "brama-olesnicka"), "tattoo": ("NASZA Tattoo Shop", "Studio tatuażu, Wrocław", "nasza-tattoo"), "strelicja": ("Kwiaciarnia Strelicja", "Oława", "strelicja")}
+def show(keys):
+    """Okno w hero: prawdziwe strony przewijają się same i zmieniają po kolei (indeks.js, .show)."""
+    fr = "".join(f'<a class="sh{" on" if i == 0 else ""}" href="realizacje.html#{SHOW[k][2]}" data-n="{SHOW[k][0]}" data-k="{SHOW[k][1]}"{"" if i == 0 else " tabindex=\"-1\" aria-hidden=\"true\""}>'
+      f'<img {"src" if i == 0 else "data-src"}="img/hero/{k}.webp" {"srcset" if i == 0 else "data-srcset"}="img/hero/{k}-s.webp 640w, img/hero/{k}.webp 960w" sizes="(max-width:760px) 330px, 42vw" '
+      f'alt="Strona {escape(SHOW[k][0])}: {SHOW[k][1]}" width="960" height="2496"{" fetchpriority=\"high\"" if i == 0 else ""} decoding="async"></a>' for i, k in enumerate(keys))
+    n, kd, _ = SHOW[keys[0]]
+    return (f'<div class="show" data-show><div class="show-w">{fr}</div>'
+      f'<p class="show-c"><span class="show-t"><b>{n}</b> <span>{kd}</span></span><button type="button" class="show-p" aria-pressed="false" aria-label="Zatrzymaj przewijanie">'
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg></button></p></div>')
+
+def hero(h1, lead=None, cta=("#kontakt", "Zapytaj o wycenę"), sub=True, works=()):
     ln = "".join(f'<span class="ln{" dim" if i == len(h1) - 1 else ""}"><span>{t}</span></span> ' for i, t in enumerate(h1))
-    left = f'<p class="lead">{lead}</p>' if lead else '<p class="facts"><span><b>od 2 500 zł</b> netto za wizytówkę</span><span><b>1 dzień</b> na odpowiedź</span><span><b>1 osoba</b> od rozmowy do publikacji</span></p>'
+    left = f'<p class="lead">{lead}</p>' if lead else '<p class="facts"><a href="strony.html#kalkulator"><b>od 2 500 zł</b> netto za wizytówkę, policz swoją</a><span><b>1 dzień</b> na odpowiedź</span><span><b>1 osoba</b> od rozmowy do publikacji</span></p>'
     return f'''
-<section class="hero{' sub' if sub else ''}" id="top">
-  {"" if sub else f'<p class="kick"><span>{kick}</span><span>Adrian Wojtasik</span></p>'}
+<section class="hero{' sub' if sub else ''}{' has-show' if works else ''}" id="top">
   <h1>{ln.strip()}</h1>
+  {show(works) if works else ""}
   <div class="hero-b">
     {left}
     <div class="acts"><a class="btn" href="{cta[0]}">{cta[1]} {ARR}</a><a class="tel" href="{TELH}">{TEL}</a></div>
@@ -64,29 +91,34 @@ CONTACT = f'''
   <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
   <div class="contact">
    <div class="ch-list">
+    <img class="face" src="img/adrian.webp" alt="Adrian Wojtasik" width="160" height="160" loading="lazy">
     <a class="bignum" href="{TELH}">{TEL}</a>
     <a href="mailto:{MAIL}">{MAIL}</a>
     <button class="copy" type="button" data-copy="{MAIL}">Kopiuj e-mail</button>
-    <a href="https://wa.me/48791632675" rel="noopener">WhatsApp</a>
+    <a href="{WA}" rel="noopener">WhatsApp</a>
    </div>
    <form id="form" novalidate>
     <label>Jak masz na imię?<input name="imie" autocomplete="given-name" required></label>
-    <label>Telefon albo e-mail<input name="kontakt" autocomplete="email"></label>
-    <label class="full">Co chcesz zbudować? <small>(opcjonalnie)</small><textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
-    <button class="btn" type="submit">Wyślij wiadomość {ARR}</button>
-    <p class="fnote" role="status" aria-live="polite">Otworzy się Twoja poczta z gotową wiadomością.</p>
+    <label>Telefon albo e-mail<input name="kontakt" autocomplete="tel" required></label>
+    <label class="full">Co chcesz zbudować?<textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
+    <div class="full sends"><button class="btn" type="submit" value="wa">Wyślij przez WhatsApp {ARR}</button><button class="btn ghost" type="submit" value="mail">Wyślij e-mailem</button></div>
+    <p class="fnote" role="status" aria-live="polite">Otworzy się gotowa wiadomość, wystarczy ją wysłać.</p>
+    <button class="copy fcopy" type="button" hidden>Skopiuj wiadomość</button>
    </form>
   </div>
 </section>'''
 
 def foot(js=()):
     scripts = "".join(f'\n<script src="{j}" defer></script>' for j in ("indeks.js",) + tuple(js))
+    # Do uzupełnienia przez Adriana: NIP, forma działalności, polityka prywatności
+    pages = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     return f'''
 </main>
+<div class="dock" id="dock"><a class="btn ghost" href="{TELH}">Zadzwoń</a><a class="btn" href="#kontakt">Zapytaj o wycenę</a></div>
 <footer class="foot">
   <p class="sig">Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.</p>
+  <nav class="fl" aria-label="Podstrony">{pages}</nav>
   <div class="fl"><a href="{TELH}">{TEL}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://www.linkedin.com/in/adrian-wojtasik-224a4741a/" rel="noopener">LinkedIn</a><a href="https://github.com/FabianAdrianW" rel="noopener">GitHub</a><a href="pracownia.html">Pracownia kaligrafii</a></div>
-  <!-- TODO: NIP, forma działalności, polityka prywatności -->
   <p class="fine">Adrian Fabian Wojtasik · Nadolice Wielkie · © 2026</p>
 </footer>{scripts}
 </body>
@@ -127,7 +159,7 @@ HOME = [
  ("automatyzacje", "Automatyzacje", "automatyzacje.html",
   '<p class="pv-big">Powtarzalna praca, która dzieje się sama.</p>'
   '<p class="pv-flow"><span>Formularz</span><i></i><span>Kalendarz</span><i></i><span>SMS</span></p>'
-  '<p class="pv-num"><b>ok. 3 h</b> tygodniowo mniej przy telefonie <small>przykład</small></p>'
+  '<p class="pv-txt">Klient sam rezerwuje termin, a dzień przed wizytą dostaje przypomnienie.</p>'
   f'<a class="more" href="automatyzacje.html">Zobacz, jak to działa {ARR}</a>'),
  ("realizacje", "Realizacje", "realizacje.html",
   f'<p class="pv-big">{len(P)} projektów: kwiaciarnie, restauracje, weterynarz, ubezpieczenia.</p>' + thumbs(["amflowers", "eskander", "polfinans"]) +
@@ -139,6 +171,7 @@ HOME = [
   '<ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
   f'<a class="more" href="strony.html#kalkulator">Dokładniej w kalkulatorze {ARR}</a>'),
  ("o-mnie", "O mnie", None,
+  '<img class="pv-me" src="img/omnie-1400.webp" srcset="img/omnie-700.webp 700w, img/omnie-1400.webp 1400w" sizes="(max-width:760px) 88vw, 34rem" alt="Adrian Wojtasik z laptopem, w świetle okna" width="1400" height="1554" loading="lazy">'
   '<p class="pv-big">Adrian Wojtasik. Najpierw rozumiem, potem buduję.</p>'
   '<p class="pv-txt">Studiuję psychologię i informatykę, wcześniej prowadziłem własną firmę. Pracuję na miejscu w Oławie, Oleśnicy i Wrocławiu, zdalnie w całej Polsce.</p>'),
  ("kontakt-pv", "Kontakt", "#kontakt",
@@ -161,10 +194,10 @@ def wheel(items, cls=""):
  </div>
 </section>'''
 
-LD = '\n<link rel="canonical" href="https://fabianadrianw.github.io/Adrian-Wojtasik/">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Adrian Wojtasik","slogan":"Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.","description":"Strony internetowe, programy i automatyzacje dla firm.","telephone":"+48791632675","email":"eyeamadrian@gmail.com","areaServed":["Oława","Oleśnica","Wrocław","PL"],"founder":{"@type":"Person","name":"Adrian Fabian Wojtasik","sameAs":["https://www.linkedin.com/in/adrian-wojtasik-224a4741a/","https://github.com/FabianAdrianW"]},"address":{"@type":"PostalAddress","addressLocality":"Nadolice Wielkie","addressRegion":"dolnośląskie","addressCountry":"PL"}}</script>'
+LD = '\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Adrian Wojtasik","url":"' + SITE + '","image":"' + SITE + 'img/og.jpg","priceRange":"od 2500 zł","slogan":"Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.","description":"Strony internetowe, programy i automatyzacje dla firm.","telephone":"+48791632675","email":"eyeamadrian@gmail.com","areaServed":["Oława","Oleśnica","Wrocław","PL"],"founder":{"@type":"Person","name":"Adrian Fabian Wojtasik","sameAs":["https://www.linkedin.com/in/adrian-wojtasik-224a4741a/","https://github.com/FabianAdrianW"]},"address":{"@type":"PostalAddress","addressLocality":"Nadolice Wielkie","addressRegion":"dolnośląskie","addressCountry":"PL"}}</script>'
 page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik",
   "Strony internetowe, programy i automatyzacje dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Strona wizytówka od 2 500 zł netto.", ld=LD)
- + hero("Partner technologiczny", ["Strony, programy", "i automatyzacje", "dla Twojej firmy."], sub=False)
+ + hero(["Strony, programy", "i automatyzacje", "dla Twojej firmy."], sub=False, works=("amflowers", "polfinans", "eskander", "phoviet", "qmala"))
  + wheel(HOME) + CONTACT + foot())
 
 # ---------------- strony + kalkulator ----------------
@@ -207,9 +240,9 @@ CALC_BAR = f'''
   <a class="btn" id="c-send" href="#kontakt">Wyślij wycenę {ARR}</a>
 </div>'''
 
-page("strony", head("Strony internetowe dla firm: kalkulator cen | Adrian Wojtasik",
-  "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", "img/real/brama.webp", cur="strony.html")
- + hero("Strony internetowe", ["Strona, którą", "klienci", "zapamiętają."], "Wizytówki, strony firmowe i sklepy. Policz cenę, zanim do mnie napiszesz.", ("#kalkulator", "Policz cenę"))
+page("strony", head("Strony internetowe Oława, Oleśnica, Wrocław | od 2 500 zł",
+  "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", cur="strony.html")
+ + hero(["Strona, którą", "klienci", "zapamiętają."], "Wizytówki, strony firmowe i sklepy. Policz cenę, zanim do mnie napiszesz.", ("#kalkulator", "Policz cenę"), works=("tattoo", "brama", "strelicja"))
  + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt") + '\n</form>' + CALC_BAR
  + CONTACT + foot())
 
@@ -255,24 +288,24 @@ PROG = [
  ("cena-programy", "Ile to kosztuje?", "#kontakt", f'<p class="pv-big">Programy wyceniam po rozmowie, bo każdy robi co innego.</p><p class="pv-txt">Cenę znasz przed startem i nie rośnie, dopóki nie zmienia się zakres.</p><a class="more" href="#kontakt">Opisz, czego potrzebujesz {ARR}</a>'),
 ]
 page("aplikacje", head("Aplikacje i programy dla firm | Adrian Wojtasik",
-  "Programy szyte pod Twoją firmę: rezerwacje, wyceny online, panele dla pracowników. Działają w przeglądarce i na telefonie.", "img/real/eyelingo-phone.webp", cur="aplikacje.html")
- + hero("Aplikacje i programy", ["Program, który", "pasuje do", "Twojej pracy."], "Zamiast arkusza i karteczek jedno narzędzie w przeglądarce i na telefonie. Każde demo obok listy działa, możesz je kliknąć.", ("#rezerwacje", "Zobacz dema"))
+  "Programy szyte pod Twoją firmę: rezerwacje, wyceny online, panele dla pracowników. Działają w przeglądarce i na telefonie.", cur="aplikacje.html")
+ + hero(["Program, który", "pasuje do", "Twojej pracy."], "Zamiast arkusza i karteczek jedno narzędzie w przeglądarce i na telefonie. Każde demo obok listy działa, możesz je kliknąć.", ("#rezerwacje", "Zobacz dema"))
  + wheel(PROG, "dm-wheel") + CONTACT + foot())
 
 # ---------------- automatyzacje: schematy ----------------
 def flow(nodes, toast):
     n = "".join(f'<span class="fn">{x}</span>' + ('<i class="fl"><b></b></i>' if k < len(nodes) - 1 else "") for k, x in enumerate(nodes))
     return f'<div class="flow" data-flow><div class="fr">{n}</div><div class="toast"><b>{toast[0]}</b><span>{toast[1]}</span></div></div>'
-def num(n, t): return f'<p class="num"><b>{n}</b> {t} <small>przykład</small></p>'
+def num(n, t): return f'<p class="num"><b>{n}</b> {t}</p>'
 TOOLS = ["Gmail", "Kalendarz Google", "Arkusze Google", "SMS", "Fakturownia", "inFakt", "Messenger", "WhatsApp", "formularze na stronie", "Make", "n8n"]
 page("automatyzacje", head("Automatyzacje dla firm | Adrian Wojtasik",
-  "Automatyzacje, które robią powtarzalną pracę za Ciebie: rezerwacje, faktury, raporty i prośby o opinie.", "img/real/phoviet.webp", cur="automatyzacje.html")
- + hero("Automatyzacje", ["Praca, która", "dzieje się", "sama."], "Każdą automatyzację zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#rezerwacje", "Zobacz przykłady"))
- + split("rezerwacje", "Rezerwacje same trafiają do kalendarza.", "Zapytanie ze strony staje się terminem, a klient dostaje przypomnienie dzień wcześniej.", num("ok. 3 h", "tygodniowo mniej przy telefonie"), flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")))
- + split("faktury", "Zamówienie od razu z fakturą.", "Nic nie przepisujesz. Klient dostaje fakturę, zanim spakujesz paczkę.", num("0 min", "przepisywania danych"), flow(["Zamówienie", "Faktura", "E-mail"], ("E-mail · teraz", "Faktura FV/12/2026 w załączniku.")), True)
- + split("raport", "Raport, który pisze się sam.", "W piątek rano dostajesz podsumowanie tygodnia w jednej wiadomości.", num("1 wiadomość", "zamiast pięciu arkuszy"), flow(["Zamówienia", "Zestawienie", "Piątek 7:00"], ("Raport tygodnia", "23 zamówienia · 9 zapytań · 4 terminy")))
- + split("opinie", "Więcej opinii w Google.", "Dzień po wizycie klient dostaje krótką prośbę z bezpośrednim linkiem.", num("2–3×", "więcej opinii w miesiącu"), flow(["Wizyta", "Następny dzień", "Prośba o opinię"], ("SMS · wtorek", "Dziękujemy za wizytę! Zostaw opinię w Google.")), True)
- + sec("narzedzia", "Z czym łączę.", "Działa na Twoich kontach, a dane zostają na serwerach w UE. Każdą automatyzację możesz w każdej chwili wyłączyć.", '<ul class="chips-l">' + "".join(f"<li>{t}</li>" for t in TOOLS) + "</ul>")
+  "Automatyzacje, które robią powtarzalną pracę za Ciebie: rezerwacje, faktury, raporty i prośby o opinie.", cur="automatyzacje.html")
+ + hero(["Praca, która", "dzieje się", "sama."], "Każdą automatyzację zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#rezerwacje", "Zobacz przykłady"))
+ + split("rezerwacje", "Rezerwacje same trafiają do kalendarza.", "Zapytanie ze strony staje się terminem, a klient dostaje przypomnienie dzień wcześniej.", num("1 SMS", "dzień przed wizytą, wysyła się sam"), flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")))
+ + split("faktury", "Zamówienie od razu z fakturą.", "Nic nie przepisujesz. Klient dostaje fakturę, zanim spakujesz paczkę.", num("0 min", "przepisywania danych do faktury"), flow(["Zamówienie", "Faktura", "E-mail"], ("E-mail · teraz", "Faktura FV/12/2026 w załączniku.")), True)
+ + split("raport", "Raport, który pisze się sam.", "W piątek rano dostajesz podsumowanie tygodnia w jednej wiadomości.", num("1 wiadomość", "w piątek o 7:00, zamiast szukania po arkuszach"), flow(["Zamówienia", "Zestawienie", "Piątek 7:00"], ("Raport tygodnia", "23 zamówienia · 9 zapytań · 4 terminy")))
+ + split("opinie", "Więcej opinii w Google.", "Dzień po wizycie klient dostaje krótką prośbę z bezpośrednim linkiem.", num("1 dotknięcie", "i klient jest w oknie opinii Google"), flow(["Wizyta", "Następny dzień", "Prośba o opinię"], ("SMS · wtorek", "Dziękujemy za wizytę! Zostaw opinię w Google.")), True)
+ + sec("narzedzia", "Z czym łączę.", "Automatyzacja działa na Twoich kontach i w każdej chwili możesz ją wyłączyć.", '<ul class="chips-l">' + "".join(f"<li>{t}</li>" for t in TOOLS) + "</ul>")
  + CONTACT + foot())
 
 # ---------------- realizacje: jak na mogetopomoge.pl ----------------
@@ -350,13 +383,21 @@ REAL = f'''
   <div class="cs-items">{"".join(case(p) for p in P)}
   </div>
 </dialog>'''
-page("realizacje", head("Realizacje: strony dla firm z Oławy, Oleśnicy i Wrocławia | Adrian Wojtasik",
-  "Kwiaciarnie, restauracje, studio tatuażu, weterynarz, ubezpieczenia. Każdy projekt opisany od pomysłu do gotowej strony, z podglądem całej strony.", "img/real/amflowers.webp", cur="realizacje.html", css=("indeks.css", "real.css"))
+page("realizacje", head("Strony dla firm z Oławy i Wrocławia | Adrian Wojtasik",
+  "Kwiaciarnie, restauracje, studio tatuażu, weterynarz, ubezpieczenia. Każdy projekt opisany od pomysłu do gotowej strony, z podglądem całej strony.", cur="realizacje.html", css=("indeks.css", "real.css"))
  + REAL + CONTACT + foot(("real.js",)))
 
 # ---------------- pracownia ----------------
 PRAC = open(os.path.join(HERE, "pracownia_body.html"), encoding="utf-8").read()
 page("pracownia", head("Pracownia kaligrafii | Adrian Wojtasik",
-  "Wpisz słowo po polsku, a sztuczna inteligencja dobierze znaki kanji i narysuje je pędzlem, kreska po kresce.", "img/real/eyelingo-phone.webp")
+  "Wpisz słowo po polsku, a sztuczna inteligencja dobierze znaki kanji i narysuje je pędzlem, kreska po kresce.", url="pracownia.html")
  + PRAC + CONTACT + foot(("pracownia.js",)))
+# ---------------- 404, sitemap, robots ----------------
+page("404", head("Nie ma takiej strony | Adrian Wojtasik", "Ten adres nie prowadzi do żadnej strony.", url="", robots='\n<meta name="robots" content="noindex">\n<base href="' + SITE + '">')
+ + hero(["Tej strony", "tu nie ma."], "Adres mógł się zmienić. Realizacje i cennik znajdziesz w menu.", ("index.html", "Strona główna")) + foot())
+import datetime
+D = datetime.date.today().isoformat()
+open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+  f"  <url><loc>{SITE}{u}</loc><lastmod>{D}</lastmod></url>\n" for u in ("", "strony.html", "aplikacje.html", "automatyzacje.html", "realizacje.html", "pracownia.html")) + "</urlset>\n")
+open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nDisallow: /src/\nDisallow: /brand/\nDisallow: /docs/\n\nSitemap: {SITE}sitemap.xml\n")
 print("ok")
