@@ -7,14 +7,20 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 
 /* pasek górny */
 const bar=$('#top-bar'),lts=$$('main .lt'),tm=$('meta[name=theme-color]');let tk=false;
+/* położenia sekcji mierzymy tylko po zmianie układu; w trakcie przewijania zostaje samo liczenie */
+let G=new Map(),VH=innerHeight,barH=bar.offsetHeight;
+const box=e=>{let g=G.get(e);if(!g){const r=e.getBoundingClientRect();g={t:r.top+scrollY,b:r.bottom+scrollY};G.set(e,g)}return g};
+const forget=()=>{G=new Map();VH=innerHeight;barH=bar.offsetHeight};
+const over=(e,y)=>{const g=box(e);return g.t-scrollY<=y&&g.b-scrollY>=y};
 const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
-  const y=bar.offsetHeight/2,on=lts.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>=y});
+  const on=lts.some(s=>over(s,barH/2));
   if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#e9e4da':'#141413'}dockS();tk=false};
 /* pasek na telefonie: telefon i wycena pod kciukiem, znika przy kalkulatorze i przy formularzu */
 const dock=$('#dock'),kon=$('#kontakt'),cbar=$('#cbar');
-const dockS=()=>{if(!dock)return;const k=kon?kon.getBoundingClientRect().top<innerHeight*.75:false,at=(q,a,b)=>{const e=$(q);if(!e)return false;const r=e.getBoundingClientRect();return r.top<innerHeight*a&&r.bottom>innerHeight*b};
-  dock.classList.toggle('on',scrollY>innerHeight*.55&&!k&&!at('#calc',.75,.25)&&!at('#o-mnie',.7,.3));
-  dock.classList.toggle('lt',lts.some(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight-40&&r.bottom>innerHeight-40}))};
+const oMnie=$('#o-mnie');
+const dockS=()=>{if(!dock)return;const k=kon?box(kon).t-scrollY<VH*.75:false,g=oMnie&&box(oMnie),om=g&&g.t-scrollY<VH*.7&&g.b-scrollY>VH*.3;
+  dock.classList.toggle('on',scrollY>VH*.55&&!k&&!(cbar&&cbar.classList.contains('on'))&&!om);
+  dock.classList.toggle('lt',lts.some(x=>over(x,VH-40)))};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
 /* menu na telefonie */
@@ -54,21 +60,23 @@ $$('[data-show]').forEach(sh=>{const fr=[...sh.querySelectorAll('.sh')],nm=[...s
 
 /* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
 const wheels=$$('.wheel').map(w=>{
-  const items=[...w.querySelectorAll('.w-item')],n=items.length,pvs=[...w.querySelectorAll('.pv')];w.style.setProperty('--n',n);
-  const o={w,items,pvs,n,cur:0,active:-1};
+  const items=[...w.querySelectorAll('.w-item')],n=items.length,pvs=[...w.querySelectorAll('.pv')];w.style.setProperty('--n',n);const hd=w.querySelector('.w-h');
+  const o={w,items,pvs,n,hd,h0:hd?+hd.dataset.from:0,h1:hd?+hd.dataset.to:0,cur:0,to:0,v:0,active:-1};
   items.forEach((it,i)=>{const t=it.querySelector('.w-t');
     t.addEventListener('click',e=>{if(i!==o.active){e.preventDefault();goTo(o,i)}else if(!it.dataset.href)e.preventDefault()});
     t.addEventListener('focus',()=>{if(i!==o.active)goTo(o,i,true)})});
   return o});
-const top=el=>el.getBoundingClientRect().top+scrollY;
-const stepPx=o=>(o.w.offsetHeight-innerHeight)/Math.max(1,o.n-1);
+const top=el=>box(el).t,len=o=>{const g=box(o.w);return g.b-g.t-VH};
+const stepPx=o=>len(o)/Math.max(1,o.n-1);
 function goTo(o,i,instant){scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'instant':'smooth'})}
 const stageH=()=>wheels.length?wheels[0].w.querySelector('.stage').offsetHeight:innerHeight;let SH=stageH();
 const gap=()=>innerWidth<=760?SH*.1:Math.min(Math.max(SH*.15,80),150);
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),soft=t=>t*t*(3-2*t);
-/* Lewa lista i prawa treść jadą z jednej wartości (o.cur), więc ruszają się razem i płynnie w obie strony.
-   Bez CSS scroll-snap: przyciąganie cofało stronę w trakcie przewijania. Między pozycjami jest lekki magnes, a po zatrzymaniu przewijania slider sam dochodzi do najbliższej. */
-let running=false,last=0,idle=false,idleT=0;
+/* Ruch: przewijanie wybiera pozycję (o.to), a lista i treść płyną do niej razem jedną krzywą (o.cur).
+   Sprężyna jest krytycznie tłumiona: dojeżdża miękko i nigdy nie mija celu, więc nic się nie odbija.
+   Przewijanie strony jest zwykłe: bez CSS scroll-snap i bez dociągania po zatrzymaniu, bo to cofało treść. */
+const START=.3,SPEED=11,TURN=24;            /* część drogi, po której rusza następna pozycja; tempo; ile px w drugą stronę to zmiana kierunku */
+let running=false,last=0,dir=1,ext=scrollY;
 function paint(o){
   const G=gap(),a=clamp(Math.round(o.cur),0,o.n-1),mob=innerWidth<=760,way=mob?44:84;
   o.items.forEach((it,i)=>{const d=i-o.cur,ad=Math.abs(d);
@@ -77,16 +85,26 @@ function paint(o){
     it.style.visibility=op<.02?'hidden':'';it.style.transformOrigin='left center'});
   /* treść gaśnie do zera w połowie drogi, dopiero wtedy wchodzi następna: nic się na siebie nie nakłada */
   o.pvs.forEach((p,i)=>{const d=i-o.cur,ad=Math.abs(d),op=reduce?+(i===a):soft(clamp((.5-ad)/.34,0,1)),y=reduce?0:d*way;
-    if(op<=0){if(p.style.visibility!=='hidden'){p.style.visibility='hidden';p.style.opacity='0'}}
-    else{p.style.visibility='visible';p.style.opacity=op.toFixed(3);p.style.transform=`translate3d(0,${mob?`${y.toFixed(2)}px`:`calc(-50% + ${y.toFixed(2)}px)`},0) scale(${o.fits[i].toFixed(4)})`}
-    p.style.willChange=ad<1.2?'transform,opacity':'auto'});
-  if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>p.classList.toggle('on',i===a));o.active=a;warm(o);clearTimeout(o.ct);o.ct=setTimeout(()=>clips(o),220)}}
+    /* sąsiednie panele czekają gotowe (prawie przezroczyste), żeby przeglądarka nie rysowała ich dopiero w ruchu */
+    if(ad>1.6){if(p.style.visibility!=='hidden'){p.style.visibility='hidden';p.style.opacity='0'}}
+    else{p.style.visibility='visible';p.style.opacity=Math.max(op,.001).toFixed(3);p.style.transform=`translate3d(0,${mob?`${y.toFixed(2)}px`:`calc(-50% + ${y.toFixed(2)}px)`},0) scale(${o.fits[i].toFixed(4)})`}
+  });
+  if(o.hd){const q=clamp(1-Math.max(o.h0-o.cur,o.cur-o.h1,0)*1.8,0,1);o.hd.style.opacity=q.toFixed(3);o.hd.style.transform=`translate3d(0,${(clamp(o.h0-o.cur,0,1)-clamp(o.cur-o.h1,0,1))*24}px,0)`}
+  if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>{p.classList.toggle('on',i===a);p.inert=i!==a});o.active=a;o.w.dispatchEvent(new CustomEvent('pozycja',{detail:a}));warm(o);clearTimeout(o.ct);o.ct=setTimeout(()=>clips(o),220)}}
+function aim(o){const l=len(o),raw=l>0?clamp((scrollY-top(o.w))/l,0,1)*(o.n-1):0;
+  if(raw<=.02)return 0;if(raw>=o.n-1.02)return o.n-1;
+  if(dir>0)return raw>o.to+START?Math.floor(raw+1-START):raw<o.to-1?Math.ceil(raw):o.to;
+  return raw<o.to-START?Math.ceil(raw-1+START):raw>o.to+1?Math.floor(raw):o.to}
 function frame(now){
-  let again=false;const dt=Math.min(now-last||16,50),k=1-Math.exp(-dt/95);last=now;
+  let again=false;const dt=Math.min(Math.max(now-last,1),40)/1000;last=now;
   wheels.forEach(o=>{
-    const len=o.w.offsetHeight-innerHeight,raw=len>0?clamp((scrollY-top(o.w))/len,0,1)*(o.n-1):0,b=Math.floor(raw),p=idle?Math.round(raw):b+(raw-b+soft(raw-b))/2;
-    const was=o.cur;o.cur+=reduce?(p-o.cur):(p-o.cur)*k;if(Math.abs(p-o.cur)>.0008)again=true;else o.cur=p;
-    if(o.cur!==was||o.active<0)paint(o)});
+    o.to=aim(o);let x=o.cur-o.to;if(!x&&!o.v&&o.active>=0)return;
+    const y=scrollY-top(o.w),off=y<-VH||y>len(o)+VH;
+    if(reduce||off){o.cur=o.to;o.v=0}
+    else{if(Math.abs(x)>2){x=Math.sign(x);o.v=0}   /* daleki skok (End, link): bez migania wszystkich pozycji po drodze */
+      const c=o.v+SPEED*x,e=Math.exp(-SPEED*dt),x1=(x+c*dt)*e;o.v=(o.v-SPEED*c*dt)*e;
+      if(x*x1<=0||Math.abs(x1)<.0006&&Math.abs(o.v)<.01){o.cur=o.to;o.v=0}else{o.cur=o.to+x1;again=true}}
+    paint(o)});
   if(again)requestAnimationFrame(frame);else running=false}
 /* każdy panel ma własną skalę, policzoną z góry: w trakcie przewijania nic nie zmienia rozmiaru */
 function fit(o){const box=o.w.querySelector('.w-pv');if(!box)return;
@@ -99,16 +117,17 @@ function clips(o){o.pvs.forEach((p,i)=>{const v=p.querySelector('video[data-clip
   if(i===o.active&&o.seen&&!reduce&&!save){if(!v.src){v.src=clipSrc(v.dataset.clip);v.addEventListener('playing',()=>v.classList.add('go'))}const r=v.play();if(r)r.catch(()=>{})}
   else if(v.src){v.pause();if(i!==o.active){v.classList.remove('go');try{v.currentTime=0}catch(e){}}}})}
 wheels.forEach(o=>{if(o.w.querySelector('video[data-clip]'))new IntersectionObserver(es=>{o.seen=es[0].isIntersecting;clips(o)},{rootMargin:'-20% 0px -20% 0px'}).observe(o.w)});
-let fitQ=0;const refit=()=>{if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;SH=stageH();wheels.forEach(fit)})};
+let fitQ=0;const refit=()=>{if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;forget();SH=stageH();wheels.forEach(fit);onS();go1()})};
 wheels.forEach(o=>{o.fits=o.pvs.map(()=>1);fit(o);if(window.ResizeObserver){const ro=new ResizeObserver(refit);o.pvs.forEach(p=>ro.observe(p))}});
-addEventListener('resize',refit);
+addEventListener('resize',refit);addEventListener('load',refit);if(document.fonts)document.fonts.ready.then(refit);
+if(window.ResizeObserver)new ResizeObserver(refit).observe(document.body);
 /* linki do pozycji slidera (np. „O mnie” z menu) trafiają na właściwą pozycję */
 const toItem=(h,inst)=>{for(const o of wheels){const i=o.items.findIndex(x=>'#'+x.id===h);if(i>=0){goTo(o,i,inst);return true}}return false};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||a.closest('.w-item')||a.pathname!==location.pathname||!a.hash)return;
   if(toItem(a.hash)){e.preventDefault();history.replaceState(null,'',a.hash)}});
 if(location.hash&&wheels.some(o=>o.items.some(x=>'#'+x.id===location.hash))){let mv=false;const go=()=>{if(!mv)toItem(location.hash,true)};
   ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>mv=true,{once:true,passive:true}));requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,150);setTimeout(go,500)})}
-const kick=()=>{idle=false;clearTimeout(idleT);idleT=setTimeout(()=>{idle=true;go1()},160);go1()};
+const kick=()=>{const y=scrollY;if(dir>0?y>ext:y<ext)ext=y;else if(Math.abs(y-ext)>TURN){dir=-dir;ext=y}go1()};
 const go1=()=>{if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
 
@@ -122,7 +141,10 @@ if(calc){
     const show=l=>{d.textContent=l?l.dataset.d:'';};const cur=()=>{const c=[...pv.querySelectorAll('.opt')].filter(l=>l.querySelector('input').checked);show(c[c.length-1])};
     pv.querySelectorAll('.opt').forEach(l=>{l.addEventListener('mouseenter',()=>show(l));l.addEventListener('mouseleave',cur);l.querySelector('input').addEventListener('change',()=>show(l))});cur()});
   /* pasek z ceną widoczny tylko przy kalkulatorze */
-  const cb=$('#cbar');if(cb)new IntersectionObserver(es=>cb.classList.toggle('on',es[0].isIntersecting),{rootMargin:'-30% 0px -30% 0px'}).observe(calc);
+  const cb=$('#cbar');if(cb){const w=calc.querySelector('.wheel'),nc=calc.querySelectorAll('.w-item[id^="k-"]').length;let vis=false,act=0;
+    const upc=()=>{cb.classList.toggle('on',vis&&act<nc);dockS()};w.addEventListener('pozycja',e=>{act=e.detail;upc()});
+    act=Math.max(0,[...w.querySelectorAll('.w-item')].findIndex(x=>x.classList.contains('on')));
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;upc()},{rootMargin:'-30% 0px -30% 0px'}).observe(calc)}
   const upd=()=>{
     const typ=calc.querySelector('[name=typ]:checked'),op=calc.querySelector('[name=opieka]:checked'),ex=[...calc.querySelectorAll('.chk input:checked')];
     const np=+pages.value;po.textContent=np;

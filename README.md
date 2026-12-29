@@ -54,7 +54,7 @@ Poprzednie wersje: gałęzie `v5-ogrod`, `v4-czern-miod` i `v1-braz`.
 - Treść wszystkich stron: `build/gen_v6.py` (jeden szablon), potem `python3 build/gen_v6.py`.
 - Wygląd i zachowanie: `src/indeks.css`, `indeks.js`; realizacje: `src/real.css`, `real.js`; pracownia kaligrafii: `pracownia.js`.
 - Budowanie: `python3 build/gen_v6.py && python3 build/build.py` (pliki w katalogu głównym + samodzielne `dist/*.html` do podglądu).
-- Kontrola: `python3 build/check_site.py` (brak poziomego przewijania przy 320, 390 i 1440 px, brak błędów JS, przewijanie w dół nie cofa strony i dochodzi do końca). Nie dodawaj CSS `scroll-snap`: przy sliderach cofał stronę podczas przewijania.
+- Kontrola: `python3 build/check_site.py` (brak poziomego przewijania przy 320, 390 i 1440 px, brak błędów JS, przewijanie w dół nie cofa strony i dochodzi do końca). Ruch sliderów: jedna scena na stronę (`wheel()` łączy grupy), przewijanie wybiera pozycję, a treść płynie do niej krzywą bez przekroczenia celu (`frame()` w `indeks.js`). Nie dodawaj CSS `scroll-snap`: przy sliderach cofał stronę podczas przewijania.
 
 ## Status
 

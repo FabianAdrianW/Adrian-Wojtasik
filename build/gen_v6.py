@@ -187,8 +187,8 @@ GOOGLE = [
 
 # ---------------- strona główna: slider + podgląd ----------------
 BY = {p["key"]: p for p in P}
-def thumbs(keys):
-    return '<div class="pv-thumbs">' + "".join(f'<a href="realizacje.html#{BY[k]["slug"]}"><img src="img/real/{k}.webp" alt="{escape(BY[k]["short"])}" loading="lazy" width="1440" height="900"><span>{escape(BY[k]["short"])}</span></a>' for k in keys) + "</div>"
+def thumbs(keys):   # miniatury 640 px (-t): pełne obrazy przycinały przewijanie
+    return '<div class="pv-thumbs">' + "".join(f'<a href="realizacje.html#{BY[k]["slug"]}"><img src="img/real/{k}-t.webp" alt="{escape(BY[k]["short"])}" loading="lazy" width="640" height="400"><span>{escape(BY[k]["short"])}</span></a>' for k in keys) + "</div>"
 
 # Kolejność sprzedaży: uczucie, potem problem („Dziś”), potem rozwiązanie („Ze mną”). Bez obietnic liczby klientów.
 def feel(big, today, me, href, more):
@@ -236,7 +236,10 @@ HOME = [
   '<p class="pv-big">Bez niespodzianek. Cena nie rośnie, dopóki nie zmieniamy zakresu.</p><ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
   f'<a class="more" href="strony.html#kalkulator">Dokładniej w kalkulatorze {ARR}</a>'),
 ]
-def wheel(items, cls="", title=""):
+def wheel(items, cls="", title="", span=None):
+    """Jedna ciągła scena na stronę. Dwa slidery pod rząd dawały pustą drogę i szarpnięcie na styku,
+    dlatego grupy łączymy w jeden, a tytuł obejmuje pozycje span=(od, do) i sam gaśnie."""
+    span = span or (0, len(items) - 1)
     def li(i, t, h):
         tag = f'<a class="w-t" href="{h}">{t}</a>' if h else f'<button class="w-t" type="button">{t}</button>'
         return f'\n  <li class="w-item" id="{i}"{f" data-href=\"{h}\"" if h else ""}>{tag}</li>'
@@ -245,7 +248,7 @@ def wheel(items, cls="", title=""):
     return f'''
 <section class="wheel {cls}" aria-label="{title or "Spis treści"}">
  <div class="stage">{f"""
- <h2 class="w-h">{title}</h2>""" if title else ""}
+ <h2 class="w-h" data-from="{span[0]}" data-to="{span[1]}">{title}</h2>""" if title else ""}
  <ol class="w-list">{lis}
  </ol>
  <div class="w-pv">{pv}
@@ -267,8 +270,7 @@ ABOUT = f'''
 page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik",
   "Zajmij się firmą, internet zostaw mi. Strony internetowe, programy i automatyzacje dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski.", ld=LD)
  + hero(["Zajmij się firmą.", "Internet", "zostaw mi."], "Robię strony internetowe, programy i automatyzacje dla firm. Masz jedną osobę, jeden numer telefonu i cenę znaną przed startem.", alt=("strony.html#kalkulator", "Policz cenę"), visual=show(("brama", "alan", "eyelingo", "qmala", "eskander", "tattoo")))
- + wheel(FEEL, "g-wheel f-wheel lt", "Pozwól sobie na")
- + wheel(HOME, "lt") + ABOUT + CONTACT + foot())
+ + wheel(FEEL + HOME, "g-wheel f-wheel lt", "Pozwól sobie na", (0, len(FEEL) - 1)) + ABOUT + CONTACT + foot())
 
 # ---------------- strony + kalkulator ----------------
 def opt(kind, name, val, label, price, desc, w=0, checked=False):
@@ -313,8 +315,7 @@ CALC_BAR = f'''
 page("strony", head("Strony internetowe Oława, Oleśnica, Wrocław | od 2 500 zł",
   "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", cur="strony.html")
  + hero(["Strona, którą", "z dumą pokażesz."], "Klient sprawdza Cię w telefonie, zanim zadzwoni. Projektuję od zera wizytówki, strony firmowe i sklepy, które prowadzą go prosto do kontaktu.", ("#kalkulator", "Policz cenę"), ("realizacje.html", "Zobacz realizacje"), phones())
- + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt") + '\n</form>' + CALC_BAR
- + wheel(GOOGLE, "g-wheel lt", "Widoczność w Google")
+ + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS + GOOGLE, "calc-wheel g-wheel lt", "Widoczność w Google", (len(CALC_ITEMS), len(CALC_ITEMS) + len(GOOGLE) - 1)) + '\n</form>' + CALC_BAR
  + CONTACT + foot())
 
 # ---------------- programy: dema ----------------

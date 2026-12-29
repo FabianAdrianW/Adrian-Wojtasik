@@ -20,14 +20,14 @@ with sync_playwright() as p:
                 pg.evaluate(f'scrollTo(0,{y})');pg.wait_for_timeout(60);sw.append(pg.evaluate('document.documentElement.scrollWidth'))
             ok=max(sw)<=w and not err;bad+=not ok
             print(f'{page:14}{w:5}', 'ok' if ok else f'FAIL scrollWidth={max(sw)} err={err[:2]}');pg.close()
-    # przewijanie w dół nigdy nie może cofać strony i musi dojść do końca
+    # przewijanie w dół nigdy nie może cofać strony ani treści slidera (odbicie) i musi dojść do końca; przerwa co 3 ząbki udaje zwykłe kółko
     for page in ['index','realizacje','strony','aplikacje','automatyzacje']:
         pg=b.new_page(viewport={'width':1440,'height':900});pg.goto(f'http://127.0.0.1:{port}/{page}.html');pg.wait_for_timeout(1200)
-        pg.evaluate("()=>{window.B=0;let y=scrollY;const t=()=>{if(scrollY<y-.5)B++;y=scrollY;requestAnimationFrame(t)};requestAnimationFrame(t)}");pg.mouse.move(700,450)
+        pg.evaluate("()=>{window.B=0;let y=scrollY,l=null;const I=document.querySelector('.wheel .w-item');const t=()=>{if(scrollY<y-.5)B++;y=scrollY;if(I){const q=I.getBoundingClientRect().top-I.closest('.stage').getBoundingClientRect().top;if(l!==null&&q>l+.3)B++;l=q}requestAnimationFrame(t)};requestAnimationFrame(t)}");pg.mouse.move(700,450)
         end='scrollY+innerHeight>=document.documentElement.scrollHeight-5'
         for _ in range(160):
             if pg.evaluate(end):break
-            pg.mouse.wheel(0,100);pg.wait_for_timeout(80)
+            pg.mouse.wheel(0,100);pg.wait_for_timeout(80 if _%3 else 420)
         pg.wait_for_timeout(400);ok=pg.evaluate('B')==0 and pg.evaluate(end);bad+=not ok
         print(f'{page:14}scroll','ok' if ok else f"FAIL cofnięć={pg.evaluate('B')} koniec={pg.evaluate(end)}");pg.close()
     b.close()
