@@ -55,7 +55,6 @@ $$('[data-show]').forEach(sh=>{const fr=[...sh.querySelectorAll('.sh')],nm=[...s
 /* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
 const wheels=$$('.wheel').map(w=>{
   const items=[...w.querySelectorAll('.w-item')],n=items.length,pvs=[...w.querySelectorAll('.pv')];w.style.setProperty('--n',n);
-  for(let i=0;i<n;i++){const s=document.createElement('i');s.className='snap';s.style.top=`calc(${i} * var(--step))`;w.appendChild(s)}
   const o={w,items,pvs,n,cur:0,active:-1};
   items.forEach((it,i)=>{const t=it.querySelector('.w-t');
     t.addEventListener('click',e=>{if(i!==o.active){e.preventDefault();goTo(o,i)}else if(!it.dataset.href)e.preventDefault()});
@@ -68,7 +67,7 @@ const stageH=()=>wheels.length?wheels[0].w.querySelector('.stage').offsetHeight:
 const gap=()=>innerWidth<=760?SH*.1:Math.min(Math.max(SH*.15,80),150);
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),soft=t=>t*t*(3-2*t);
 /* Lewa lista i prawa treść jadą z jednej wartości (o.cur), więc ruszają się razem i płynnie w obie strony.
-   Między pozycjami jest lekki magnes, a po zatrzymaniu przewijania slider sam dochodzi do najbliższej. */
+   Bez CSS scroll-snap: przyciąganie cofało stronę w trakcie przewijania. Między pozycjami jest lekki magnes, a po zatrzymaniu przewijania slider sam dochodzi do najbliższej. */
 let running=false,last=0,idle=false,idleT=0;
 function paint(o){
   const G=gap(),a=clamp(Math.round(o.cur),0,o.n-1),mob=innerWidth<=760,way=mob?44:84;

@@ -16,7 +16,7 @@
   --f:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{font-size:clamp(100%,calc(.36vw + .68rem),118.75%);-webkit-text-size-adjust:100%;scroll-snap-type:y proximity;scroll-behavior:smooth}
+html{font-size:clamp(100%,calc(.36vw + .68rem),118.75%);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--f);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 /* jasne sekcje: ciepły papier, czerń staje się akcentem */
 .lt{--bg:#e9e4da;--bgr:233,228,218;--fg:#161614;--fgr:22,22,20;--card:#f9f8f4;
@@ -65,7 +65,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* hero */
 .hero,.about,.r-hero{position:relative;isolation:isolate;overflow:hidden}
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,4.2vw,5.5rem);padding:5rem var(--pad) clamp(1.6rem,8svh,5.5rem);scroll-snap-align:start}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,4.2vw,5.5rem);padding:5rem var(--pad) clamp(1.6rem,8svh,5.5rem)}
 .hero.solo{grid-template-columns:minmax(0,1fr)}
 h1{margin:0;font-weight:600;font-size:clamp(2.35rem,4.75vw,5.4rem);line-height:1.02;letter-spacing:-.04em}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.06em}
@@ -113,7 +113,7 @@ h1 .ln>span{display:inline-block}
 .js.ready .hero-v{opacity:1;transform:none}
 
 /* o mnie */
-.about{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,2vw,2.5rem);padding:5.5rem var(--pad) 0 0;scroll-snap-align:start}
+.about{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,2vw,2.5rem);padding:5.5rem var(--pad) 0 0}
 .about-p{align-self:end}
 /* zdjęcie wychodzi od lewej krawędzi ekranu, jego ściana ma kolor tła, więc nie widać ramki */
 .about-p img{display:block;width:108%;max-width:none;height:auto;max-height:calc(100svh - 5rem);object-fit:cover;object-position:30% bottom}
@@ -136,7 +136,6 @@ h1 .ln>span{display:inline-block}
 /* slider: pozycja na środku jest aktywna, sąsiednie maleją i gasną */
 .wheel{position:relative;height:calc(100svh + (var(--n,6) - 1) * var(--step))}
 .wheel{--step:34svh}
-.snap{position:absolute;left:0;width:1px;height:100svh;scroll-snap-align:start;pointer-events:none}
 /* clip, nie hidden: przy wejściu z linku #pozycja przeglądarka przewijała wnętrze sceny i ucinała treść */
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip}
 .w-list{list-style:none;margin:0;padding:0}
@@ -260,7 +259,7 @@ h1 .ln>span{display:inline-block}
 .cells b{font-weight:500;font-size:1.125rem}
 .cells p{margin:.4rem 0 0;color:var(--mut)}
 .grid.teaser{padding:0;margin-bottom:0}
-.contact-sec{--bg:#efece6;--bgr:239,236,230;padding-top:clamp(5rem,11vh,7.5rem);scroll-margin-top:0;scroll-snap-align:start;padding-bottom:clamp(4rem,10vh,6rem)}
+.contact-sec{--bg:#efece6;--bgr:239,236,230;padding-top:clamp(5rem,11vh,7.5rem);scroll-margin-top:0;padding-bottom:clamp(4rem,10vh,6rem)}
 
 /* dema */
 .dm{position:relative;background:var(--card);border-radius:18px;padding:clamp(1.4rem,2.6vw,2.2rem);box-shadow:var(--sh);max-width:34rem;width:100%;justify-self:center}
@@ -590,7 +589,7 @@ html:not(.js) .pv{position:static;transform:none;pointer-events:auto;opacity:1;v
 @media (hover:none){.shot{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;transition-delay:0s!important}
-  html{scroll-snap-type:none;scroll-behavior:auto}
+  html{scroll-behavior:auto}
 }
 @media (max-width:560px){
   .fr{flex-direction:column;align-items:flex-start}
