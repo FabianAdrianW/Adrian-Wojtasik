@@ -1,37 +1,59 @@
-# portret bez tła, z miękkim cieniem na ścianie; światło okna do tła sekcji
-from PIL import Image,ImageFilter
+"""Portret do „O mnie” i okrągłe zdjęcie. Postać zostaje bez retuszu, zmienia się tylko ściana (na kolor strony).
+Użycie: python3 tools/portret.py zdjecie.jpg   (wymaga rembg, model isnet-general-use)
+Współrzędne poniżej są dla kadru 2576x1717 (_6__5180.JPG); większy plik jest do niego skalowany w kodzie."""
+import sys,io,os
 import numpy as np,cv2
-im=np.asarray(Image.open('/home/claude/adrian-wojtasik/img/omnie-1400.webp').convert('RGB')).astype('float32')
-a=np.asarray(Image.open('mask.png')).astype('float32')/255
-a=np.clip((a-.06)/.88,0,1)
-# krawędź: kolor tła wycięty z półprzezroczystych pikseli
-bg=cv2.GaussianBlur(im*(1-a[...,None]),(0,0),25)/(cv2.GaussianBlur(1-a,(0,0),25)[...,None]+1e-3)
-fg=np.where(a[...,None]>.02,(im-bg*(1-a[...,None]))/np.maximum(a[...,None],.25),im);fg=np.clip(fg,0,255)
-fg=np.where(a[...,None]>.97,im,fg)
-# lekkie rozjaśnienie całości, żeby zdjęcie pasowało do jasnej ściany
-fg=255*np.power(fg/255,.9);fg=np.clip(fg*np.array([1.02,1.01,1.0]),0,255)
-H,W=a.shape
-sh=np.zeros_like(a);dx,dy=46,18;sh[dy:,dx:]=a[:H-dy,:W-dx]
-sh=cv2.GaussianBlur(sh,(0,0),34)*.20
-A=a+sh*(1-a);C=np.where(A[...,None]>1e-3,(fg*a[...,None]+np.array([58,46,32],'float32')*(sh*(1-a))[...,None])/np.maximum(A[...,None],1e-3),0)
-out=np.dstack([np.clip(C,0,255),A*255]).astype('uint8')
-im2=Image.fromarray(out,'RGBA')
-# kadr: od czubka głowy z oddechem do bioder; prawa krawędź z miejscem na cień
-box=(120,205,1360,1408);c=im2.crop(box);print(c.size)
-D='/home/claude/adrian-wojtasik/img/'
-c.save(D+'adrian-postac.webp',quality=88,method=6,alpha_quality=92);c.resize((620,int(c.height*620/c.width)),Image.LANCZOS).save(D+'adrian-postac-s.webp',quality=86,method=6,alpha_quality=90)
-# okrągłe zdjęcie: twarz i ramiona na jasnej ścianie
-wall=Image.new('RGBA',im2.size,(222,214,201,255));wall.alpha_composite(im2);f=wall.crop((640,150,1220,730)).convert('RGB');f.resize((320,320),Image.LANCZOS).save(D+'adrian.webp',quality=86,method=6)
-# światło z okna: 2x2 szyby, pochylone, miękkie
-w,h=1200,900;L=np.zeros((h,w),'float32')
-for i in range(2):
-    for j in range(2):
-        x0,y0=230+i*330,90+j*330
-        pts=np.array([[x0,y0],[x0+290,y0],[x0+290,y0+290],[x0,y0+290]],'float32')
-        pts[:,0]+= (h/2-pts[:,1])*.30; pts[:,1]+=(pts[:,0]-w/2)*.05
-        cv2.fillPoly(L,[pts.astype('int32')],1.0,cv2.LINE_AA)
-L=cv2.GaussianBlur(L,(0,0),16)
-g=np.linspace(1,.55,w)[None,:]*np.linspace(1,.8,h)[:,None];L*=g
-Image.fromarray(np.dstack([np.full((h,w),255,'uint8')]*3+[(L*255).astype('uint8')]),'RGBA').resize((600,450)).save(D+'okno.webp',quality=70,method=6,alpha_quality=80)
-import os;[print(f,os.path.getsize(D+f)//1024,'KB') for f in('adrian-postac.webp','adrian-postac-s.webp','adrian.webp','okno.webp')]
-T=Image.new('RGBA',(1500,760),(232,227,217,255));L2=Image.open(D+'okno.webp').resize((1100,825));T.alpha_composite(L2,(-60,-40));c3=c.resize((int(c.width*720/c.height),720));T.alpha_composite(c3,(60,40));T.alpha_composite(Image.open(D+'adrian.webp').convert('RGBA'),(1100,100));T.convert('RGB').save('/home/claude/shots/portret.jpg',quality=92)
+from PIL import Image,ImageCms
+from rembg import new_session,remove
+WALL=np.array([233,228,218],'float32')   # --bg jasnych sekcji (#e9e4da)
+D=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'img')
+im=Image.open(sys.argv[1]);icc=im.info.get('icc_profile')
+if icc: im=ImageCms.profileToProfile(im,ImageCms.ImageCmsProfile(io.BytesIO(icc)),ImageCms.createProfile('sRGB'),outputMode='RGB')
+im=im.convert('RGB');S=im.width/2576
+m=remove(im,session=new_session('isnet-general-use'),only_mask=True)
+a=np.asarray(im).astype('float32');m=np.asarray(m).astype('float32')/255;H,W=m.shape
+P=lambda pts:(np.array(pts,'float32')*S).astype('int32')
+def poly(pts,blur):
+    z=np.zeros((H,W),'float32');cv2.fillPoly(z,[P(pts)],1,cv2.LINE_AA);return cv2.GaussianBlur(z,(0,0),blur*S)
+# krawędź blatu: szukamy skoku jasności blisko prostej odczytanej ze zdjęcia, osobno po obu stronach narożnika
+g=cv2.GaussianBlur(a.mean(2),(0,0),1.5*S)
+def edge(xs,p,q,r=26):
+    pts=[]
+    for x in xs:
+        y=p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0]);lo=int((y-r)*S);c=g[lo:int((y+r)*S),int(x*S)];d=c[6:]-c[:-6];pts.append((x*S,lo+3+int(d.argmax())))
+    pts=np.array(pts,'float64');k=np.polyfit(pts[:,0],pts[:,1],1)
+    for _ in range(4):
+        e=np.abs(np.polyval(k,pts[:,0])-pts[:,1]);ok=e<=max(1.5,np.median(e)*2);k=np.polyfit(pts[ok,0],pts[ok,1],1)
+    print('krawędź',k.round(3),'odchyłka',np.median(e).round(2));return k
+kl=edge(list(range(8,190,6))+list(range(1620,2000,8)),(0,1500),(2283,1122));kr=edge(range(2310,2565,6),(2283,1122),(2576,1184))
+X=np.arange(W);line=np.maximum(np.polyval(kl,X),np.polyval(kr,X))-2.5*S*np.clip((X/S-900)/300,0,1)  # po prawej jasny rant należy do blatu
+desk=np.clip(np.arange(H)[:,None]-line[None,:]+.5,0,1).astype('float32')
+# ściana: dzielimy przez jej własne, rozmyte światło, więc znika liliowy odcień i ciemne rogi, a krawędzie zostają prawdziwe
+arm=poly([(180,1330),(700,1330),(700,1500),(180,1500)],1)
+solid=np.clip(cv2.dilate(m,np.ones((int(25*S),)*2))+cv2.dilate(desk,np.ones((int(21*S),)*2))+arm,0,1)
+w=(solid<.02).astype('float32');F=np.zeros_like(a);done=np.zeros((H,W),'float32')
+for s in(25,70,200):
+    k=cv2.GaussianBlur(w,(0,0),s*S);f=cv2.GaussianBlur(a*w[...,None],(0,0),s*S)/(k[...,None]+1e-6);t=np.clip(k*6,0,1)*(1-done);F+=f*t[...,None];done+=t
+F+=cv2.GaussianBlur(F,(0,0),200*S)*(1-done)[...,None]
+wall=WALL*(1+.45*(a/np.maximum(F,1)-1))
+near=np.clip(cv2.GaussianBlur(cv2.dilate(m,np.ones((int(9*S),)*2)),(0,0),4*S)*1.3,0,1)[...,None]
+wall=wall*(1-near)+np.clip(a*WALL/np.maximum(F,1),0,255)*near      # przy postaci pełna korekta, bez wygładzania
+wall=np.minimum(wall,WALL*1.02)
+# blat i fotel: tylko cieplejszy odcień
+wd=(desk>.99)*(cv2.dilate(m,np.ones((int(31*S),)*2))<.02).astype('float32');fd=cv2.GaussianBlur(a*wd[...,None],(0,0),170*S)/(cv2.GaussianBlur(wd,(0,0),170*S)[...,None]+1e-4)
+dsk=np.minimum(a*(np.array([245,241,233],'float32')/np.maximum(fd,60)),250)   # blat wyrównany, cienie pod sprzętem zostają
+chair=poly([(200,300),(870,300),(870,640),(640,800),(640,1500),(200,1500)],14)[...,None]
+sub=a*(1+chair*(np.array([1.03,1.075,1.02],'float32')-1))
+out=wall*(1-desk[...,None])+dsk*desk[...,None]
+out=np.clip(out*(1-m[...,None])+sub*m[...,None],0,255)
+Image.fromarray(out.astype('uint8')).save('/tmp/portret-pelny.png')
+# kadr z miękkim wejściem w tło strony: góra, prawa i odrobina lewej
+x0,y0,x1,y1=[int(v*S) for v in(110,90,2530,1660)]
+c=out[y0:y1,x0:x1];h,ww=c.shape[:2];sm=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
+xx=np.arange(ww)[None,:]/ww;yy=np.arange(h)[:,None]/h
+A=sm((1-xx)/.13)*sm(yy/.06)
+q=Image.fromarray(np.dstack([c,np.broadcast_to(A*255,(h,ww))]).round().astype('uint8'),'RGBA')
+for n,wd in(('adrian-biurko.webp',2420),('adrian-biurko-m.webp',1400),('adrian-biurko-s.webp',800)):
+    q.resize((wd,round(h*wd/ww)),Image.LANCZOS).save(f'{D}/{n}',quality=90,method=6,alpha_quality=95)
+f=Image.fromarray(out.astype('uint8')).crop([int(v*S) for v in(790,130,1430,770)]).resize((400,400),Image.LANCZOS);f.save(f'{D}/adrian.webp',quality=90,method=6)
+for n in('adrian-biurko.webp','adrian-biurko-m.webp','adrian-biurko-s.webp','adrian.webp'):print(n,Image.open(f'{D}/{n}').size,os.path.getsize(f'{D}/{n}')//1024,'KB')

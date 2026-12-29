@@ -69,10 +69,10 @@ def phones():
     return '<div class="phones">' + "".join(f'<a class="ph-{i}" href="realizacje.html#{sl}"><img src="img/clip/{k}-tel.webp" alt="{t} na telefonie" width="600" height="1298" decoding="async"{" fetchpriority=\"high\"" if i == 1 else ""}></a>' for i, (k, t, sl) in enumerate(PHONES)) + '</div>'
 
 def hero(h1, lead=None, cta=("#kontakt", "Zapytaj o wycenę"), alt=None, visual="", me=True):
-    """Jeden układ na wszystkich podstronach: jasna ściana ze światłem z okna, tekst po lewej na środku wysokości, obraz po prawej."""
+    """Jeden układ na wszystkich podstronach: jasne tło, tekst po lewej na środku wysokości, obraz po prawej."""
     ln = "".join(f'<span class="ln"><span>{t}</span></span> ' for t in h1)
     second = f'<a class="btn ghost" href="{alt[0]}">{alt[1]}</a>' if alt else ""
-    who = '<p class="me"><img src="img/adrian.webp" alt="" width="320" height="320"><span><b>Adrian Wojtasik</b>Odpisuję zwykle tego samego dnia</span></p>' if me else ""
+    who = '<p class="me"><img src="img/adrian.webp" alt="" width="400" height="400"><span><b>Adrian Wojtasik</b>Odpisuję zwykle tego samego dnia</span></p>' if me else ""
     return f'''
 <section class="hero lt{'' if visual else ' solo'}" id="top">
   <div class="hero-t">
@@ -256,7 +256,7 @@ def wheel(items, cls="", title=""):
 LD = '\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Adrian Wojtasik","url":"' + SITE + '","image":"' + SITE + 'img/og.jpg","priceRange":"od 2500 zł","slogan":"Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.","description":"Strony internetowe, programy i automatyzacje dla firm.","telephone":"+48791632675","email":"eyeamadrian@gmail.com","areaServed":["Oława","Oleśnica","Wrocław","PL"],"founder":{"@type":"Person","name":"Adrian Fabian Wojtasik","sameAs":["https://www.linkedin.com/in/adrian-wojtasik-224a4741a/","https://github.com/FabianAdrianW"]},"address":{"@type":"PostalAddress","addressLocality":"Nadolice Wielkie","addressRegion":"dolnośląskie","addressCountry":"PL"}}</script>'
 ABOUT = f'''
 <section class="about lt" id="o-mnie">
-  <div class="about-p"><img src="img/adrian-postac.webp" srcset="img/adrian-postac-s.webp 620w, img/adrian-postac.webp 1240w" sizes="(max-width:760px) 96vw, 46vw" alt="Adrian Wojtasik z laptopem" width="1240" height="1203" loading="lazy" decoding="async"></div>
+  <div class="about-p"><img src="img/adrian-biurko-m.webp" srcset="img/adrian-biurko-s.webp 800w, img/adrian-biurko-m.webp 1400w, img/adrian-biurko.webp 2420w" sizes="(max-width:760px) 130vw, 62vw" alt="Adrian Wojtasik przy biurku z laptopem" width="2420" height="1570" loading="lazy" decoding="async"></div>
   <div class="about-t">
     <h2>Cześć, jestem Adrian.</h2>
     <p class="about-l">Studiuję psychologię i informatykę, a wcześniej prowadziłem własną firmę. Wiem, że strona ma przynosić telefony i zapytania, więc zaczynam od pytań o Twoich klientów.</p>
@@ -267,7 +267,7 @@ ABOUT = f'''
 page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik",
   "Zajmij się firmą, internet zostaw mi. Strony internetowe, programy i automatyzacje dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski.", ld=LD)
  + hero(["Zajmij się firmą.", "Internet", "zostaw mi."], "Robię strony internetowe, programy i automatyzacje dla firm. Masz jedną osobę, jeden numer telefonu i cenę znaną przed startem.", alt=("strony.html#kalkulator", "Policz cenę"), visual=show(("brama", "alan", "eyelingo", "qmala", "eskander", "tattoo")))
- + wheel(FEEL, "g-wheel f-wheel lt", "Chcesz poczuć")
+ + wheel(FEEL, "g-wheel f-wheel lt", "Pozwól sobie na")
  + wheel(HOME, "lt") + ABOUT + CONTACT + foot())
 
 # ---------------- strony + kalkulator ----------------

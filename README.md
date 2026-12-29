@@ -21,7 +21,7 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 ## Wersja 8.4: najpierw uczucie, potem rozwiązanie (29.12.2026)
 
 - Kolejność na każdej stronie: uczucie w nagłówku, zaraz pod nim konkret (co robię), potem problem i rozwiązanie, na końcu cena i kontakt.
-- Strona główna: slider „Chcesz poczuć” (`FEEL` w `build/gen_v6.py`): po prawej „Dziś” (problem) i „Ze mną” (rozwiązanie).
+- Strona główna: slider „Pozwól sobie na” (`FEEL` w `build/gen_v6.py`): po prawej „Dziś” (problem) i „Ze mną” (rozwiązanie).
 - Nie obiecujemy liczby klientów ani wzrostu sprzedaży, dopóki nie ma na to danych od klientów.
 
 ## Wersja 8.3: widoczność w Google (29.12.2026)
@@ -33,10 +33,10 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 
 ## Wersja 8: jasno i otwarcie (22.12.2026)
 
-- Zasada kolorów: tam, gdzie klient czyta i decyduje, jest jasna ściana ze światłem z okna (`img/okno.webp`). Ciemno robi się tylko w Realizacjach i w stopce, żeby prace świeciły.
+- Zasada kolorów: tam, gdzie klient czyta i decyduje, jest jasne, gładkie tło (motyw światła z okna usunięty 29.12.2026). Ciemno robi się tylko w Realizacjach i w stopce, żeby prace świeciły.
 - Jeden układ pierwszego ekranu na wszystkich podstronach (`hero()` w `build/gen_v6.py`): tekst po lewej na środku wysokości, obraz po prawej.
 - Ekran na stronie głównej pokazuje nagrania prawdziwych stron (`img/clip/`, nagrywa je `tools/rec.py`, zrzuty robi `tools/full.py`). Te same nagrania lecą w Realizacjach.
-- „O mnie” to osobna sekcja z portretem bez tła (`tools/portret.py`).
+- „O mnie” to osobna sekcja z Adrianem przy biurku. `tools/portret.py` zmienia kolor ściany na tło strony, postać zostaje bez retuszu.
 - Kolejność realizacji i oznaczenie słabszych: `ORDER` i `WEAK` na końcu `build/projekty.py`. Słabsze są zawsze na końcu i nigdy na stronie głównej.
 - Źródła zrzutów: qmala.pl to repo `Qmala-website` (nie `qmala_v2`), naszatattooshop.pl to `tattoo_website`.
 
