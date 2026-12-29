@@ -18,6 +18,12 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
 - Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
+## Wersja 8.4: najpierw uczucie, potem rozwiązanie (29.12.2026)
+
+- Kolejność na każdej stronie: uczucie w nagłówku, zaraz pod nim konkret (co robię), potem problem i rozwiązanie, na końcu cena i kontakt.
+- Strona główna: slider „Chcesz poczuć” (`FEEL` w `build/gen_v6.py`): po prawej „Dziś” (problem) i „Ze mną” (rozwiązanie).
+- Nie obiecujemy liczby klientów ani wzrostu sprzedaży, dopóki nie ma na to danych od klientów.
+
 ## Wersja 8.3: widoczność w Google (29.12.2026)
 
 - Strony: drugi slider „Widoczność w Google” (Profil Firmy, Opinie, Analytics, Search Console, Szybkość), lista `GOOGLE` w `build/gen_v6.py`. Na głównej jedna pozycja, która tam prowadzi.

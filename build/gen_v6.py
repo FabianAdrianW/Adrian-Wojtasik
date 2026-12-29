@@ -94,7 +94,7 @@ def sec(sid, h2, sub, body, cls=""):
 
 CONTACT = f'''
 <section class="sec contact-sec lt" id="kontakt">
-  <div class="sec-h"><h2>Opisz, czego potrzebujesz.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
+  <div class="sec-h"><h2>Napisz, co chcesz mieć z głowy.</h2><p class="sec-sub">Odpowiem z wyceną, zwykle tego samego dnia.</p></div>
   <div class="contact">
    <div class="ch-list">
     <img class="face" src="img/adrian.webp" alt="Adrian Wojtasik" width="160" height="160" loading="lazy">
@@ -106,7 +106,7 @@ CONTACT = f'''
    <form id="form" novalidate>
     <label>Jak masz na imię?<input name="imie" autocomplete="given-name" required></label>
     <label>Telefon albo e-mail<input name="kontakt" autocomplete="tel" required></label>
-    <label class="full">Co chcesz zbudować?<textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. strona dla restauracji z rezerwacjami"></textarea></label>
+    <label class="full">W czym mam pomóc?<textarea name="wiadomosc" id="f-msg" rows="3" placeholder="Np. mam restaurację i gubię rezerwacje z telefonu"></textarea></label>
     <div class="full sends"><button class="btn" type="submit" value="wa">Wyślij przez WhatsApp {ARR}</button><button class="btn ghost" type="submit" value="mail">Wyślij e-mailem</button></div>
     <p class="fnote" role="status" aria-live="polite">Otworzy się gotowa wiadomość, wystarczy ją wysłać.</p>
     <button class="copy fcopy" type="button" hidden>Skopiuj wiadomość</button>
@@ -190,19 +190,35 @@ BY = {p["key"]: p for p in P}
 def thumbs(keys):
     return '<div class="pv-thumbs">' + "".join(f'<a href="realizacje.html#{BY[k]["slug"]}"><img src="img/real/{k}.webp" alt="{escape(BY[k]["short"])}" loading="lazy" width="1440" height="900"><span>{escape(BY[k]["short"])}</span></a>' for k in keys) + "</div>"
 
+# Kolejność sprzedaży: uczucie, potem problem („Dziś”), potem rozwiązanie („Ze mną”). Bez obietnic liczby klientów.
+def feel(big, today, me, href, more):
+    return (f'<p class="pv-big">{big}</p><dl class="ba"><div><dt>Dziś</dt><dd>{today}</dd></div><div><dt>Ze mną</dt><dd>{me}</dd></div></dl>'
+            f'<a class="more" href="{href}">{more} {ARR}</a>')
+FEEL = [
+ ("f-spokoj", "spokój", None, feel("Sprawy internetu masz z głowy.",
+   "Coś przestało działać na stronie i nie wiesz, do kogo zadzwonić.", "Dzwonisz do mnie. W opiece od 150 zł miesięcznie robię aktualizacje, kopie i drobne zmiany.", "strony.html#k-opieka", "Sprawdź opiekę")),
+ ("f-duma", "dumę", None, feel("Podajesz adres strony i nie musisz się tłumaczyć.",
+   "Mówisz klientom, że strona jest stara i niedługo ją poprawisz.", "Dostajesz stronę zaprojektowaną od zera, która pokazuje, jak dobrze pracujesz.", "realizacje.html", "Zobacz realizacje")),
+ ("f-pewnosc", "pewność", None, feel("Wiesz, że łatwo Cię znaleźć.",
+   "Telefon milczy, a ludzie z okolicy trafiają do konkurencji.", "Strona i Profil Firmy w Google pomagają Cię znaleźć, a do telefonu jest jedno dotknięcie.", "strony.html", "Zobacz strony")),
+ ("f-kontrola", "kontrolę", None, feel("Wiesz, co działa, i przestajesz zgadywać.",
+   "Płacisz za ulotki i reklamy, ale nie wiesz, co przyniosło klienta.", "W prostych statystykach widzisz, skąd przyszły telefony i zapytania.", "strony.html#g-analytics", "Zobacz, co mierzę")),
+ ("f-wieczor", "wolny wieczór", None, feel("Zamykasz firmę i naprawdę kończysz pracę.",
+   "Po godzinach odpisujesz, umawiasz terminy i przepisujesz dane.", "Rezerwacje, przypomnienia i faktury wysyłają się same.", "automatyzacje.html", "Zobacz automatyzacje")),
+]
 HOME = [
  ("strony", "Strony internetowe", "strony.html",
   '<img class="pv-img" src="img/real/tattoo.webp" alt="Strona studia NASZA Tattoo Shop" width="1440" height="900" loading="lazy">'
-  '<p class="pv-big">Wizytówki, strony firmowe i sklepy. Każda projektowana od zera.</p>'
+  '<p class="pv-big">Pierwsze wrażenie, na które pracujesz. Wizytówki, strony firmowe i sklepy.</p>'
   '<dl class="pv-dl"><div><dt>Cena</dt><dd>od 2 500 zł netto</dd></div><div><dt>Czas</dt><dd>zwykle 2–4 tygodnie</dd></div><div><dt>W cenie</dt><dd>teksty, SEO lokalne, publikacja</dd></div></dl>'
   f'<a class="more" href="strony.html#kalkulator">Policz cenę w kalkulatorze {ARR}</a>'),
  ("programy", "Aplikacje i programy", "aplikacje.html",
   '<img class="pv-img" src="img/real/eyelingo.webp" alt="Aplikacja Eyelingo" width="1440" height="900" loading="lazy">'
-  '<p class="pv-big">Narzędzia szyte pod to, jak naprawdę pracujesz.</p>'
+  '<p class="pv-big">Nic nie ginie na karteczkach, bo wszystko jest w jednym miejscu.</p>'
   '<ul class="pv-chips"><li>Rezerwacje</li><li>Wyceny online</li><li>Panel pracownika</li><li>Sklep</li></ul>'
   f'<a class="more" href="aplikacje.html">Zobacz dema na żywo {ARR}</a>'),
  ("automatyzacje", "Automatyzacje", "automatyzacje.html",
-  '<p class="pv-big">Powtarzalna praca, która dzieje się sama.</p>'
+  '<p class="pv-big">Odzyskujesz czas, który dziś zabiera przepisywanie i przypominanie.</p>'
   + flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")) +
   '<p class="pv-txt">Klient sam rezerwuje termin, a dzień przed wizytą dostaje przypomnienie.</p>'
   f'<a class="more" href="automatyzacje.html">Zobacz, jak to działa {ARR}</a>'),
@@ -211,13 +227,13 @@ HOME = [
   '<ul class="pv-chips"><li>Profil Firmy w Google</li><li>Opinie Google</li><li>Google Analytics</li><li>Search Console</li></ul>'
   f'<a class="more" href="strony.html#g-profil">Zobacz, co ustawiam {ARR}</a>'),
  ("realizacje", "Realizacje", "realizacje.html",
-  f'<p class="pv-big">{len(P)} projektów: restauracje, fotograf, elektrycy, weterynarz, studio tatuażu.</p>' + thumbs(["brama", "alan", "qmala", "eskander"]) +
+  f'<p class="pv-big">Zobacz, jak może wyglądać Twoja firma. {len(P)} projektów: restauracje, fotograf, elektrycy, weterynarz, studio tatuażu.</p>' + thumbs(["brama", "alan", "qmala", "eskander"]) +
   f'<a class="more" href="realizacje.html">Wszystkie realizacje {ARR}</a>'),
  ("jak-pracuje", "Jak pracuję", None,
-  '<p class="pv-big">Siedem kroków, jedna osoba. Cenę znasz przed startem.</p>' +
+  '<p class="pv-big">Od początku wiesz, co dalej i ile to kosztuje.</p>' +
   '<ol class="pv-steps more-s">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in STEPS) + "</ol>"),
  ("ceny", "Ceny", None,
-  '<ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
+  '<p class="pv-big">Bez niespodzianek. Cena nie rośnie, dopóki nie zmieniamy zakresu.</p><ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
   f'<a class="more" href="strony.html#kalkulator">Dokładniej w kalkulatorze {ARR}</a>'),
 ]
 def wheel(items, cls="", title=""):
@@ -249,8 +265,9 @@ ABOUT = f'''
   </div>
 </section>'''
 page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik",
-  "Strony internetowe, programy i automatyzacje dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Strona wizytówka od 2 500 zł netto.", ld=LD)
- + hero(["Strony, programy", "i automatyzacje", "dla Twojej firmy."], "Projektuję i buduję sam, od pierwszej rozmowy do publikacji. Cenę znasz, zanim zacznę.", alt=("strony.html#kalkulator", "Policz cenę"), visual=show(("brama", "alan", "eyelingo", "qmala", "eskander", "tattoo")))
+  "Zajmij się firmą, internet zostaw mi. Strony internetowe, programy i automatyzacje dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski.", ld=LD)
+ + hero(["Zajmij się firmą.", "Internet", "zostaw mi."], "Robię strony internetowe, programy i automatyzacje dla firm. Masz jedną osobę, jeden numer telefonu i cenę znaną przed startem.", alt=("strony.html#kalkulator", "Policz cenę"), visual=show(("brama", "alan", "eyelingo", "qmala", "eskander", "tattoo")))
+ + wheel(FEEL, "g-wheel f-wheel lt", "Chcesz poczuć")
  + wheel(HOME, "lt") + ABOUT + CONTACT + foot())
 
 # ---------------- strony + kalkulator ----------------
@@ -295,7 +312,7 @@ CALC_BAR = f'''
 
 page("strony", head("Strony internetowe Oława, Oleśnica, Wrocław | od 2 500 zł",
   "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", cur="strony.html")
- + hero(["Strona, którą", "klienci zapamiętają."], "Wizytówki, strony firmowe i sklepy, zaprojektowane od zera i wygodne na telefonie. Cenę policzysz, zanim do mnie napiszesz.", ("#kalkulator", "Policz cenę"), ("realizacje.html", "Zobacz realizacje"), phones())
+ + hero(["Strona, którą", "z dumą pokażesz."], "Klient sprawdza Cię w telefonie, zanim zadzwoni. Projektuję od zera wizytówki, strony firmowe i sklepy, które prowadzą go prosto do kontaktu.", ("#kalkulator", "Policz cenę"), ("realizacje.html", "Zobacz realizacje"), phones())
  + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt") + '\n</form>' + CALC_BAR
  + wheel(GOOGLE, "g-wheel lt", "Widoczność w Google")
  + CONTACT + foot())
@@ -343,7 +360,7 @@ PROG = [
 ]
 page("aplikacje", head("Aplikacje i programy dla firm | Adrian Wojtasik",
   "Programy szyte pod Twoją firmę: rezerwacje, wyceny online, panele dla pracowników. Działają w przeglądarce i na telefonie.", cur="aplikacje.html")
- + hero(["Program, który", "pasuje do", "Twojej pracy."], "Jedno narzędzie w przeglądarce i na telefonie zamiast arkusza i karteczek. Niżej są cztery dema, które możesz kliknąć.", ("#rezerwacje", "Zobacz dema"), ("#kontakt", "Zapytaj o wycenę"), show(("eyelingo",)))
+ + hero(["Wszystko masz", "pod kontrolą."], "Rezerwacje, wyceny i zadania w jednym programie, w przeglądarce i na telefonie. Niżej są cztery dema, które możesz kliknąć.", ("#rezerwacje", "Zobacz dema"), ("#kontakt", "Zapytaj o wycenę"), show(("eyelingo",)))
  + wheel(PROG, "dm-wheel lt") + CONTACT + foot())
 
 # ---------------- automatyzacje: schematy ----------------
@@ -351,7 +368,7 @@ def num(n, t): return f'<p class="num"><b>{n}</b> {t}</p>'
 TOOLS = ["Gmail", "Kalendarz Google", "Arkusze Google", "SMS", "Fakturownia", "inFakt", "Messenger", "WhatsApp", "formularze na stronie", "Make", "n8n"]
 page("automatyzacje", head("Automatyzacje dla firm | Adrian Wojtasik",
   "Automatyzacje, które robią powtarzalną pracę za Ciebie: rezerwacje, faktury, raporty i prośby o opinie.", cur="automatyzacje.html")
- + hero(["Praca, która", "dzieje się sama."], "Każdą automatyzację zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#rezerwacje", "Zobacz przykłady"), ("#kontakt", "Zapytaj o wycenę"), flow(["Zapytanie", "Arkusz", "E-mail"], ("E-mail · teraz", "Nowe zapytanie: strona dla restauracji, z rezerwacjami.")))
+ + hero(["Po pracy", "masz wolne."], "Automatyzacje przepisują dane, wysyłają przypomnienia i faktury. Zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#rezerwacje", "Zobacz przykłady"), ("#kontakt", "Zapytaj o wycenę"), flow(["Zapytanie", "Arkusz", "E-mail"], ("E-mail · teraz", "Nowe zapytanie: strona dla restauracji, z rezerwacjami.")))
  + split("rezerwacje", "Rezerwacje same trafiają do kalendarza.", "Zapytanie ze strony staje się terminem, a klient dostaje przypomnienie dzień wcześniej.", num("1 SMS", "dzień przed wizytą, wysyła się sam"), flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")))
  + split("faktury", "Zamówienie od razu z fakturą.", "Nic nie przepisujesz. Klient dostaje fakturę, zanim spakujesz paczkę.", num("0 min", "przepisywania danych do faktury"), flow(["Zamówienie", "Faktura", "E-mail"], ("E-mail · teraz", "Faktura FV/12/2026 w załączniku.")), True)
  + split("raport", "Raport, który pisze się sam.", "W piątek rano dostajesz podsumowanie tygodnia w jednej wiadomości.", num("1 wiadomość", "w piątek o 7:00, zamiast szukania po arkuszach"), flow(["Zamówienia", "Zestawienie", "Piątek 7:00"], ("Raport tygodnia", "23 zamówienia · 9 zapytań · 4 terminy")))
