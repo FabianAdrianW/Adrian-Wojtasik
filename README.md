@@ -18,6 +18,13 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
 - Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
+## Wersja 8.3: widoczność w Google (29.12.2026)
+
+- Strony: drugi slider „Widoczność w Google” (Profil Firmy, Opinie, Analytics, Search Console, Szybkość), lista `GOOGLE` w `build/gen_v6.py`. Na głównej jedna pozycja, która tam prowadzi.
+- Nazwy narzędzi zwykłym tekstem. Logo Google i słowa „partner Google” wymagają zgody Google, więc ich nie używamy.
+- Liczby w kartach są podpisane „przykład”. Wyjątek: `LH` to prawdziwy pomiar Lighthouse podstrony Strony; po większej zmianie zmierz ponownie i zmień wynik razem z datą.
+- Linki do pozycji slidera (np. `index.html#programy`) nie ucinają już treści (`overflow:clip`).
+
 ## Wersja 8: jasno i otwarcie (22.12.2026)
 
 - Zasada kolorów: tam, gdzie klient czyta i decyduje, jest jasna ściana ze światłem z okna (`img/okno.webp`). Ciemno robi się tylko w Realizacjach i w stopce, żeby prace świeciły.

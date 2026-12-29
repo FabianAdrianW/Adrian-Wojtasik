@@ -126,6 +126,7 @@ def foot(js=()):
   <nav class="fl" aria-label="Podstrony">{pages}</nav>
   <div class="fl"><a href="{TELH}">{TEL}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://www.linkedin.com/in/adrian-wojtasik-224a4741a/" rel="noopener">LinkedIn</a><a href="https://github.com/FabianAdrianW" rel="noopener">GitHub</a><a href="pracownia.html">Pracownia kaligrafii</a></div>
   <p class="fine">Adrian Fabian Wojtasik · Nadolice Wielkie · © 2026</p>
+  <p class="fine tm">Google, Google Analytics, Search Console i Mapy Google to znaki towarowe Google LLC.</p>
 </footer>{scripts}
 </body>
 </html>
@@ -153,6 +154,36 @@ def flow(nodes, toast):
     n = "".join(f'<span class="fn">{x}</span>' + ('<i class="fl"><b></b></i>' if k < len(nodes) - 1 else "") for k, x in enumerate(nodes))
     return f'<div class="flow" data-flow><div class="fr">{n}</div><div class="toast"><b>{toast[0]}</b><span>{toast[1]}</span></div></div>'
 
+# ---------------- widoczność w Google: karty we własnym stylu strony ----------------
+# Zasada: nazwy narzędzi tylko zwykłym tekstem. Bez logo Google i bez słów „partner Google” (wymagają zgody Google).
+# Liczby w kartach są oznaczone jako przykład. Wyjątek: LH to prawdziwy pomiar tej strony, aktualizuj razem z datą.
+LH = [("Wydajność", 96), ("Dostępność", 100), ("SEO", 100)]
+LH_DATE = "29.12.2026"
+def gcard(title, body, tag="przykład"):
+    return f'<div class="gc"><p class="gc-h"><span>{title}</span><small>{tag}</small></p>{body}</div>'
+def bars(rows):
+    return '<ul class="gc-bars">' + "".join(f'<li style="--w:{v}%"><span>{a}</span><b>{v}%</b></li>' for a, v in rows) + "</ul>"
+G_MAP = ('<svg class="gc-map" viewBox="0 0 560 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 112C90 96 150 132 250 104S430 40 570 58M120-10C132 50 176 90 170 160M330-10C322 40 372 90 392 160M-10 42C80 34 190 58 300 30S470 8 570 0"/>'
+         '<g><circle cx="282" cy="72" r="26"/><circle cx="282" cy="72" r="8"/></g></svg>')
+G_PROFIL = gcard("Twoja firma", G_MAP + '<p class="gc-st"><b>Otwarte</b> do 18:00, 5 min od Ciebie</p><ul class="pv-chips"><li>Zadzwoń</li><li>Wyznacz trasę</li><li>Strona</li></ul>')
+G_ANALYTICS = gcard("Skąd przyszli klienci", bars([("Wyszukiwarka", 48), ("Mapy", 27), ("Instagram", 16), ("Z polecenia", 9)]))
+G_SEARCH = gcard("Co wpisują w Google", '<table class="gc-t"><thead><tr><th scope="col">Hasło</th><th scope="col">Wejścia</th><th scope="col">Pozycja</th></tr></thead><tbody>'
+  + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [("kwiaciarnia oława", 64, 2), ("bukiet ślubny oława", 31, 4), ("kwiaty z dostawą", 12, 9)]) + "</tbody></table>")
+G_SPEED = gcard("Ta strona na telefonie", '<ul class="gc-r">' + "".join(f'<li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle cx="40" cy="40" r="35" pathLength="100" stroke-dasharray="{v} 100"/></svg><b>{v}</b><span>{a}</span></li>' for a, v in LH) + "</ul>", f"Lighthouse, {LH_DATE}")
+def gp(big, card, txt): return f'<p class="pv-big">{big}</p>{card}<p class="pv-txt">{txt.replace(" i ", " i&nbsp;")}</p>'
+GOOGLE = [
+ ("g-profil", "Profil Firmy", None, gp("Klient szuka w okolicy i od razu ma Twój telefon, godziny i dojazd.", G_PROFIL,
+   "Zakładam albo porządkuję Profil Firmy w Google i łączę go ze stroną.")),
+ ("g-opinie", "Opinie Google", None, gp("Od podziękowania do okna opinii jedno dotknięcie.", flow(["Wizyta", "Link lub kod QR", "Opinia"], ("SMS · następnego dnia", "Dziękujemy za wizytę. Tu możesz zostawić opinię.")),
+   "Przygotowuję link i kod QR na ladę, wizytówkę albo do SMS-a. Opinie od klientów pokazuję też na stronie.")),
+ ("g-analytics", "Google Analytics", None, gp("Widzisz, skąd przychodzą klienci i co klikają.", G_ANALYTICS,
+   "Podłączam Analytics razem ze zgodą na cookies i ustawiam pomiar telefonów i formularzy.")),
+ ("g-search", "Search Console", None, gp("Wiesz, czego ludzie szukają, zanim do Ciebie trafią.", G_SEARCH,
+   "Zgłaszam stronę do Google, sprawdzam błędy i podpowiadam, jakiej podstrony brakuje.")),
+ ("g-szybkosc", "Szybkość", None, gp("Strona otwiera się szybko, także na telefonie.", G_SPEED,
+   "Mierzę ją przed oddaniem w Lighthouse, darmowym narzędziu Google. Wynik możesz sprawdzić samodzielnie.")),
+]
+
 # ---------------- strona główna: slider + podgląd ----------------
 BY = {p["key"]: p for p in P}
 def thumbs(keys):
@@ -174,6 +205,10 @@ HOME = [
   + flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")) +
   '<p class="pv-txt">Klient sam rezerwuje termin, a dzień przed wizytą dostaje przypomnienie.</p>'
   f'<a class="more" href="automatyzacje.html">Zobacz, jak to działa {ARR}</a>'),
+ ("google", "Widoczność w Google", "strony.html#g-profil",
+  '<p class="pv-big">Klienci Cię znajdują, a Ty wiesz skąd.</p>' + G_ANALYTICS +
+  '<ul class="pv-chips"><li>Profil Firmy w Google</li><li>Opinie Google</li><li>Google Analytics</li><li>Search Console</li></ul>'
+  f'<a class="more" href="strony.html#g-profil">Zobacz, co ustawiam {ARR}</a>'),
  ("realizacje", "Realizacje", "realizacje.html",
   f'<p class="pv-big">{len(P)} projektów: restauracje, fotograf, elektrycy, weterynarz, studio tatuażu.</p>' + thumbs(["brama", "alan", "qmala", "eskander"]) +
   f'<a class="more" href="realizacje.html">Wszystkie realizacje {ARR}</a>'),
@@ -184,15 +219,16 @@ HOME = [
   '<ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
   f'<a class="more" href="strony.html#kalkulator">Dokładniej w kalkulatorze {ARR}</a>'),
 ]
-def wheel(items, cls=""):
+def wheel(items, cls="", title=""):
     def li(i, t, h):
         tag = f'<a class="w-t" href="{h}">{t}</a>' if h else f'<button class="w-t" type="button">{t}</button>'
         return f'\n  <li class="w-item" id="{i}"{f" data-href=\"{h}\"" if h else ""}>{tag}</li>'
     lis = "".join(li(i, t, h) for i, t, h, _ in items)
     pv = "".join(f'\n  <div class="pv" data-for="{i}">{c}</div>' for i, _, _, c in items)
     return f'''
-<section class="wheel {cls}" aria-label="Spis treści">
- <div class="stage">
+<section class="wheel {cls}" aria-label="{title or "Spis treści"}">
+ <div class="stage">{f"""
+ <h2 class="w-h">{title}</h2>""" if title else ""}
  <ol class="w-list">{lis}
  </ol>
  <div class="w-pv">{pv}
@@ -260,6 +296,7 @@ page("strony", head("Strony internetowe Oława, Oleśnica, Wrocław | od 2 500 z
   "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", cur="strony.html")
  + hero(["Strona, którą", "klienci zapamiętają."], "Wizytówki, strony firmowe i sklepy, zaprojektowane od zera i wygodne na telefonie. Cenę policzysz, zanim do mnie napiszesz.", ("#kalkulator", "Policz cenę"), ("realizacje.html", "Zobacz realizacje"), phones())
  + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt") + '\n</form>' + CALC_BAR
+ + wheel(GOOGLE, "g-wheel lt", "Widoczność w Google")
  + CONTACT + foot())
 
 # ---------------- programy: dema ----------------
