@@ -22,7 +22,7 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 
 - Strony: drugi slider „Widoczność w Google” (Profil Firmy, Opinie, Analytics, Search Console, Szybkość), lista `GOOGLE` w `build/gen_v6.py`. Na głównej jedna pozycja, która tam prowadzi.
 - Nazwy narzędzi zwykłym tekstem. Logo Google i słowa „partner Google” wymagają zgody Google, więc ich nie używamy.
-- Liczby w kartach są podpisane „przykład”. Wyjątek: `LH` to prawdziwy pomiar Lighthouse podstrony Strony; po większej zmianie zmierz ponownie i zmień wynik razem z datą.
+- Liczby w kartach są podpisane „przykład”. Wyjątek: `LH` to prawdziwy pomiar podstrony Strony w PageSpeed Insights (telefon); po większej zmianie zmierz ponownie i zmień wynik razem z datą.
 - Linki do pozycji slidera (np. `index.html#programy`) nie ucinają już treści (`overflow:clip`).
 
 ## Wersja 8: jasno i otwarcie (22.12.2026)

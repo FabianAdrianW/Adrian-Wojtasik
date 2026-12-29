@@ -157,7 +157,7 @@ def flow(nodes, toast):
 # ---------------- widoczność w Google: karty we własnym stylu strony ----------------
 # Zasada: nazwy narzędzi tylko zwykłym tekstem. Bez logo Google i bez słów „partner Google” (wymagają zgody Google).
 # Liczby w kartach są oznaczone jako przykład. Wyjątek: LH to prawdziwy pomiar tej strony, aktualizuj razem z datą.
-LH = [("Wydajność", 96), ("Dostępność", 100), ("SEO", 100)]
+LH = [("Wydajność", 100), ("Dostępność", 100), ("SEO", 100)]
 LH_DATE = "29.12.2026"
 def gcard(title, body, tag="przykład"):
     return f'<div class="gc"><p class="gc-h"><span>{title}</span><small>{tag}</small></p>{body}</div>'
@@ -169,7 +169,8 @@ G_PROFIL = gcard("Twoja firma", G_MAP + '<p class="gc-st"><b>Otwarte</b> do 18:0
 G_ANALYTICS = gcard("Skąd przyszli klienci", bars([("Wyszukiwarka", 48), ("Mapy", 27), ("Instagram", 16), ("Z polecenia", 9)]))
 G_SEARCH = gcard("Co wpisują w Google", '<table class="gc-t"><thead><tr><th scope="col">Hasło</th><th scope="col">Wejścia</th><th scope="col">Pozycja</th></tr></thead><tbody>'
   + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [("kwiaciarnia oława", 64, 2), ("bukiet ślubny oława", 31, 4), ("kwiaty z dostawą", 12, 9)]) + "</tbody></table>")
-G_SPEED = gcard("Ta strona na telefonie", '<ul class="gc-r">' + "".join(f'<li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle cx="40" cy="40" r="35" pathLength="100" stroke-dasharray="{v} 100"/></svg><b>{v}</b><span>{a}</span></li>' for a, v in LH) + "</ul>", f"Lighthouse, {LH_DATE}")
+G_SPEED = gcard("Ta strona na telefonie", '<ul class="gc-r">' + "".join(f'<li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle cx="40" cy="40" r="35" pathLength="100" stroke-dasharray="{v} 100"/></svg><b>{v}</b><span>{a}</span></li>' for a, v in LH) + "</ul>", f"PageSpeed Insights, {LH_DATE}")
+PSI = "https://pagespeed.web.dev/analysis?url=" + (SITE + "strony.html").replace(":", "%3A").replace("/", "%2F") + "&amp;form_factor=mobile"
 def gp(big, card, txt): return f'<p class="pv-big">{big}</p>{card}<p class="pv-txt">{txt.replace(" i ", " i&nbsp;")}</p>'
 GOOGLE = [
  ("g-profil", "Profil Firmy", None, gp("Klient szuka w okolicy i od razu ma Twój telefon, godziny i dojazd.", G_PROFIL,
@@ -181,7 +182,7 @@ GOOGLE = [
  ("g-search", "Search Console", None, gp("Wiesz, czego ludzie szukają, zanim do Ciebie trafią.", G_SEARCH,
    "Zgłaszam stronę do Google, sprawdzam błędy i podpowiadam, jakiej podstrony brakuje.")),
  ("g-szybkosc", "Szybkość", None, gp("Strona otwiera się szybko, także na telefonie.", G_SPEED,
-   "Mierzę ją przed oddaniem w Lighthouse, darmowym narzędziu Google. Wynik możesz sprawdzić samodzielnie.")),
+   "Mierzę ją przed oddaniem w PageSpeed Insights, darmowym narzędziu Google.") + f'<a class="more" href="{PSI}" rel="noopener">Sprawdź ten wynik {ARR}</a>'),
 ]
 
 # ---------------- strona główna: slider + podgląd ----------------
