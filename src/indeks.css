@@ -100,6 +100,9 @@ h1 .ln>span{display:inline-block}
 .show-p .pl,.show-p[aria-pressed=true] .pa{display:none}
 .show-p[aria-pressed=true] .pl{display:block}
 
+@media (min-width:761px) and (max-width:1240px){.show-n{column-gap:.85rem;font-size:.8125rem}}
+@media (min-width:761px) and (max-width:920px){.show-n{flex-wrap:wrap}}
+
 /* strony na telefonie */
 .phones{display:flex;justify-content:center;align-items:center;gap:clamp(.8rem,1.6vw,1.8rem)}
 .phones a{flex:0 1 auto;width:min(31%,33svh);padding:.42rem;border-radius:2.1rem;background:#161614;box-shadow:0 50px 80px -40px rgba(58,46,32,.55),0 18px 36px -18px rgba(58,46,32,.35);transition:transform .8s var(--ease)}
