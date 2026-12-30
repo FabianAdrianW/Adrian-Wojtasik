@@ -764,20 +764,35 @@ html:not(.js) .pv{position:static;transform:none;pointer-events:auto;opacity:1;v
 @media (max-width:359px){.pv :is(p,div,span):has(>small){flex-wrap:wrap}.pv .flow .fn,.hero-v .flow .fn{padding:.55rem .5rem;font-size:.75rem}.pv .flow,.hero-v .flow{padding-left:.7rem;padding-right:.7rem}.pv .flow .fr .fl,.hero-v .flow .fr .fl{margin:0 .2rem}}
 
 /* zdjęcia scen (img/sceny): w sliderze wysokość zależy od ekranu, żeby zdjęcie, treść i przycisk mieściły się razem */
-.pv-img.sc{object-position:60% 55%}
+.pv-img.sc{object-position:60% 45%}
 .scena-h{position:relative}
 .scena-h .sc{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:76svh;object-fit:cover;object-position:50% 40%;border-radius:18px}
 @media (min-width:761px){
   .pv-img.sc{aspect-ratio:auto;height:clamp(7rem,calc(60svh - 12.4rem),21.4rem);margin-bottom:1.3rem}
   .pv:has(.sc) .pv-big{margin-bottom:1.1rem}.pv:has(.sc) .ba div{padding:1rem 1.3rem}.pv:has(.sc) .more{margin-top:1.3rem}
-  .hero-v .scena-h .flow{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;width:auto;max-width:none;justify-self:stretch;padding:1.3rem;box-shadow:0 24px 50px -24px rgba(22,22,20,.5)}
+  .hero-v .scena-h :is(.flow,.gc){position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;width:auto;max-width:none;justify-self:stretch;padding:1.3rem;box-shadow:0 24px 50px -24px rgba(22,22,20,.5)}
   .hero-v .scena-h .toast{position:static;margin-top:1rem}
 }
 @media (max-width:760px){
   .scena-h .sc{aspect-ratio:auto;height:clamp(7rem,24svh,14rem);object-position:50% 30%;border-radius:14px}
-  .hero-v .scena-h .flow{position:relative;margin:-2.2rem auto 0;width:calc(100% - 1.4rem);padding:1.1rem .9rem .9rem;box-shadow:0 18px 36px -20px rgba(22,22,20,.45)}
+  .hero-v .scena-h :is(.flow,.gc){position:relative;margin:-2.2rem auto 0;width:calc(100% - 1.4rem);padding:1.1rem .9rem .9rem;box-shadow:0 18px 36px -20px rgba(22,22,20,.45)}
 }
 /* niski telefon: pierwszy ekran ma się zmieścić, więc zostaje sam schemat */
-@media (max-width:760px) and (max-height:660px){.scena-h .sc{display:none}.hero-v .scena-h .flow{margin-top:0;width:100%}}
+@media (max-width:760px) and (max-height:660px){.scena-h .sc{display:none}.hero-v .scena-h :is(.flow,.gc){margin-top:0;width:100%}}
 #form>*{min-width:0}#form :is(input,textarea){max-width:100%;min-width:0}
-@media (min-width:761px) and (max-width:980px){.scena-h .sc{aspect-ratio:1}.hero-v .scena-h .flow{left:.8rem;right:.8rem;bottom:.8rem;padding:1rem}.hero-v .scena-h .fn{font-size:.8125rem;padding:.55rem .65rem}.hero-v .scena-h .fl{margin:0 .3rem}}
+@media (min-width:761px) and (max-width:980px){.scena-h .sc{aspect-ratio:1}.hero-v .scena-h :is(.flow,.gc){left:.8rem;right:.8rem;bottom:.8rem;padding:1rem}.hero-v .scena-h .fn{font-size:.8125rem;padding:.55rem .65rem}.hero-v .scena-h .fl{margin:0 .3rem}}
+.scena-h .cien{display:none}.scena-h .gc-h{margin-bottom:.7rem}
+.idk-r{display:grid;gap:1rem}.idk-r .sc{display:block;width:100%;height:clamp(9rem,30svh,17rem);object-fit:cover;object-position:50% 35%;border-radius:18px}
+/* niski laptop: „Dziś” i „Ze mną” obok siebie, dzięki temu zdjęcie jest wyższe i nie robi się z niego wąski pasek */
+@media (min-width:1101px) and (max-height:800px){
+  .pv:has(.sc) .ba{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .pv:has(.sc) .ba div{grid-template-columns:1fr;align-content:start;gap:.15rem;padding:.8rem 1.1rem;font-size:.9375rem}
+  .pv-img.sc{height:calc(60svh - 10.2rem)}
+}
+@media (max-width:760px) and (max-height:720px){.scena-h .gc-s p{display:none}}
+.pv-img.sc.up{object-position:60% 12%}
+.hero-v .scena-h .gc{margin-bottom:0}
+@media (max-width:760px){.hero-v .scena-h .gc{margin:-2.2rem auto 0}}
+@media (max-width:760px) and (max-height:660px){.hero-v .scena-h .gc{margin-top:0}}
+/* .pv-g::before nie może wychodzić na sekcję powyżej (ucinało dół pierwszego ekranu) */
+@media (max-width:760px){.wheel{overflow:clip}}

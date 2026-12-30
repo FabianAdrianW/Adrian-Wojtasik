@@ -20,10 +20,11 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 
 ## Wersja 9.3: zdjęcia scen (30.12.2026)
 
-- 6 zdjęć z Google Flow w `img/sceny/`: pięć w sliderze „Pozwól sobie na” (spokój, duma, pewność, kontrola, wolny wieczór) i jedno w pierwszym ekranie Automatyzacji.
+- 10 zdjęć z Google Flow w `img/sceny/`: pięć w sliderze „Pozwól sobie na” i po jednym na podstronach: Strony („Jak to wygląda”), Programy („Ile to kosztuje?”), Automatyzacje i SEO (pierwszy ekran), Cennik („Nie wiesz, czego potrzebujesz?”).
+- Nastrój: jasny dzień, uśmiech, zieleń. Bez szarego nieba i ludzi odchodzących tyłem (pierwsza wersja była smutna).
 - Obróbkę robi `tools/sceny.py` (rozmiary, stonowane barwy, prawdziwa strona Bramy Oleśnickiej w telefonie). W kodzie: `scene()` w `build/gen_v6.py`.
-- Zasady: nigdy jako tło pod tekstem, bez twarzy, bez żółtego (miód jest dla przycisków), bez światła z okna. W Realizacjach i „O mnie” tylko prawdziwe zdjęcia.
-- Na telefonie niższym niż 660 px zdjęcie w Automatyzacjach się chowa, żeby pierwszy ekran się mieścił.
+- Zasady: nigdy jako tło pod tekstem, nikt nie patrzy w obiektyw, bez podpisów sugerujących prawdziwych klientów, bez żółtego (miód jest dla przycisków), bez światła z okna. W Realizacjach i „O mnie” tylko prawdziwe zdjęcia.
+- Na telefonie niższym niż 660 px zdjęcie w Automatyzacjach i SEO się chowa, żeby pierwszy ekran się mieścił.
 
 ## Slider na telefonie (30.12.2026)
 

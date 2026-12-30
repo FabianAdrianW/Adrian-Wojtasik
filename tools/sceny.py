@@ -1,11 +1,12 @@
 """Zdjęcia scen z Google Flow -> img/sceny/. Użycie: python3 tools/sceny.py <katalog z plikami 2K>
-Prompty: projekt „my websitev4”, claude/image_prompts.md (09-14). W telefon na „dumie” wchodzi prawdziwa strona Bramy Oleśnickiej."""
+Prompty: projekt „my websitev4”, claude/image_prompts.md (10, 12, 15-22). W telefon na „dumie” wchodzi prawdziwa strona Bramy Oleśnickiej."""
 import sys,os
 from PIL import Image,ImageEnhance,ImageChops
 import numpy as np
 from scipy import ndimage as nd
 SRC=sys.argv[1];ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..");OUT=ROOT+"/img/sceny";os.makedirs(OUT,exist_ok=True)
-SAT={"pewnosc":.72,"kontrola":.88,"wieczor":.95}
+SAT={"kontrola":.88,"rodzina":.82,"ulica":.92,"powrot":.9}   # zieleń i drewno stonowane do palety strony
+JASNOSC={"duma":.84,"kontrola":.86}   # gamma < 1 rozjaśnia, żeby cała seria była w jednym, pogodnym świetle
 def telefon(im):
     a=np.asarray(im).astype(int);h,w,_=a.shape
     m=(a.min(2)>170)&((a.max(2)-a.min(2))<16)
@@ -17,9 +18,10 @@ def telefon(im):
     lay=im.copy();lay.paste(c,(x0,y0))
     mask=Image.fromarray((nd.gaussian_filter(m.astype(float),1.1)*255).astype("uint8"))
     return Image.composite(lay,im,mask)
-for n,ws in {"spokoj":(1280,800),"duma":(1280,800),"pewnosc":(1280,800),"kontrola":(1280,800),"wieczor":(1280,800),"praca":(1440,800)}.items():
+for n,ws in {**{k:(1280,800) for k in("kwiaciarka","duma","sklep","kontrola","rodzina","projekt","zespol","rozmowa")},"ulica":(1440,800),"powrot":(1440,800)}.items():
     im=Image.open(f"{SRC}/{n}.jpg").convert("RGB")
+    if n in JASNOSC: im=im.point([round(255*(i/255)**JASNOSC[n]) for i in range(256)]*3)
     if n=="duma": im=telefon(im)
     im=ImageEnhance.Color(im).enhance(SAT.get(n,1))
     for w in ws:
-        p=f"{OUT}/{n}{'' if w==ws[0] else '-s'}.webp";im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(p,quality=76,method=6);print(p[-24:],os.path.getsize(p)//1024,"KB")
+        p=f"{OUT}/{n}{'' if w==ws[0] else '-s'}.webp";im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(p,quality=64 if n in("rodzina","ulica","powrot") else 76,method=6);print(p[-24:],os.path.getsize(p)//1024,"KB")
