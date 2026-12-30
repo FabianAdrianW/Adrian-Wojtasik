@@ -30,6 +30,11 @@ Biblia kolorów: `docs/KOLORY.md`.
 - `--cta` (miód) ma tylko główna akcja, najwyżej jeden taki przycisk na ekranie. Pasek górny i dolny są czarne, akcje poboczne to jasna karta z obrysem (`.ghost`).
 - Tytuł grupy w sliderze: waga 700. Każdy slider ma tytuł.
 
+## Wersja 9.2: jasne „Zawsze w cenie”, nowe ceny, ścieżka „nie wiem” (30.12.2026)
+
+- Ceny (netto, wyjściowe, do uzgodnienia): wizytówka 2 500, firmowa 4 500 i sklep 7 000 (oba z 5 podstronami), kolejna podstrona 200, rezerwacje, panel, wersja obcojęzyczna i kalkulator po 500, logo 750, opieka 150 albo 300 miesięcznie. Brand book jest zawsze w cenie (`BB`).
+- `#nie-wiem`: sekcja dla osób, które nie wiedzą, czego potrzebują. Przycisk wpisuje do formularza gotowe pytania. W kalkulatorze przy podstronach jest „Nie wiem, doradź mi”.
+
 ## Wersja 9.1: cennik na jednym ekranie (30.12.2026)
 
 - `cennik.html`: slider zastąpiony układem „opcje po lewej, karta po prawej”. Karta stoi obok i pokazuje małą stronę (`MOCK`), do której dokładają się wybory, oraz rachunek pozycja po pozycji z „x” do cofnięcia. Na telefonie rachunek wysuwa się z dolnego paska.

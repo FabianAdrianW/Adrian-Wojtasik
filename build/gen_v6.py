@@ -145,7 +145,8 @@ STEPS = [("Rozmowa", "Pytam o klientów i o to, co dziś zabiera Ci czas."),
 STEPS_HTML = '<ol class="steps">' + "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS) + "</ol>"
 PRICES = [("Strona wizytówka", "od 2 500 zł", "projekt, teksty, SEO i GEO, publikacja"),
  ("Strona firmowa", "od 4 500 zł", "do 5 podstron, formularze"),
- ("Sklep internetowy", "od 8 000 zł", "koszyk, płatności BLIK i kartą"),
+ ("Sklep internetowy", "od 7 000 zł", "5 podstron, koszyk, płatności BLIK i kartą"),
+ ("Brand book", "w cenie strony", "kolory, kroje pisma i styl marki"),
  ("Programy i automatyzacje", "wycena", "po rozmowie, zależnie od zakresu"),
  ("Widoczność: SEO i GEO", "w cenie strony", "hasła, dane firmy, Profil Firmy, statystyki"),
  ("Opieka", "od 150 zł / mies.", "zmiany, aktualizacje, kopie")]
@@ -222,7 +223,7 @@ HOME = [
  ("strony", "Strony internetowe", "strony.html",
   '<img class="pv-img" src="img/real/tattoo.webp" alt="Strona studia NASZA Tattoo Shop" width="1440" height="900" loading="lazy">'
   '<p class="pv-big">Pierwsze wrażenie, na które pracujesz. Wizytówki, strony firmowe i sklepy.</p>'
-  '<dl class="pv-dl"><div><dt>Cena</dt><dd>od 2 500 zł netto</dd></div><div><dt>Czas</dt><dd>zwykle 2–4 tygodnie</dd></div><div><dt>W cenie</dt><dd>teksty, SEO i GEO, publikacja</dd></div></dl>'
+  '<dl class="pv-dl"><div><dt>Cena</dt><dd>od 2 500 zł netto</dd></div><div><dt>Czas</dt><dd>zwykle 2–4 tygodnie</dd></div><div><dt>W cenie</dt><dd>brand book, teksty, SEO i GEO</dd></div></dl>'
   f'<a class="more" href="cennik.html#kalkulator">Policz cenę w kalkulatorze {ARR}</a>'),
  ("programy", "Aplikacje i programy", "aplikacje.html",
   '<img class="pv-img" src="img/real/eyelingo.webp" alt="Aplikacja Eyelingo" width="1440" height="900" loading="lazy">'
@@ -245,7 +246,7 @@ HOME = [
   '<p class="pv-big">Od początku wiesz, co dalej i ile to kosztuje.</p>' +
   '<ol class="pv-steps more-s">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in STEPS) + "</ol>"),
  ("ceny", "Ceny", None,
-  '<p class="pv-big">Bez niespodzianek. Cena nie rośnie, dopóki nie zmieniamy zakresu.</p><ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
+  '<p class="pv-big">To ceny wyjściowe. Kwotę ustalamy razem przed startem i nie rośnie, dopóki nie zmieniamy zakresu.</p><ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
   f'<a class="more" href="cennik.html#kalkulator">Dokładniej w kalkulatorze {ARR}</a>'),
 ]
 def wheel(items, cls="", titles=(), gaps=()):
@@ -292,30 +293,35 @@ page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik"
 
 # ---------------- strony + kalkulator ----------------
 # Zawsze w cenie strony. Jedno źródło dla Cennika i podstrony Strony. Domena i hosting są poza ceną.
-INCLUDED = [("Projekt od zera", "bez gotowego szablonu"), ("Wersja na komputer i telefon", "osobno dopracowany układ"),
- ("Teksty", "piszę je z rozmowy z Tobą i z opinii"), ("Publikacja", "podłączam domenę i sprawdzam całość"),
- ("Pozycjonowanie (SEO)", "hasła, teksty i technika strony"), ("Odpowiedzi AI (GEO)", "dane firmy czytelne dla ChatGPT i Gemini"),
- ("Profil Firmy i opinie", "porządek w Google i link do opinii"), ("Statystyki", "Google Analytics i Search Console")]
+BB = ("Brand book", "Kolory, kroje pisma i styl Twojej marki zebrane w jednym miejscu. Strona, ulotka i Instagram wyglądają potem jak jedna firma.")
+INCLUDED = [("Projekt od zera", "bez gotowego szablonu", "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"),
+ ("Wersja na komputer i telefon", "osobno dopracowany układ", "M10 17H3V5h16v3M7 20h4M14 11h6v10h-6zM17 18.5h.01"),
+ ("Teksty", "piszę je z rozmowy z Tobą", "M4 6h16M4 11h16M4 16h9"),
+ ("Publikacja", "podłączam domenę i sprawdzam całość", "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"),
+ ("Pozycjonowanie (SEO)", "hasła, teksty i technika strony", "M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L21 21"),
+ ("Odpowiedzi AI (GEO)", "dane firmy czytelne dla ChatGPT", "M4 5h16v11h-8l-5 4v-4H4zM9 10.5h.01M12 10.5h.01M15 10.5h.01"),
+ ("Profil Firmy i opinie", "porządek w Google, link do opinii", "M12 21c-4-5-6.500-8-6.500-11a6.500 6.500 0 0 1 13 0c0 3-2.500 6-6.500 11zM12 7.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"),
+ ("Statystyki", "Google Analytics i Search Console", "M5 20v-7M12 20V5M19 20v-10")]
 OUT = "Domena i hosting są poza ceną. Opłacasz je osobno, a ja pomagam je wybrać i podłączyć."
 CHK = '<svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-def opt(kind, name, key, val, label, price, desc, w=0, checked=False):
+def opt(kind, name, key, val, label, price, desc, w=0, checked=False, tag=""):
     nm = f' name="{name}"' if name else ""
-    return (f'<label class="opt{" chk" if kind == "checkbox" else ""}"><input type="{kind}"{nm} value="{val}" data-key="{key}" data-l="{label}" data-w="{w}"{" checked" if checked else ""}>'
-            f'<span class="tk">{CHK}</span><b>{label}</b><em>{price}</em><small>{desc}</small></label>')
+    return (f'<label class="opt{" chk" if kind == "checkbox" else ""}"><input type="{kind}"{nm} value="{val}" data-key="{key}"{" data-in5" if tag else ""} data-l="{label}" data-w="{w}"{" checked" if checked else ""}>'
+            f'<span class="tk">{CHK}</span><b>{label}</b><em>{price}</em><small>{desc}</small>{f"<mark>{tag}</mark>" if tag else ""}</label>')
 def group(i, title, note, body):
     return f'<fieldset class="grp" id="{i}"><legend>{title}</legend>' + (f'<p class="grp-n">{note}</p>' if note else "") + body + '</fieldset>'
 BUILD = (
  group("k-rodzaj", "Rodzaj strony", "", '<div class="opts three">'
   + opt("radio","typ","wiz",2500,"Wizytówka","2 500 zł","Jedna strona: kim jesteś, co robisz, jak dojechać.",2,True)
-  + opt("radio","typ","firm",4500,"Strona firmowa","4 500 zł","Do 5 podstron, np. osobna dla każdej usługi.",4)
-  + opt("radio","typ","sklep",8000,"Sklep","8 000 zł","Koszyk, BLIK i karta, powiadomienia o zamówieniach.",6) + '</div>')
- + group("k-podstrony", "Dodatkowe podstrony", "400 zł za każdą", '<div class="stp"><button type="button" data-st="-1" aria-label="Odejmij podstronę">−</button><input type="range" id="c-pages" min="0" max="15" value="0" aria-label="Dodatkowe podstrony"><button type="button" data-st="1" aria-label="Dodaj podstronę">+</button><output id="c-pages-o" for="c-pages">0</output></div><p class="tip" id="c-tip" hidden></p>')
+  + opt("radio","typ","firm",4500,"Strona firmowa","4 500 zł","Osobna podstrona dla każdej usługi.",4,tag="5 podstron w cenie")
+  + opt("radio","typ","sklep",7000,"Sklep","7 000 zł","Koszyk, BLIK i karta, powiadomienia o zamówieniach.",6,tag="5 podstron w cenie") + '</div>')
+ + group("k-podstrony", "Dodatkowe podstrony", '<span id="c-note">200 zł za każdą</span>', '<div class="stp-r"><div class="stp"><button type="button" data-st="-1" aria-label="Odejmij podstronę">−</button><input type="range" id="c-pages" min="0" max="15" value="0" aria-label="Dodatkowe podstrony"><button type="button" data-st="1" aria-label="Dodaj podstronę">+</button><output id="c-pages-o" for="c-pages">0</output></div><label class="opt chk idk"><input type="checkbox" id="c-idk"><span class="tk">' + CHK + '</span><b>Nie wiem, doradź mi</b></label></div>')
  + group("k-dodatki", "Dodatki", "możesz wybrać kilka", '<div class="opts two">'
-  + opt("checkbox","","rez",1500,"Rezerwacje online","+1 500 zł","Klient wybiera termin, Ty masz go w kalendarzu.",1)
-  + opt("checkbox","","panel",1200,"Panel do edycji","+1 200 zł","Sam zmieniasz ceny, zdjęcia i godziny.",1)
-  + opt("checkbox","","en",1200,"Wersja angielska","+1 200 zł","Cała strona z przełącznikiem języka.",1)
-  + opt("checkbox","","kalk",900,"Kalkulator wyceny","+900 zł","Klient liczy cenę, Ty dostajesz zapytanie.",1)
-  + opt("checkbox","","logo",1500,"Logo i brand book","+1 500 zł","Znak, kolory i kroje pisma, spójne wszędzie.",1) + '</div>')
+  + opt("checkbox","","rez",500,"Rezerwacje online","+500 zł","Klient wybiera termin, Ty masz go w kalendarzu.",1)
+  + opt("checkbox","","panel",500,"Panel do edycji","+500 zł","Sam zmieniasz ceny, zdjęcia i godziny.",1)
+  + opt("checkbox","","en",500,"Wersja obcojęzyczna","+500 zł","Cała strona z przełącznikiem języka.",1)
+  + opt("checkbox","","kalk",500,"Kalkulator wyceny","+500 zł","Klient liczy cenę, Ty dostajesz zapytanie.",1)
+  + opt("checkbox","","logo",750,"Logo","+750 zł","Znak Twojej firmy, dopasowany do brand booka.",1) + '</div>')
  + group("k-opieka", "Opieka po publikacji", "", '<div class="opts three">'
   + opt("radio","opieka","op0",0,"Bez opieki","0 zł","Poprawki zamawiasz, kiedy potrzebujesz.",0,True)
   + opt("radio","opieka","op1",150,"Podstawowa","150 zł / mies.","Aktualizacje, kopie i drobne zmiany.")
@@ -330,20 +336,31 @@ MOCK = """<div class="mk" aria-hidden="true"><i class="mk-s"></i><i class="mk-s"
  <div class="mk-p"><i class="im"></i><i></i><i></i><i class="b"></i></div>
  <span class="mk-o"><svg class="svg-i" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/></svg>Opieka</span></div>"""
 def bill(title):
-    return (f'<h3>{title}</h3>{MOCK}<p class="bl-in">{CHK}<a href="#w-cenie">{len(INCLUDED)} rzeczy zawsze w cenie</a><b>0 zł</b></p>'
+    return (f'<h3>{title}</h3>{MOCK}<p class="bl-in">{CHK}<a href="#w-cenie">Brand book i {len(INCLUDED)} innych rzeczy</a><b>0 zł</b></p>'
             '<ul class="bl" data-bl></ul>'
             '<p class="c-sum"><span>Razem netto</span><b><span data-sum>2 500</span> zł</b></p>'
             '<p class="bl-t"><span data-weeks>ok. 2 tygodnie</span><span data-month></span></p>'
             f'<a class="btn" data-send href="#kontakt">Wyślij wycenę {ARR}</a>'
-            '<p class="bl-n">Domena i hosting poza ceną. Kwotę potwierdzam po rozmowie.</p>')
+            '<p class="bl-n">Cena wyjściowa, do uzgodnienia. Domena i hosting osobno.</p>')
 CALC = f"""
-<section class="inc lt" id="w-cenie" aria-labelledby="h-inc"><div class="inc-b">
+<section class="inc lt" id="w-cenie" aria-labelledby="h-inc">
  <h2 id="h-inc">Zawsze w cenie</h2>
- <ul>{"".join(f"<li>{CHK}<b>{a}</b><span>{b}</span></li>" for a, b in INCLUDED)}</ul>
- <p>{OUT}</p></div>
+ <div class="inc-g">
+  <article class="bb"><div class="bb-s" aria-hidden="true"><div class="bk"><i class="bk-p"></i><i class="bk-b"></i><div class="bk-c"><img src="img/real/amflowers.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><b>Brand book</b></div></div>
+    <div class="bb-k pal"><i></i><i></i><i></i><i></i></div><div class="bb-k typ"><b>Aa</b><span>Krój pisma</span></div></div>
+   <div class="bb-t"><h3>{BB[0]}</h3><p>{BB[1]}</p><p class="bb-0">{CHK}<b>0 zł</b> przy każdej stronie</p><small>Kolory z marki AM Flowers, kwiaciarni z Oławy.</small></div></article>
+  <ul>{"".join(f'<li><span class="iso" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{d}"/></svg></span><div><b>{a}</b><span>{b}</span></div></li>' for a, b, d in INCLUDED)}</ul>
+ </div>
+ <p class="inc-n">{OUT}</p>
+</section>
+<section class="idk-s lt" id="nie-wiem" aria-labelledby="h-idk"><div class="idk-b">
+ <div><h2 id="h-idk">Nie wiesz, czego potrzebujesz? Zajmę się tym.</h2>
+ <p>Nie musisz znać się na stronach ani wiedzieć, ile podstron wybrać. Napisz zwykłymi słowami, czym się zajmujesz, a resztą zajmę się ja: od pomysłu i tekstów po publikację.</p>
+ <a class="btn" data-idk href="#kontakt">Opisz swoją firmę {ARR}</a></div>
+ <ol><li><b>Piszesz, czego potrzebujesz</b><span>Wystarczą dwa, trzy zdania.</span></li><li><b>Przygotowuję wstępny szkic strony</b><span>Widzisz, jak może wyglądać i co się na niej znajdzie.</span></li><li><b>Ustalamy zakres i cenę</b><span>Dopasowuję propozycję do Twojej firmy i budżetu.</span></li></ol></div>
 </section>
 <form class="bld lt" id="calc" novalidate aria-labelledby="h-calc"><div id="kalkulator"></div>
- <div class="bld-o"><h2 id="h-calc">Złóż swoją stronę</h2>{BUILD}</div>
+ <div class="bld-o"><h2 id="h-calc">Złóż swoją stronę</h2><p class="bld-l">To ceny wyjściowe. Wszystko zależy od projektu, a o kwocie zawsze możemy porozmawiać.</p>{BUILD}</div>
  <aside class="bld-c" aria-label="Twoja strona i wycena">{bill("Twoja strona")}</aside>
 </form>
 <p class="vh" id="c-live" role="status"></p>
@@ -355,9 +372,9 @@ def oferta(key, alt, big, rows):
 STRONY = [
  ("s-wizytowka", "Strona wizytówka", None, oferta("tattoo", "Strona studia NASZA Tattoo Shop", "Jedna strona, na której klient od razu widzi, co robisz i jak zadzwonić.", [("Cena", "od 2 500 zł netto"), ("Czas", "ok. 2 tygodnie")]) % ""),
  ("s-firmowa", "Strona firmowa", None, oferta("qmala", "Strona firmy Qmala", "Osobna podstrona dla każdej usługi, więc łatwiej ją znaleźć w Google.", [("Cena", "od 4 500 zł netto"), ("W cenie", "do 5 podstron, formularze"), ("Czas", "ok. 4 tygodnie")]) % ""),
- ("s-sklep", "Sklep internetowy", None, oferta("", "", "Klient kupuje, a Ty dostajesz gotowe zamówienie.", [("Cena", "od 8 000 zł netto"), ("Płatności", "BLIK i karta"), ("Czas", "ok. 6 tygodni")]) % flow(["Koszyk", "BLIK lub karta", "Zamówienie"], ("E-mail · teraz", "Nowe zamówienie, opłacone."))),
+ ("s-sklep", "Sklep internetowy", None, oferta("", "", "Klient kupuje, a Ty dostajesz gotowe zamówienie.", [("Cena", "od 7 000 zł netto"), ("W cenie", "5 podstron, brand book"), ("Płatności", "BLIK i karta"), ("Czas", "ok. 6 tygodni")]) % flow(["Koszyk", "BLIK lub karta", "Zamówienie"], ("E-mail · teraz", "Nowe zamówienie, opłacone."))),
  ("k-w-cenie", "Zawsze w cenie", None,
-   '<ul class="mini">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in INCLUDED) + f'</ul><p class="mini-n">{OUT}</p>'),
+   '<ul class="mini"><li class="mini-bb"><b>Brand book</b><span>kolory, kroje pisma i styl Twojej marki</span></li>' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b, _ in INCLUDED) + f'</ul><p class="mini-n">{OUT}</p>'),
  ("k-jak", "Jak to wygląda", None,
    '<p class="pv-big">Siedem kroków, jedna osoba.</p><ol class="pv-steps">' + "".join(f"<li>{a}</li>" for a, _ in STEPS) + "</ol>"),
 
@@ -369,9 +386,9 @@ page("strony", head("Strony internetowe Oława, Oleśnica, Wrocław | od 2 500 z
 
 # ---------------- cennik + kalkulator ----------------
 page("cennik", head("Cennik stron internetowych i kalkulator | Adrian Wojtasik",
-  "Ile kosztuje strona internetowa? Wizytówka od 2 500 zł, strona firmowa od 4 500 zł, sklep od 8 000 zł netto. Policz swoją cenę w kalkulatorze.", cur="cennik.html")
- + hero(["Cenę znasz", "przed startem."], "Wszystkie opcje masz na jednym ekranie, a obok widzisz, z czego składa się cena. Nie rośnie, dopóki nie zmieniamy zakresu.", ("#kalkulator", "Policz cenę"), ("#kontakt", "Zapytaj o wycenę"),
-   gcard("Cennik", '<ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>", "ceny netto"))
+  "Ile kosztuje strona internetowa? Wizytówka od 2 500 zł, strona firmowa od 4 500 zł, sklep od 7 000 zł netto. Policz swoją cenę w kalkulatorze.", cur="cennik.html")
+ + hero(["Cenę znasz", "przed startem."], "Wybierz opcje i od razu zobacz, z czego składa się cena. To punkt wyjścia do rozmowy. Kwota, którą ustalimy, nie rośnie, dopóki nie zmieniamy zakresu.", ("#kalkulator", "Policz cenę"), ("#nie-wiem", "Nie wiem, czego potrzebuję"),
+   gcard("Cennik", '<ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>", "ceny wyjściowe netto"))
  + CALC + CONTACT + foot())
 
 # ---------------- widoczność: SEO, GEO, narzędzia Google ----------------

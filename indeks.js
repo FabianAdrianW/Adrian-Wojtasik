@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
 R.classList.add('js');
 /* kalkulator i narzędzia Google mają od 30.12.2026 własne podstrony: stare linki trafiają na miejsce */
-if(/strony\.html$/.test(location.pathname)){const h=location.hash;if(/^#(kalkulator|w-cenie|k-(rodzaj|podstrony|dodatki|opieka))$/.test(h))location.replace('cennik.html'+h);else if(/^#g-/.test(h))location.replace('widocznosc.html'+h)}
+if(/strony\.html$/.test(location.pathname)){const h=location.hash;if(/^#(kalkulator|w-cenie|nie-wiem|k-(rodzaj|podstrony|dodatki|opieka))$/.test(h))location.replace('cennik.html'+h);else if(/^#g-/.test(h))location.replace('widocznosc.html'+h)}
 requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
@@ -160,46 +160,48 @@ if(flat.matches)mode();flat.addEventListener('change',()=>{forget();mode();go1()
 /* kalkulator: wszystkie opcje na jednym ekranie, obok karta z rachunkiem; na telefonie karta wysuwa się z dolnego paska */
 const calc=$('#calc');
 if(calc){
-  const pages=$('#c-pages'),po=$('#c-pages-o'),tip=$('#c-tip'),live=$('#c-live'),cbm=$('#cb-m'),sheet=$('#csh'),X='<svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const pages=$('#c-pages'),po=$('#c-pages-o'),idk=$('#c-idk'),note=$('#c-note'),live=$('#c-live'),cbm=$('#cb-m'),sheet=$('#csh'),X='<svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const pods=n=>`${n} ${n===1?'podstrona':n%10>1&&n%10<5&&(n<10||n>20)?'podstrony':'podstron'}`;
   const boxes=[...calc.querySelectorAll('input[data-key]')],by=k=>boxes.find(x=>x.dataset.key===k);
   let last=2500,anim,prev=null,mt;
   const say=t=>{live.textContent=t;cbm.textContent=t;clearTimeout(mt);mt=setTimeout(count,2200)};
   const count=()=>{const n=prev.size;cbm.textContent=n>1?`Zobacz ${n} ${n<5?'wybory':'wyborów'}`:'Zobacz, co wybrałeś'};
   const upd=()=>{
-    const typ=calc.querySelector('[name=typ]:checked'),op=calc.querySelector('[name=opieka]:checked'),ex=boxes.filter(x=>x.type==='checkbox'&&x.checked),np=+pages.value,care=+op.value;
-    po.textContent=np;
+    const typ=calc.querySelector('[name=typ]:checked'),op=calc.querySelector('[name=opieka]:checked'),ex=boxes.filter(x=>x.type==='checkbox'&&x.checked),know=!idk.checked,np=know?+pages.value:0,in5='in5' in typ.dataset,care=+op.value;
+    po.textContent=know?np:'?';pages.disabled=!know;pages.closest('.stp').classList.toggle('off',!know);
+    note.textContent=in5?'5 masz już w cenie, kolejne po 200 zł':'200 zł za każdą';
     /* wiersz: klucz, nazwa, cena, czy można usunąć */
-    const rows=[[typ.dataset.key,typ.dataset.l,+typ.value]];
-    if(np)rows.push(['pod','+ '+pods(np),np*400,1]);
+    const rows=[[typ.dataset.key,typ.dataset.l+(in5?' z 5 podstronami':''),+typ.value]];
+    if(np)rows.push(['pod','+ '+pods(np),np*200,1]);if(!know)rows.push(['idk','Liczba podstron',0,1]);
     ex.forEach(x=>rows.push([x.dataset.key,x.dataset.l,+x.value,1]));
     const sum=rows.reduce((a,r)=>a+r[2],0),weeks=Math.round(+typ.dataset.w+Math.ceil(np/4)+ex.length*.5);
     if(care)rows.push([op.dataset.key,'Opieka: '+op.dataset.l.toLowerCase(),care,1,1]);
     const now=new Map(rows.map(r=>[r[0],r[1]]));
     $$('[data-bl]').forEach(ul=>{const f=document.activeElement,k=ul.contains(f)&&f.dataset.x;
-      ul.innerHTML=rows.map(r=>`<li${prev&&!prev.has(r[0])?' class="nw"':''}><span>${r[1]}</span><b>${fmt(r[2])} zł${r[4]?' / mies.':''}</b>${r[3]?`<button type="button" data-x="${r[0]}" aria-label="Usuń: ${r[1]}">${X}</button>`:''}</li>`).join('');
+      ul.innerHTML=rows.map(r=>`<li${prev&&!prev.has(r[0])?' class="nw"':''}><span>${r[1]}</span><b>${r[0]==='idk'?'doradzę':fmt(r[2])+' zł'+(r[4]?' / mies.':'')}</b>${r[3]?`<button type="button" data-x="${r[0]}" aria-label="Usuń: ${r[1]}">${X}</button>`:''}</li>`).join('');
       if(k){const n=ul.querySelector(`[data-x="${k}"]`)||ul.querySelector('button')||ul.parentNode.querySelector('.btn');n.focus({preventScroll:true})}});
     /* mała strona w karcie */
     $$('.mk').forEach(m=>{m.className='mk t-'+typ.dataset.key+ex.map(x=>' h-'+x.dataset.key).join('')+(care?' h-op':'');m.style.setProperty('--sh-n',Math.min(3,Math.ceil(np/3)));
       m.querySelectorAll('.mk-s').forEach((e,i)=>e.classList.toggle('on',i<Math.ceil(np/3)))});
     $$('[data-weeks]').forEach(e=>e.textContent=`Czas: ok. ${weeks} ${weeks%10>1&&weeks%10<5&&(weeks<10||weeks>20)?'tygodnie':'tygodni'}`);
     $$('[data-month]').forEach(e=>e.textContent=care?`+ opieka ${care} zł / mies.`:'');
-    const same=typ.dataset.key==='wiz'&&np>=5;tip.hidden=!same;if(same)tip.textContent=np===5?'W tej samej cenie masz stronę firmową, która ma już 5 podstron.':'Strona firmowa ma już 5 podstron w cenie i wyjdzie tak samo.';
     if(prev){const add=rows.find(r=>!prev.has(r[0])),del=[...prev].find(([k])=>!now.has(k));
-      if(add)say(`${add[3]?'Dodano':'Wybrano'}: ${add[1].replace(/^\+ /,'')}`);else if(del)say('Usunięto: '+del[1].replace(/^\+ /,''));else if(now.get('pod')!==prev.get('pod'))say('Dodatkowo: '+pods(np))}
+      if(add)say(add[0]==='idk'?'Liczbę podstron doradzę':`${add[3]?'Dodano':'Wybrano'}: ${add[1].replace(/^\+ /,'')}`);else if(del)say('Usunięto: '+del[1].replace(/^\+ /,''));else if(now.get('pod')!==prev.get('pod'))say('Dodatkowo: '+pods(np))}
     prev=now;if(!cbm.textContent.includes(':'))count();
     const outs=$$('[data-sum]');cancelAnimationFrame(anim);const from=last,t0=performance.now();last=sum;
     const step=t=>{const k=clamp((t-t0)/450,0,1),v=fmt(Math.round(from+(sum-from)*(1-Math.pow(1-k,3))));outs.forEach(e=>e.textContent=v);if(k<1)anim=requestAnimationFrame(step)};
     if(reduce)outs.forEach(e=>e.textContent=fmt(sum));else anim=requestAnimationFrame(step);
-    calc._summary=`Wycena z kalkulatora: ${rows.filter(r=>!r[4]).map(r=>`${r[1].replace(/^\+ /,'')} (${fmt(r[2])} zł)`).join(', ')}. Razem ok. ${fmt(sum)} zł netto${care?`, opieka ${op.dataset.l.toLowerCase()} ${care} zł/mies.`:''}. Domena i hosting osobno.`};
+    calc._summary=`Wycena z kalkulatora: ${rows.filter(r=>!r[4]).map(r=>`${r[1].replace(/^\+ /,'')} (${r[0]==='idk'?'proszę o poradę':fmt(r[2])+' zł'})`).join(', ')}. Razem ok. ${fmt(sum)} zł netto${care?`, opieka ${op.dataset.l.toLowerCase()} ${care} zł/mies.`:''}. Domena i hosting osobno.`};
   calc.addEventListener('input',upd);
   calc.addEventListener('submit',e=>e.preventDefault());
-  calc.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{pages.value=+pages.value+ +b.dataset.st;upd()}));
+  calc.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{idk.checked=false;pages.value=+pages.value+ +b.dataset.st;upd()}));
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;
-    if(k==='pod')pages.value=0;else if(k.startsWith('op'))by('op0').checked=true;else by(k).checked=false;upd()});
+    if(k==='pod')pages.value=0;else if(k==='idk')idk.checked=false;else if(k.startsWith('op'))by('op0').checked=true;else by(k).checked=false;upd()});
   /* przeglądarka po cofnięciu przywraca wybory: rachunek liczymy z tego, co naprawdę zaznaczone */
   upd();addEventListener('pageshow',()=>{prev=null;upd()});
   $$('[data-send]').forEach(b=>b.addEventListener('click',()=>{if(sheet.open)sheet.close();const m=$('#f-msg');if(m)m.value=calc._summary+'\n\n'+m.value.replace(/^Wycena z kalkulatora:.*\n*/,'')}));
+  /* ktoś, kto nie wie, czego potrzebuje: gotowe pytania zamiast pustego pola */
+  $('[data-idk]').addEventListener('click',()=>{const m=$('#f-msg');if(m&&(!m.value.trim()||m.value.startsWith('Wycena z kalkulatora:')))m.value='Nie wiem jeszcze, jakiej strony potrzebuję. Proszę o wstępny szkic.\n\nMoja firma zajmuje się: \nKlienci najczęściej pytają o: \nStrona ma mi pomóc w: '});
   $('#cb-o').addEventListener('click',()=>{sheet.showModal();R.classList.add('sh-open')});
   sheet.addEventListener('close',()=>R.classList.remove('sh-open'));
   sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('.csh-x,.bl-in a'))sheet.close()});

@@ -34,7 +34,7 @@ Proporcje: ok. 60% papier, 30% atrament i grafit, 10% karty i miód.
 3. Każdy przycisk w module slidera jest miodowy, bez wyjątków.
 4. Napis na miodzie zawsze atramentem, nigdy biały.
 5. Nie ma przycisków, które wyglądają jak zwykły tekst.
-6. Zdjęcia i zrzuty stron klientów zachowują swoje kolory.
+6. Zdjęcia i zrzuty stron klientów zachowują swoje kolory. Dotyczy to też brand booka w Cenniku: pokazuje prawdziwe kolory marki AM Flowers.
 
 ## Czytelność (kontrast, minimum 4,5)
 
