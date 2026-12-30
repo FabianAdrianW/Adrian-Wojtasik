@@ -15,7 +15,7 @@ for name in ["indeks.css","real.css"]:
     for f in sorted(set(re.findall(r"url\(fonts/([\w\-]+)\.woff2\)",src))):  # do dist/: wszystko w jednym pliku
         src=src.replace(f"url(fonts/{f}.woff2)",f"url({B('fonts/'+f+'.woff2','font/woff2')})")
     CSS[name]=src
-PAGES=["index","realizacje","strony","aplikacje","automatyzacje","pracownia","404"]
+PAGES=["index","realizacje","strony","aplikacje","automatyzacje","widocznosc","cennik","pracownia","404"]
 os.makedirs("dist",exist_ok=True)
 for p in PAGES:
     h=open(f"src/{p}.html",encoding="utf-8").read()

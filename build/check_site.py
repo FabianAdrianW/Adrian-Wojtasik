@@ -10,7 +10,7 @@ threading.Thread(target=srv.serve_forever,daemon=True).start();port=srv.server_a
 bad=0
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for page in ['index','realizacje','strony','aplikacje','automatyzacje','pracownia']:
+    for page in ['index','realizacje','strony','aplikacje','automatyzacje','widocznosc','cennik','pracownia']:
         for w in (320,390,1440):
             pg=b.new_page(viewport={'width':w,'height':800});err=[]
             pg.on('pageerror',lambda e:err.append(str(e)))
@@ -21,7 +21,7 @@ with sync_playwright() as p:
             ok=max(sw)<=w and not err;bad+=not ok
             print(f'{page:14}{w:5}', 'ok' if ok else f'FAIL scrollWidth={max(sw)} err={err[:2]}');pg.close()
     # przewijanie w dół nigdy nie może cofać strony ani treści slidera (odbicie) i musi dojść do końca; przerwa co 3 ząbki udaje zwykłe kółko
-    for page in ['index','realizacje','strony','aplikacje','automatyzacje']:
+    for page in ['index','realizacje','strony','aplikacje','automatyzacje','widocznosc','cennik']:
         pg=b.new_page(viewport={'width':1440,'height':900});pg.goto(f'http://127.0.0.1:{port}/{page}.html');pg.wait_for_timeout(1200)
         pg.evaluate("()=>{window.B=0;let y=scrollY,l=null;const I=document.querySelector('.wheel .w-item');const t=()=>{if(scrollY<y-.5)B++;y=scrollY;if(I){const q=I.getBoundingClientRect().top-I.closest('.stage').getBoundingClientRect().top;if(l!==null&&q>l+.3)B++;l=q}requestAnimationFrame(t)};requestAnimationFrame(t)}");pg.mouse.move(700,450)
         end='scrollY+innerHeight>=document.documentElement.scrollHeight-5'

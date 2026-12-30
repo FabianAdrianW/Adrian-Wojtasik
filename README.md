@@ -18,6 +18,14 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
 - Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
+## Wersja 9.0: cennik, SEO i GEO (30.12.2026)
+
+- Nowe podstrony: `cennik.html` (kalkulator, podsumowanie) i `widocznosc.html` (SEO, GEO, kontrola pozycji, narzędzia Google). Stare linki ze `strony.html#...` przekierowuje `indeks.js`.
+- `wheel()`: `titles` to tytuły grup, `gaps` to przerwa między grupami.
+- Realizacje: tło ściemnia się raz (`#scena`, `.noc`), bez twardej krawędzi.
+- Opinie: dopisz prawdziwe do listy `OPINIE` w `build/gen_v6.py`, sekcja na głównej pojawi się sama.
+- `LH` to pomiar podstrony `widocznosc.html`.
+
 ## Wersja 8.4: najpierw uczucie, potem rozwiązanie (29.12.2026)
 
 - Kolejność na każdej stronie: uczucie w nagłówku, zaraz pod nim konkret (co robię), potem problem i rozwiązanie, na końcu cena i kontakt.

@@ -15,7 +15,7 @@ TEL, TELH, MAIL = "791 632 675", "tel:+48791632675", "eyeamadrian@gmail.com"
 ARR = '<i aria-hidden="true">→</i>'
 SVG_ARROW = '<svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 SVG_EXT = '<svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
-NAV = [("strony.html", "Strony"), ("aplikacje.html", "Programy"), ("automatyzacje.html", "Automatyzacje"), ("realizacje.html", "Realizacje")]
+NAV = [("strony.html", "Strony"), ("aplikacje.html", "Programy"), ("automatyzacje.html", "Automatyzacje"), ("widocznosc.html", "SEO i GEO"), ("realizacje.html", "Realizacje"), ("cennik.html", "Cennik")]
 
 def head(title, desc, cur="", css=("indeks.css",), ld="", url=None, robots=""):
     here = cur or ("index.html" if url is None else "")
@@ -147,6 +147,7 @@ PRICES = [("Strona wizytówka", "od 2 500 zł", "projekt, teksty, SEO lokalne, p
  ("Strona firmowa", "od 4 500 zł", "do 5 podstron, formularze"),
  ("Sklep internetowy", "od 8 000 zł", "koszyk, płatności BLIK i kartą"),
  ("Programy i automatyzacje", "wycena", "po rozmowie, zależnie od zakresu"),
+ ("SEO i widoczność w AI", "wycena", "po sprawdzeniu strony i konkurencji"),
  ("Opieka", "od 150 zł / mies.", "zmiany, aktualizacje, kopie")]
 
 # schemat automatyzacji: kropka biegnie, węzły się zapalają, na końcu powiadomienie
@@ -158,7 +159,7 @@ def flow(nodes, toast):
 # Zasada: nazwy narzędzi tylko zwykłym tekstem. Bez logo Google i bez słów „partner Google” (wymagają zgody Google).
 # Liczby w kartach są oznaczone jako przykład. Wyjątek: LH to prawdziwy pomiar tej strony, aktualizuj razem z datą.
 LH = [("Wydajność", 100), ("Dostępność", 100), ("SEO", 100)]
-LH_DATE = "29.12.2026"
+LH_DATE = "30.12.2026"
 def gcard(title, body, tag="przykład"):
     return f'<div class="gc"><p class="gc-h"><span>{title}</span><small>{tag}</small></p>{body}</div>'
 def bars(rows):
@@ -170,8 +171,19 @@ G_ANALYTICS = gcard("Skąd przyszli klienci", bars([("Wyszukiwarka", 48), ("Mapy
 G_SEARCH = gcard("Co wpisują w Google", '<table class="gc-t"><thead><tr><th scope="col">Hasło</th><th scope="col">Wejścia</th><th scope="col">Pozycja</th></tr></thead><tbody>'
   + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [("kwiaciarnia oława", 64, 2), ("bukiet ślubny oława", 31, 4), ("kwiaty z dostawą", 12, 9)]) + "</tbody></table>")
 G_SPEED = gcard("Ta strona na telefonie", '<ul class="gc-r">' + "".join(f'<li><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle cx="40" cy="40" r="35" pathLength="100" stroke-dasharray="{v} 100"/></svg><b>{v}</b><span>{a}</span></li>' for a, v in LH) + "</ul>", f"PageSpeed Insights, {LH_DATE}")
-PSI = "https://pagespeed.web.dev/analysis?url=" + (SITE + "strony.html").replace(":", "%3A").replace("/", "%2F") + "&amp;form_factor=mobile"
+PSI = "https://pagespeed.web.dev/analysis?url=" + (SITE + "widocznosc.html").replace(":", "%3A").replace("/", "%2F") + "&amp;form_factor=mobile"
 def gp(big, card, txt): return f'<p class="pv-big">{big}</p>{card}<p class="pv-txt">{txt.replace(" i ", " i&nbsp;")}</p>'
+G_SEO = gcard("Google · kwiaciarnia oława", '<div class="gc-s"><small>twojafirma.pl</small><b>Kwiaciarnia w Oławie: bukiety i dostawa tego samego dnia</b><p>Bukiety na zamówienie, wiązanki ślubne i dostawa w Oławie. Zadzwoń lub zamów na stronie.</p></div><div class="gc-s cien" aria-hidden="true"><i></i><i></i></div>')
+G_GEO = gcard("Rozmowa z asystentem AI", '<p class="gc-q">Kto zrobi bukiet ślubny w Oławie?</p><p class="gc-a">Bukiety ślubne na zamówienie robi <b>Twoja firma</b>. Termin warto zarezerwować miesiąc wcześniej. <span>Źródło: twojafirma.pl</span></p>')
+G_POZ = gcard("Pozycja na „kwiaciarnia oława”", '<svg class="gc-l" viewBox="0 0 560 150" role="img" aria-label="Przykładowy wykres: pozycja rośnie z 18 na 3 w pół roku"><path class="s" d="M20 20H540M20 75H540M20 130H540"/><path class="l" d="M20 126C70 124 90 112 124 108S190 96 228 84s70-6 104-24 70-18 104-26 60-8 104-10"/><circle cx="540" cy="24" r="7"/></svg><p class="gc-m"><span>lipiec: 18</span><b>grudzień: 3</b></p>')
+SEO = [
+ ("seo", "Pozycjonowanie (SEO)", None, gp("Google rozumie, co robisz, gdzie i dla kogo.", G_SEO,
+   "Dobieram hasła, układam podstrony i poprawiam tytuły, teksty oraz technikę strony.")),
+ ("geo", "Odpowiedzi AI (GEO)", None, gp("Klient pyta ChatGPT albo Gemini, a AI ma skąd wziąć Twoją firmę.", G_GEO,
+   "Piszę konkretne odpowiedzi na pytania klientów i oznaczam dane firmy tak, żeby AI mogło je zacytować.")),
+ ("kontrola", "Kontrola pozycji", None, gp("Co miesiąc wiesz, co się zmieniło i co robię dalej.", G_POZ,
+   "Sprawdzam pozycje, wejścia i odpowiedzi AI. Pierwszego miejsca nie obiecuję, bo o nim decyduje Google.")),
+]
 GOOGLE = [
  ("g-profil", "Profil Firmy", None, gp("Klient szuka w okolicy i od razu ma Twój telefon, godziny i dojazd.", G_PROFIL,
    "Zakładam albo porządkuję Profil Firmy w Google i łączę go ze stroną.")),
@@ -196,13 +208,13 @@ def feel(big, today, me, href, more):
             f'<a class="more" href="{href}">{more} {ARR}</a>')
 FEEL = [
  ("f-spokoj", "spokój", None, feel("Sprawy internetu masz z głowy.",
-   "Coś przestało działać na stronie i nie wiesz, do kogo zadzwonić.", "Dzwonisz do mnie. W opiece od 150 zł miesięcznie robię aktualizacje, kopie i drobne zmiany.", "strony.html#k-opieka", "Sprawdź opiekę")),
+   "Coś przestało działać na stronie i nie wiesz, do kogo zadzwonić.", "Dzwonisz do mnie. W opiece od 150 zł miesięcznie robię aktualizacje, kopie i drobne zmiany.", "cennik.html#k-opieka", "Sprawdź opiekę")),
  ("f-duma", "dumę", None, feel("Podajesz adres strony i nie musisz się tłumaczyć.",
    "Mówisz klientom, że strona jest stara i niedługo ją poprawisz.", "Dostajesz stronę zaprojektowaną od zera, która pokazuje, jak dobrze pracujesz.", "realizacje.html", "Zobacz realizacje")),
  ("f-pewnosc", "pewność", None, feel("Wiesz, że łatwo Cię znaleźć.",
    "Telefon milczy, a ludzie z okolicy trafiają do konkurencji.", "Strona i Profil Firmy w Google pomagają Cię znaleźć, a do telefonu jest jedno dotknięcie.", "strony.html", "Zobacz strony")),
  ("f-kontrola", "kontrolę", None, feel("Wiesz, co działa, i przestajesz zgadywać.",
-   "Płacisz za ulotki i reklamy, ale nie wiesz, co przyniosło klienta.", "W prostych statystykach widzisz, skąd przyszły telefony i zapytania.", "strony.html#g-analytics", "Zobacz, co mierzę")),
+   "Płacisz za ulotki i reklamy, ale nie wiesz, co przyniosło klienta.", "W prostych statystykach widzisz, skąd przyszły telefony i zapytania.", "widocznosc.html#g-analytics", "Zobacz, co mierzę")),
  ("f-wieczor", "wolny wieczór", None, feel("Zamykasz firmę i naprawdę kończysz pracę.",
    "Po godzinach odpisujesz, umawiasz terminy i przepisujesz dane.", "Rezerwacje, przypomnienia i faktury wysyłają się same.", "automatyzacje.html", "Zobacz automatyzacje")),
 ]
@@ -211,7 +223,7 @@ HOME = [
   '<img class="pv-img" src="img/real/tattoo.webp" alt="Strona studia NASZA Tattoo Shop" width="1440" height="900" loading="lazy">'
   '<p class="pv-big">Pierwsze wrażenie, na które pracujesz. Wizytówki, strony firmowe i sklepy.</p>'
   '<dl class="pv-dl"><div><dt>Cena</dt><dd>od 2 500 zł netto</dd></div><div><dt>Czas</dt><dd>zwykle 2–4 tygodnie</dd></div><div><dt>W cenie</dt><dd>teksty, SEO lokalne, publikacja</dd></div></dl>'
-  f'<a class="more" href="strony.html#kalkulator">Policz cenę w kalkulatorze {ARR}</a>'),
+  f'<a class="more" href="cennik.html#kalkulator">Policz cenę w kalkulatorze {ARR}</a>'),
  ("programy", "Aplikacje i programy", "aplikacje.html",
   '<img class="pv-img" src="img/real/eyelingo.webp" alt="Aplikacja Eyelingo" width="1440" height="900" loading="lazy">'
   '<p class="pv-big">Nic nie ginie na karteczkach, bo wszystko jest w jednym miejscu.</p>'
@@ -222,10 +234,10 @@ HOME = [
   + flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")) +
   '<p class="pv-txt">Klient sam rezerwuje termin, a dzień przed wizytą dostaje przypomnienie.</p>'
   f'<a class="more" href="automatyzacje.html">Zobacz, jak to działa {ARR}</a>'),
- ("google", "Widoczność w Google", "strony.html#g-profil",
-  '<p class="pv-big">Klienci Cię znajdują, a Ty wiesz skąd.</p>' + G_ANALYTICS +
-  '<ul class="pv-chips"><li>Profil Firmy w Google</li><li>Opinie Google</li><li>Google Analytics</li><li>Search Console</li></ul>'
-  f'<a class="more" href="strony.html#g-profil">Zobacz, co ustawiam {ARR}</a>'),
+ ("google", "Widoczność w Google i AI", "widocznosc.html",
+  '<p class="pv-big">Klienci Cię znajdują, a Ty wiesz skąd.</p>' + G_SEO +
+  '<ul class="pv-chips"><li>SEO</li><li>GEO, czyli odpowiedzi AI</li><li>Profil Firmy w Google</li><li>Kontrola pozycji</li></ul>'
+  f'<a class="more" href="widocznosc.html">Zobacz, co robię {ARR}</a>'),
  ("realizacje", "Realizacje", "realizacje.html",
   f'<p class="pv-big">Zobacz, jak może wyglądać Twoja firma. {len(P)} projektów: restauracje, fotograf, elektrycy, weterynarz, studio tatuażu.</p>' + thumbs(["brama", "alan", "qmala", "eskander"]) +
   f'<a class="more" href="realizacje.html">Wszystkie realizacje {ARR}</a>'),
@@ -234,21 +246,20 @@ HOME = [
   '<ol class="pv-steps more-s">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in STEPS) + "</ol>"),
  ("ceny", "Ceny", None,
   '<p class="pv-big">Bez niespodzianek. Cena nie rośnie, dopóki nie zmieniamy zakresu.</p><ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>"
-  f'<a class="more" href="strony.html#kalkulator">Dokładniej w kalkulatorze {ARR}</a>'),
+  f'<a class="more" href="cennik.html#kalkulator">Dokładniej w kalkulatorze {ARR}</a>'),
 ]
-def wheel(items, cls="", title="", span=None):
+def wheel(items, cls="", titles=(), gaps=()):
     """Jedna ciągła scena na stronę. Dwa slidery pod rząd dawały pustą drogę i szarpnięcie na styku,
-    dlatego grupy łączymy w jeden, a tytuł obejmuje pozycje span=(od, do) i sam gaśnie."""
-    span = span or (0, len(items) - 1)
+    dlatego grupy łączymy w jeden. titles=[(tekst, od, do)] gasną same, gaps=[nr pozycji] to przerwa przed grupą."""
+    hs = "".join(f'\n <h2 class="w-h" data-from="{a}" data-to="{b}">{t}</h2>' for t, a, b in titles)
     def li(i, t, h):
         tag = f'<a class="w-t" href="{h}">{t}</a>' if h else f'<button class="w-t" type="button">{t}</button>'
         return f'\n  <li class="w-item" id="{i}"{f" data-href=\"{h}\"" if h else ""}>{tag}</li>'
     lis = "".join(li(i, t, h) for i, t, h, _ in items)
     pv = "".join(f'\n  <div class="pv" data-for="{i}">{c}</div>' for i, _, _, c in items)
     return f'''
-<section class="wheel {cls}" aria-label="{title or "Spis treści"}">
- <div class="stage">{f"""
- <h2 class="w-h" data-from="{span[0]}" data-to="{span[1]}">{title}</h2>""" if title else ""}
+<section class="wheel {cls}" aria-label="{titles[0][0] if titles else "Spis treści"}" data-gaps="{",".join(map(str, gaps))}">
+ <div class="stage">{hs}
  <ol class="w-list">{lis}
  </ol>
  <div class="w-pv">{pv}
@@ -257,6 +268,11 @@ def wheel(items, cls="", title="", span=None):
 </section>'''
 
 LD = '\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Adrian Wojtasik","url":"' + SITE + '","image":"' + SITE + 'img/og.jpg","priceRange":"od 2500 zł","slogan":"Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.","description":"Strony internetowe, programy i automatyzacje dla firm.","telephone":"+48791632675","email":"eyeamadrian@gmail.com","areaServed":["Oława","Oleśnica","Wrocław","PL"],"founder":{"@type":"Person","name":"Adrian Fabian Wojtasik","sameAs":["https://www.linkedin.com/in/adrian-wojtasik-224a4741a/","https://github.com/FabianAdrianW"]},"address":{"@type":"PostalAddress","addressLocality":"Nadolice Wielkie","addressRegion":"dolnośląskie","addressCountry":"PL"}}</script>'
+TECH = ["HTML", "CSS", "JavaScript", "Google Analytics", "Search Console", "PageSpeed Insights", "Cloudflare", "GitHub", "Make", "n8n"]
+TECH_HTML = '\n<section class="tech lt" aria-labelledby="h-tech"><h2 id="h-tech">Narzędzia, z którymi pracuję</h2><ul>' + "".join(f"<li>{t}</li>" for t in TECH) + "</ul></section>"
+# Prawdziwe opinie klientów: (treść, imię i firma, link do opinii). Sekcja pokazuje się dopiero, gdy lista nie jest pusta.
+OPINIE = []
+OPINIE_HTML = "" if not OPINIE else '\n<section class="sec lt" id="opinie"><div class="sec-h"><h2>Co mówią klienci.</h2></div><ul class="ops">' + "".join(f'<li><p>{a}</p><b>{b}</b><a href="{c}" rel="noopener">Opinia z Google</a></li>' for a, b, c in OPINIE) + "</ul></section>"
 ABOUT = f'''
 <section class="about lt" id="o-mnie">
   <div class="about-p"><img src="img/adrian-biurko-m.webp" srcset="img/adrian-biurko-s.webp 800w, img/adrian-biurko-m.webp 1400w, img/adrian-biurko.webp 2420w" sizes="(max-width:760px) 130vw, 62vw" alt="Adrian Wojtasik przy biurku z laptopem" width="2420" height="1570" loading="lazy" decoding="async"></div>
@@ -269,8 +285,8 @@ ABOUT = f'''
 </section>'''
 page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik",
   "Zajmij się firmą, internet zostaw mi. Strony internetowe, programy i automatyzacje dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski.", ld=LD)
- + hero(["Zajmij się firmą.", "Internet", "zostaw mi."], "Robię strony internetowe, programy i automatyzacje dla firm. Masz jedną osobę, jeden numer telefonu i cenę znaną przed startem.", alt=("strony.html#kalkulator", "Policz cenę"), visual=show(("brama", "alan", "eyelingo", "qmala", "eskander", "tattoo")))
- + wheel(FEEL + HOME, "g-wheel f-wheel lt", "Pozwól sobie na", (0, len(FEEL) - 1)) + ABOUT + CONTACT + foot())
+ + hero(["Zajmij się firmą.", "Internet", "zostaw mi."], "Robię strony internetowe, programy i automatyzacje dla firm. Masz jedną osobę, jeden numer telefonu i cenę znaną przed startem.", alt=("cennik.html", "Zobacz cennik"), visual=show(("brama", "alan", "eyelingo", "qmala", "eskander", "tattoo")))
+ + wheel(FEEL + HOME, "g-wheel f-wheel lt", [("Pozwól sobie na", 0, 4), ("Zostaw mi", 5, 8)], [5, 9]) + OPINIE_HTML + ABOUT + TECH_HTML + CONTACT + foot())
 
 # ---------------- strony + kalkulator ----------------
 def opt(kind, name, val, label, price, desc, w=0, checked=False):
@@ -297,26 +313,58 @@ CALC_ITEMS = [
    opt("radio","opieka",0,"Bez opieki","0 zł","Poprawki zamawiasz, kiedy potrzebujesz.",0,True)
   +opt("radio","opieka",150,"Podstawowa","150 zł / mies.","Aktualizacje, kopie zapasowe i drobne zmiany.")
   +opt("radio","opieka",300,"Z rozwojem","300 zł / mies.","Do tego co miesiąc jedno małe ulepszenie strony."), "opts three")),
+ ("k-seo", "Widoczność", None, step("Czy pomóc klientom Cię znaleźć?",
+   opt("checkbox","",0,"Pozycjonowanie (SEO)","wycena","Hasła, teksty i technika strony. Cena zależy od konkurencji, podam ją po sprawdzeniu.")
+  +opt("checkbox","",0,"Odpowiedzi AI (GEO)","wycena","Treści i dane firmy przygotowane tak, żeby asystenci AI mogli je zacytować.")
+  +opt("checkbox","",0,"Profil Firmy i opinie","wycena","Zakładam albo porządkuję profil w Google i przygotowuję link do opinii.")
+  +opt("checkbox","",0,"Statystyki","wycena","Google Analytics i Search Console: skąd przyszli klienci i co kliknęli."), "opts two")),
  ("k-w-cenie", "W każdej cenie", None,
    '<p class="pv-big">Niezależnie od wyboru.</p><ul class="mini">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in [
    ("Projekt od zera", "bez szablonu"), ("Jeden pomysł", "który klienci zapamiętają"), ("Telefon", "numer zawsze pod kciukiem"),
    ("Teksty", "z rozmowy i opinii"), ("SEO lokalne", "Mapy Google, miejscowości"), ("Publikacja", "domena i hosting")]) + "</ul>"),
- ("k-jak", "Jak to wygląda", None,
-   '<p class="pv-big">Siedem kroków, jedna osoba.</p><ol class="pv-steps">' + "".join(f"<li>{a}</li>" for a, _ in STEPS) + "</ol>"),
+ ("razem", "Twoja wycena", None,
+   '<p class="pv-big">Orientacyjnie, ceny netto.</p><ul class="pv-prices" id="c-list"></ul><p class="c-sum"><span>Razem</span><b><span id="c-sum">2 500</span> zł</b></p><p class="pv-txt">Dokładną cenę potwierdzam po rozmowie. Potem nie rośnie, dopóki nie zmieniamy zakresu.</p>'
+   f'<a class="btn" data-send href="#kontakt">Wyślij wycenę {ARR}</a>'),
 ]
 CALC_BAR = f'''
 <div class="cbar" id="cbar" aria-live="polite">
   <span class="cb-p"><b><span id="c-total">2 500</span> zł</b> netto</span>
   <span class="cb-m" id="c-month"></span>
   <span class="cb-t" id="c-weeks">ok. 2 tygodnie</span>
-  <a class="btn" id="c-send" href="#kontakt">Wyślij wycenę {ARR}</a>
+  <a class="btn" data-send href="#kontakt">Wyślij wycenę {ARR}</a>
 </div>'''
 
+def oferta(key, alt, big, rows):
+    return (f'<img class="pv-img" src="img/real/{key}.webp" alt="{alt}" width="1440" height="900" loading="lazy">' if key else "") + f'<p class="pv-big">{big}</p>' + '%s<dl class="pv-dl">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "</dl>" + f'<a class="more" href="cennik.html#kalkulator">Policz cenę {ARR}</a>'
+STRONY = [
+ ("s-wizytowka", "Strona wizytówka", None, oferta("tattoo", "Strona studia NASZA Tattoo Shop", "Jedna strona, na której klient od razu widzi, co robisz i jak zadzwonić.", [("Cena", "od 2 500 zł netto"), ("Czas", "ok. 2 tygodnie")]) % ""),
+ ("s-firmowa", "Strona firmowa", None, oferta("qmala", "Strona firmy Qmala", "Osobna podstrona dla każdej usługi, więc łatwiej ją znaleźć w Google.", [("Cena", "od 4 500 zł netto"), ("W cenie", "do 5 podstron, formularze"), ("Czas", "ok. 4 tygodnie")]) % ""),
+ ("s-sklep", "Sklep internetowy", None, oferta("", "", "Klient kupuje, a Ty dostajesz gotowe zamówienie.", [("Cena", "od 8 000 zł netto"), ("Płatności", "BLIK i karta"), ("Czas", "ok. 6 tygodni")]) % flow(["Koszyk", "BLIK lub karta", "Zamówienie"], ("E-mail · teraz", "Nowe zamówienie, opłacone."))),
+ ("k-w-cenie", "W każdej cenie", None,
+   '<p class="pv-big">Niezależnie od wyboru.</p><ul class="mini">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in [
+   ("Projekt od zera", "bez szablonu"), ("Jeden pomysł", "który klienci zapamiętają"), ("Telefon", "numer zawsze pod kciukiem"),
+   ("Teksty", "z rozmowy i opinii"), ("SEO lokalne", "Mapy Google, miejscowości"), ("Publikacja", "domena i hosting")]) + "</ul>"),
+ ("k-jak", "Jak to wygląda", None,
+   '<p class="pv-big">Siedem kroków, jedna osoba.</p><ol class="pv-steps">' + "".join(f"<li>{a}</li>" for a, _ in STEPS) + "</ol>"),
+
+]
 page("strony", head("Strony internetowe Oława, Oleśnica, Wrocław | od 2 500 zł",
-  "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Policz cenę w kalkulatorze: wizytówka od 2 500 zł netto.", cur="strony.html")
- + hero(["Strona, którą", "z dumą pokażesz."], "Klient sprawdza Cię w telefonie, zanim zadzwoni. Projektuję od zera wizytówki, strony firmowe i sklepy, które prowadzą go prosto do kontaktu.", ("#kalkulator", "Policz cenę"), ("realizacje.html", "Zobacz realizacje"), phones())
- + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS + GOOGLE, "calc-wheel g-wheel lt", "Widoczność w Google", (len(CALC_ITEMS), len(CALC_ITEMS) + len(GOOGLE) - 1)) + '\n</form>' + CALC_BAR
- + CONTACT + foot())
+  "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Projekt od zera, wizytówka od 2 500 zł netto.", cur="strony.html")
+ + hero(["Strona, która", "Cię reprezentuje."], "Klient sprawdza Cię w telefonie, zanim zadzwoni. Projektuję od zera wizytówki, strony firmowe i sklepy, które prowadzą go prosto do kontaktu.", ("cennik.html#kalkulator", "Policz cenę"), ("realizacje.html", "Zobacz realizacje"), phones())
+ + wheel(STRONY, "lt") + CONTACT + foot())
+
+# ---------------- cennik + kalkulator ----------------
+page("cennik", head("Cennik stron internetowych i kalkulator | Adrian Wojtasik",
+  "Ile kosztuje strona internetowa? Wizytówka od 2 500 zł, strona firmowa od 4 500 zł, sklep od 8 000 zł netto. Policz swoją cenę w kalkulatorze.", cur="cennik.html")
+ + hero(["Cenę znasz", "przed startem."], "Policz stronę w minutę: rodzaj, liczba podstron i dodatki. Cena nie rośnie, dopóki nie zmieniamy zakresu.", ("#kalkulator", "Policz cenę"), ("#kontakt", "Zapytaj o wycenę"),
+   gcard("Cennik", '<ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>", "ceny netto"))
+ + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt") + '\n</form>' + CALC_BAR + CONTACT + foot())
+
+# ---------------- widoczność: SEO, GEO, narzędzia Google ----------------
+page("widocznosc", head("Pozycjonowanie SEO i GEO dla firm | Oława, Wrocław",
+  "Pozycjonowanie stron w Google (SEO) i widoczność w odpowiedziach AI, jak ChatGPT i Gemini (GEO). Profil Firmy, opinie, statystyki i kontrola pozycji.", cur="widocznosc.html")
+ + hero(["Łatwo Cię", "znaleźć."], "Pozycjonuję strony w Google (SEO) i przygotowuję je pod odpowiedzi AI, jak ChatGPT i Gemini (GEO). Potem pilnuję pozycji i pokazuję Ci, co się zmienia.", ("#kontakt", "Zapytaj o wycenę"), ("#seo", "Zobacz, co robię"), G_SEO)
+ + wheel(SEO + GOOGLE, "g-wheel lt", [("Daj się znaleźć", 0, 2), ("Narzędzia Google", 3, 7)], [3]) + CONTACT + foot())
 
 # ---------------- programy: dema ----------------
 def split(sid, h2, sub, extra, demo, flip=False):
@@ -431,12 +479,14 @@ def rprev(p):
             f'<a class="more" href="#{p["slug"]}" data-case="{p["slug"]}">Zobacz całą stronę {ARR}</a>')
 RW = [("r-" + p["slug"], escape(p["short"]), None, rprev(p)) for p in P]
 REAL = f'''
-<section class="r-hero lt" id="top">
+<div class="r-scena lt" id="scena"><div class="r-noc" aria-hidden="true"></div>
+<section class="r-hero" id="top">
   <h1><span class="ln"><span>Realizacje</span></span></h1>
   <p class="lead">Restauracje, fotograf, elektrycy, weterynarz, studio tatuażu. Przy każdej możesz obejrzeć całą stronę i przeczytać, skąd wziął się pomysł.</p>
 </section>
 ''' + wheel(RW, "rl-wheel") + f'''
 <div class="r-end"><p>Następna może być Twoja firma.</p><a class="btn" href="#kontakt">Opisz pomysł {ARR}</a></div>
+</div>
 <dialog class="cs" id="cs" aria-label="Realizacja">
   <div class="cs-bg" aria-hidden="true"><img alt=""><img alt=""></div>
   <div class="cs-bar glass">
@@ -463,6 +513,6 @@ page("404", head("Nie ma takiej strony | Adrian Wojtasik", "Ten adres nie prowad
 import datetime
 D = datetime.date.today().isoformat()
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-  f"  <url><loc>{SITE}{u}</loc><lastmod>{D}</lastmod></url>\n" for u in ("", "strony.html", "aplikacje.html", "automatyzacje.html", "realizacje.html", "pracownia.html")) + "</urlset>\n")
+  f"  <url><loc>{SITE}{u}</loc><lastmod>{D}</lastmod></url>\n" for u in ("", "strony.html", "aplikacje.html", "automatyzacje.html", "widocznosc.html", "realizacje.html", "cennik.html", "pracownia.html")) + "</urlset>\n")
 open("robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nDisallow: /src/\nDisallow: /brand/\nDisallow: /docs/\n\nSitemap: {SITE}sitemap.xml\n")
 print("ok")

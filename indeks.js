@@ -1,7 +1,10 @@
 /* Adrian Wojtasik v8.1 · slider z podglądem, kalkulator, dema, schematy, formularz */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
-R.classList.add('js');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
+R.classList.add('js');
+/* kalkulator i narzędzia Google mają od 30.12.2026 własne podstrony: stare linki trafiają na miejsce */
+if(/strony\.html$/.test(location.pathname)){const h=location.hash;if(/^#(kalkulator|k-(rodzaj|podstrony|dodatki|opieka))$/.test(h))location.replace('cennik.html'+h);else if(/^#g-/.test(h))location.replace('widocznosc.html'+h)}
+requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('ready')));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 
@@ -12,15 +15,18 @@ let G=new Map(),VH=innerHeight,barH=bar.offsetHeight;
 const box=e=>{let g=G.get(e);if(!g){const r=e.getBoundingClientRect();g={t:r.top+scrollY,b:r.bottom+scrollY};G.set(e,g)}return g};
 const forget=()=>{G=new Map();VH=innerHeight;barH=bar.offsetHeight};
 const over=(e,y)=>{const g=box(e);return g.t-scrollY<=y&&g.b-scrollY>=y};
+/* Realizacje: tło ściemnia się raz, gdy wjeżdża slider; bez krawędzi między jasną i ciemną częścią */
+const scena=$('#scena'),rl={t:()=>box(scena.querySelector('.wheel')).t};
 const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
-  const on=lts.some(s=>over(s,barH/2));
+  if(scena){const noc=rl.t()-scrollY<VH*.62;if(noc!==scena.classList.contains('noc'))scena.classList.toggle('noc',noc)}
+  const on=lts.some(s=>over(s,barH/2)&&!(s===scena&&s.classList.contains('noc')));
   if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#e9e4da':'#141413'}dockS();tk=false};
 /* pasek na telefonie: telefon i wycena pod kciukiem, znika przy kalkulatorze i przy formularzu */
 const dock=$('#dock'),kon=$('#kontakt'),cbar=$('#cbar');
 const oMnie=$('#o-mnie');
 const dockS=()=>{if(!dock)return;const k=kon?box(kon).t-scrollY<VH*.75:false,g=oMnie&&box(oMnie),om=g&&g.t-scrollY<VH*.7&&g.b-scrollY>VH*.3;
   dock.classList.toggle('on',scrollY>VH*.55&&!k&&!(cbar&&cbar.classList.contains('on'))&&!om);
-  dock.classList.toggle('lt',lts.some(x=>over(x,VH-40)))};
+  dock.classList.toggle('lt',lts.some(x=>over(x,VH-40)&&!(x===scena&&x.classList.contains('noc'))))};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
 /* menu na telefonie */
@@ -60,8 +66,11 @@ $$('[data-show]').forEach(sh=>{const fr=[...sh.querySelectorAll('.sh')],nm=[...s
 
 /* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
 const wheels=$$('.wheel').map(w=>{
-  const items=[...w.querySelectorAll('.w-item')],n=items.length,pvs=[...w.querySelectorAll('.pv')];w.style.setProperty('--n',n);const hd=w.querySelector('.w-h');
-  const o={w,items,pvs,n,hd,h0:hd?+hd.dataset.from:0,h1:hd?+hd.dataset.to:0,cur:0,to:0,v:0,active:-1};
+  const items=[...w.querySelectorAll('.w-item')],n=items.length,pvs=[...w.querySelectorAll('.pv')];w.style.setProperty('--n',n);
+  const hds=[...w.querySelectorAll('.w-h')].map(e=>({e,a:+e.dataset.from,b:+e.dataset.to})),br=(w.dataset.gaps||'').split(',').filter(Boolean).map(Number);
+  /* miejsce pozycji na liście; między grupami jest dodatkowy odstęp */
+  const pos=items.map((_,i)=>i+br.filter(b=>i>=b).length*.7),grp=items.map((_,i)=>br.filter(b=>i>=b).length);
+  const o={w,items,pvs,n,hds,pos,grp,cur:0,to:0,v:0,active:-1};
   items.forEach((it,i)=>{const t=it.querySelector('.w-t');
     t.addEventListener('click',e=>{if(i!==o.active){e.preventDefault();goTo(o,i)}else if(!it.dataset.href)e.preventDefault()});
     t.addEventListener('focus',()=>{if(i!==o.active)goTo(o,i,true)})});
@@ -78,10 +87,10 @@ const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),soft=t=>t*t*(3-2*t);
 const START=.3,SPEED=11,TURN=24;            /* część drogi, po której rusza następna pozycja; tempo; ile px w drugą stronę to zmiana kierunku */
 let running=false,last=0,dir=1,ext=scrollY;
 function paint(o){
-  const G=gap(),a=clamp(Math.round(o.cur),0,o.n-1),mob=innerWidth<=760,way=mob?44:84;
+  const G=gap(),a=clamp(Math.round(o.cur),0,o.n-1),mob=innerWidth<=760,way=mob?44:84,f=clamp(Math.floor(o.cur),0,o.n-1),at=o.pos[f]+((o.pos[f+1]??o.pos[f])-o.pos[f])*(o.cur-f);
   o.items.forEach((it,i)=>{const d=i-o.cur,ad=Math.abs(d);
-    const sc=1-Math.min(ad,3)*.17,op=ad>2.4?0:Math.max(0,1-ad*.6);
-    it.style.transform=`translate3d(0,calc(${(d*G).toFixed(2)}px - 50%),0) scale(${sc.toFixed(4)})`;it.style.opacity=op.toFixed(3);
+    const sc=1-Math.min(ad,3)*.17,up=d<0&&o.grp[i]!==o.grp[a]?1.2:.6,op=ad>2.4?0:Math.max(0,1-ad*up);
+    it.style.transform=`translate3d(0,calc(${((o.pos[i]-at)*G).toFixed(2)}px - 50%),0) scale(${sc.toFixed(4)})`;it.style.opacity=op.toFixed(3);
     it.style.visibility=op<.02?'hidden':'';it.style.transformOrigin='left center'});
   /* treść gaśnie do zera w połowie drogi, dopiero wtedy wchodzi następna: nic się na siebie nie nakłada */
   o.pvs.forEach((p,i)=>{const d=i-o.cur,ad=Math.abs(d),op=reduce?+(i===a):soft(clamp((.5-ad)/.34,0,1)),y=reduce?0:d*way;
@@ -89,7 +98,7 @@ function paint(o){
     if(ad>1.6){if(p.style.visibility!=='hidden'){p.style.visibility='hidden';p.style.opacity='0'}}
     else{p.style.visibility='visible';p.style.opacity=Math.max(op,.001).toFixed(3);p.style.transform=`translate3d(0,${mob?`${y.toFixed(2)}px`:`calc(-50% + ${y.toFixed(2)}px)`},0) scale(${o.fits[i].toFixed(4)})`}
   });
-  if(o.hd){const q=clamp(1-Math.max(o.h0-o.cur,o.cur-o.h1,0)*1.8,0,1);o.hd.style.opacity=q.toFixed(3);o.hd.style.transform=`translate3d(0,${(clamp(o.h0-o.cur,0,1)-clamp(o.cur-o.h1,0,1))*24}px,0)`}
+  o.hds.forEach(h=>{h.e.style.opacity=clamp(1-Math.max(h.a-o.cur,o.cur-h.b,0)*2.2,0,1).toFixed(3);h.e.style.transform=`translate3d(0,${(clamp(h.a-o.cur,0,1)-clamp(o.cur-h.b,0,1))*24}px,0)`});
   if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.pvs.forEach((p,i)=>{p.classList.toggle('on',i===a);p.inert=i!==a});o.active=a;o.w.dispatchEvent(new CustomEvent('pozycja',{detail:a}));warm(o);clearTimeout(o.ct);o.ct=setTimeout(()=>clips(o),220)}}
 function aim(o){const l=len(o),raw=l>0?clamp((scrollY-top(o.w))/l,0,1)*(o.n-1):0;
   if(raw<=.02)return 0;if(raw>=o.n-1.02)return o.n-1;
@@ -134,7 +143,7 @@ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);k
 /* kalkulator ceny strony */
 const calc=$('#calc');
 if(calc){
-  const pages=$('#c-pages'),po=$('#c-pages-o'),tot=$('#c-total'),mon=$('#c-month'),list=$('#c-list'),wk=$('#c-weeks'),send=$('#c-send');let last=0,anim;
+  const pages=$('#c-pages'),po=$('#c-pages-o'),tot=$('#c-total'),mon=$('#c-month'),list=$('#c-list'),wk=$('#c-weeks'),sends=$$('[data-send]'),sum2=$('#c-sum');let last=0,anim;
   /* jedna linijka objaśnienia pod opcjami: zaznaczona albo wskazana */
   const desc=pv=>{const d=pv.querySelector('.opt-d');if(!d)return null;return d};
   calc.querySelectorAll('.pv').forEach(pv=>{const d=desc(pv);if(!d||d.classList.contains('on'))return;
@@ -151,15 +160,16 @@ if(calc){
     const rows=[[typ.dataset.l,+typ.value]];if(np)rows.push([`${np} ${np===1?'podstrona':np<5?'podstrony':'podstron'}`,np*400]);
     ex.forEach(x=>rows.push([x.dataset.l,+x.value]));
     const sum=rows.reduce((a,r)=>a+r[1],0),weeks=+typ.dataset.w+Math.ceil(np/4)+ex.reduce((a,x)=>a+ +x.dataset.w,0)*.5;
-    if(list)list.innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${fmt(r[1])} zł</span></li>`).join('');
+    if(list)list.innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${r[1]?fmt(r[1])+' zł':'wycena'}</b></li>`).join('');
+    if(list&&+op.value)list.innerHTML+=`<li><span>Opieka: ${op.dataset.l.toLowerCase()}</span><b>${op.value} zł / mies.</b></li>`;if(sum2)sum2.textContent=fmt(sum);
     mon.textContent=+op.value?`+ opieka ${op.value} zł / mies.`:'';
     const w=Math.round(weeks);wk.textContent=`ok. ${w} ${w<5?'tygodnie':'tygodni'}`;
     cancelAnimationFrame(anim);const from=last,t0=performance.now();last=sum;
     const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);tot.textContent=fmt(Math.round(from+(sum-from)*e));if(k<1)anim=requestAnimationFrame(step)};
     if(reduce)tot.textContent=fmt(sum);else anim=requestAnimationFrame(step);
-    calc._summary=`Wycena z kalkulatora: ${rows.map(r=>r[0]+' ('+fmt(r[1])+' zł)').join(', ')}. Razem ok. ${fmt(sum)} zł netto${+op.value?', '+op.dataset.l.toLowerCase()+' '+op.value+' zł/mies.':''}.`};
+    calc._summary=`Wycena z kalkulatora: ${rows.map(r=>r[0]+(r[1]?' ('+fmt(r[1])+' zł)':' (do wyceny)')).join(', ')}. Razem ok. ${fmt(sum)} zł netto${+op.value?', '+op.dataset.l.toLowerCase()+' '+op.value+' zł/mies':''}.`};
   calc.addEventListener('input',upd);calc.addEventListener('change',upd);upd();
-  send.addEventListener('click',()=>{const m=$('#f-msg');if(m)m.value=calc._summary+'\n\n'+m.value.replace(/^Wycena z kalkulatora:.*\n*/,'')});
+  sends.forEach(b=>b.addEventListener('click',()=>{const m=$('#f-msg');if(m)m.value=calc._summary+'\n\n'+m.value.replace(/^Wycena z kalkulatora:.*\n*/,'')}));
 }
 
 /* dema programów */
