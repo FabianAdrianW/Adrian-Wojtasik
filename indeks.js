@@ -12,7 +12,7 @@ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const bar=$('#top-bar'),lts=$$('main .lt'),tm=$('meta[name=theme-color]');let tk=false;
 /* położenia sekcji mierzymy tylko po zmianie układu; w trakcie przewijania zostaje samo liczenie */
 /* telefon: wysokość bierzemy ze stałej jednostki svh, bo chowanie paska Safari zmienia innerHeight i szarpało treścią */
-const flat=matchMedia('(max-width:760px)'),vh=()=>{const s=flat.matches&&$('.stage');return s?s.offsetHeight:innerHeight};
+const flat=matchMedia('(max-width:760px)'),vh=()=>flat.matches?R.clientHeight:innerHeight;
 let G=new Map(),VH=vh(),barH=bar.offsetHeight;
 const box=e=>{let g=G.get(e);if(!g){const r=e.getBoundingClientRect();g={t:r.top+scrollY,b:r.bottom+scrollY};G.set(e,g)}return g};
 const forget=()=>{G=new Map();VH=vh();barH=bar.offsetHeight};
@@ -20,7 +20,7 @@ const over=(e,y)=>{const g=box(e);return g.t-scrollY<=y&&g.b-scrollY>=y};
 /* Realizacje: tło ściemnia się raz, gdy wjeżdża slider; bez krawędzi między jasną i ciemną częścią */
 const scena=$('#scena'),rl={t:()=>box(scena.querySelector('.wheel')).t};
 const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
-  if(scena){const noc=rl.t()-scrollY<VH*.62;if(noc!==scena.classList.contains('noc'))scena.classList.toggle('noc',noc)}
+  if(scena){const noc=rl.t()-scrollY<(flat.matches?barH/2:VH*.62);if(noc!==scena.classList.contains('noc'))scena.classList.toggle('noc',noc)}
   const on=lts.some(s=>over(s,barH/2)&&!(s===scena&&s.classList.contains('noc')));
   if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#e9e4da':'#141413'}dockS();tk=false};
 /* pasek na telefonie: telefon i wycena pod kciukiem, znika przy kalkulatorze i przy formularzu */
@@ -69,10 +69,8 @@ $$('[data-show]').forEach(sh=>{const fr=[...sh.querySelectorAll('.sh')],nm=[...s
 /* slider: przewijanie przesuwa pozycje, środkowa jest aktywna, jej treść stoi obok */
 const wheels=$$('.wheel').map(w=>{
   const items=[...w.querySelectorAll('.w-item')],n=items.length,pvs=[...w.querySelectorAll('.pv')];w.style.setProperty('--n',n);
-  /* przystanek na pierwszej i ostatniej pozycji (tylko telefon, CSS): slider ustawia się równo z ekranem */
-  [0,n-1].forEach(i=>{const s=document.createElement('i');s.className='stop';s.style.top=`calc(${i} * var(--step))`;w.appendChild(s)});
   /* kropki przy tytule: ile jest pozycji w grupie i która jest na ekranie */
-  w.querySelectorAll('.w-h').forEach(h=>{const d=document.createElement('span');d.className='dots';d.setAttribute('aria-hidden','true');for(let i=+h.dataset.from;i<=+h.dataset.to;i++){const x=document.createElement('i');x.dataset.i=i;d.appendChild(x)}h.appendChild(d)});
+  w.querySelectorAll('.w-h,.pv-g').forEach(h=>{const d=document.createElement('span');d.className='dots';d.setAttribute('aria-hidden','true');for(let i=+h.dataset.from;i<=+h.dataset.to;i++){const x=document.createElement('i');x.dataset.i=i;d.appendChild(x)}h.appendChild(d)});
   const hds=[...w.querySelectorAll('.w-h')].map(e=>({e,a:+e.dataset.from,b:+e.dataset.to})),br=(w.dataset.gaps||'').split(',').filter(Boolean).map(Number);
   /* miejsce pozycji na liście; między grupami jest dodatkowy odstęp */
   const pos=items.map((_,i)=>i+br.filter(b=>i>=b).length*.7),grp=items.map((_,i)=>br.filter(b=>i>=b).length);
@@ -83,7 +81,8 @@ const wheels=$$('.wheel').map(w=>{
   return o});
 const top=el=>box(el).t,len=o=>{const g=box(o.w);return g.b-g.t-VH};
 const stepPx=o=>len(o)/Math.max(1,o.n-1);
-function goTo(o,i,instant){auto=performance.now()+3000;scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'instant':'smooth'})}
+function goTo(o,i,instant){if(flat.matches){const p=o.pvs[i],g=p.closest('.w-g'),h=g&&g.querySelector('.pv-g');scrollTo({top:Math.max(0,p.getBoundingClientRect().top+scrollY-barH-(h?h.offsetHeight:0)+8),behavior:instant||reduce?'instant':'smooth'});return}
+  scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'instant':'smooth'})}
 const stageH=()=>wheels.length?wheels[0].w.querySelector('.stage').offsetHeight:innerHeight;let SH=stageH();
 const gap=()=>innerWidth<=760?SH*.1:Math.min(Math.max(SH*.15,80),150);
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),soft=t=>t*t*(3-2*t);
@@ -92,7 +91,7 @@ const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),soft=t=>t*t*(3-2*t);
    Przewijanie strony jest zwykłe: bez CSS scroll-snap i bez dociągania po zatrzymaniu, bo to cofało treść. */
 const START=.3,SPEED=11,TURN=24;            /* część drogi, po której rusza następna pozycja; tempo; ile px w drugą stronę to zmiana kierunku */
 let running=false,last=0,dir=1,ext=scrollY;
-function paint(o){
+function paint(o){if(flat.matches)return;
   const G=gap(),a=clamp(Math.round(o.cur),0,o.n-1),mob=innerWidth<=760,way=mob?44:84,f=clamp(Math.floor(o.cur),0,o.n-1),at=o.pos[f]+((o.pos[f+1]??o.pos[f])-o.pos[f])*(o.cur-f);
   o.items.forEach((it,i)=>{const d=i-o.cur,ad=Math.abs(d);
     const sc=1-Math.min(ad,3)*.17,up=(d<0||mob)&&o.grp[i]!==o.grp[a]?1.2:.6,op=ad>2.4?0:Math.max(0,1-ad*up);
@@ -107,46 +106,33 @@ function paint(o){
   o.hds.forEach(h=>{h.e.style.opacity=clamp(1-Math.max(h.a-o.cur,o.cur-h.b,0)*2.2,0,1).toFixed(3);h.e.style.transform=`translate3d(0,${(clamp(h.a-o.cur,0,1)-clamp(o.cur-h.b,0,1))*24}px,0)`});
   if(a!==o.active){o.items.forEach((it,i)=>it.classList.toggle('on',i===a));o.w.querySelectorAll('.dots i').forEach(x=>x.classList.toggle('on',+x.dataset.i===a));o.pvs.forEach((p,i)=>{p.classList.toggle('on',i===a);p.inert=i!==a});o.active=a;o.w.dispatchEvent(new CustomEvent('pozycja',{detail:a}));warm(o);clearTimeout(o.ct);o.ct=setTimeout(()=>clips(o),220)}}
 function aim(o){const l=len(o),raw=l>0?clamp((scrollY-top(o.w))/l,0,1)*(o.n-1):0;
-  if(flat.matches)return hold&&hold.o===o?hold.i:Math.abs(raw-o.to)>.55?Math.round(raw):o.to;
   if(raw<=.02)return 0;if(raw>=o.n-1.02)return o.n-1;
   if(dir>0)return raw>o.to+START?Math.floor(raw+1-START):raw<o.to-1?Math.ceil(raw):o.to;
   return raw<o.to-START?Math.ceil(raw-1+START):raw>o.to+1?Math.floor(raw):o.to}
-function frame(now){
+function frame(now){if(flat.matches){running=false;return}
   let again=false;const dt=Math.min(Math.max(now-last,1),40)/1000;last=now;
   wheels.forEach(o=>{
     o.to=aim(o);let x=o.cur-o.to;if(!x&&!o.v&&o.active>=0)return;
     const y=scrollY-top(o.w),off=y<-VH||y>len(o)+VH;
-    if(reduce||off||flat.matches){   /* telefon: ustawiamy tylko cel, a drogę do niego rysuje przeglądarka (CSS transition), płynnie także przy oszczędzaniu baterii */
-      o.cur=o.to;o.v=0}
+    if(reduce||off){o.cur=o.to;o.v=0}
     else{if(Math.abs(x)>2){x=Math.sign(x);o.v=0}   /* daleki skok (End, link): bez migania wszystkich pozycji po drodze */
       const c=o.v+SPEED*x,e=Math.exp(-SPEED*dt),x1=(x+c*dt)*e;o.v=(o.v-SPEED*c*dt)*e;
       if(x*x1<=0||Math.abs(x1)<.0006&&Math.abs(o.v)<.01){o.cur=o.to;o.v=0}else{o.cur=o.to+x1;again=true}}
     paint(o)});
   if(again)requestAnimationFrame(frame);else running=false}
-/* Telefon: gdy slider stoi na ekranie, jedno pociągnięcie palcem to dokładnie jedna pozycja, bez względu na siłę.
-   Zwykłe przewijanie z rozpędem potrafiło przeskoczyć kilka pozycji naraz. */
-let auto=0,sw=null,side=new Map();
-const stop=(o,i)=>top(o.w)+i*stepPx(o),jump=y=>{scrollTo({top:y,behavior:'instant'});go1()};
-const pinned=()=>wheels.find(o=>{const y=scrollY-top(o.w);return y>-4&&y<len(o)+4});
-function swipe(o,d){clearTimeout(holdT);hold=null;const i=o.to+d;
-  if(i>=0&&i<o.n)jump(stop(o,i));
-  else{auto=performance.now()+3000;const g=box(o.w);scrollTo({top:d>0?g.b:Math.max(0,g.t-VH),behavior:reduce?'instant':'smooth'})}}
-let tch=-1e9;document.addEventListener('touchstart',e=>{sw=null;tch=performance.now();auto=0;
-  if(!flat.matches||e.touches.length>1||document.body.classList.contains('locked')||document.querySelector('dialog[open]')||e.target.closest('input[type=range],textarea'))return;
-  const o=pinned();if(o)sw={o,x:e.touches[0].clientX,y:e.touches[0].clientY,done:false}},{passive:true});
-document.addEventListener('touchmove',e=>{if(!sw)return;if(e.touches.length>1){sw=null;return}if(e.cancelable)e.preventDefault();if(sw.done)return;
-  const dy=sw.y-e.touches[0].clientY,dx=sw.x-e.touches[0].clientX;if(Math.abs(dy)>28&&Math.abs(dy)>Math.abs(dx)){sw.done=true;swipe(sw.o,Math.sign(dy))}},{passive:false});
-['touchend','touchcancel'].forEach(t=>document.addEventListener(t,()=>{sw=null;tch=performance.now()},{passive:true}));
-/* rozpęd z sąsiedniej sekcji wygasa na pierwszej (albo ostatniej) pozycji: scena stoi, więc tego nie widać,
-   a gdy przewijanie ucichnie, strona po cichu wraca na miejsce tej pozycji */
-let hold=null,holdT=0;
-function release(){if(!hold)return;const h=hold;jump(stop(h.o,h.i));hold=null}
-function guard(){if(!flat.matches)return;
-  if(hold){const y=scrollY-top(hold.o.w);if(y<-VH*.5||y>len(hold.o)+4)jump(stop(hold.o,hold.i));clearTimeout(holdT);holdT=setTimeout(release,140);return}
-  wheels.forEach(o=>{const y=scrollY-top(o.w),L=len(o),was=side.get(o),now=y<-4?-1:y>L+4?1:0;
-    if(was&&now!==was&&performance.now()>auto&&performance.now()-tch<4000){hold={o,i:was<0?0:o.n-1};clearTimeout(holdT);holdT=setTimeout(release,140);side.set(o,0)}else side.set(o,now)})}
+/* Telefon: zwykła strona. Przewija wyłącznie przeglądarka, treść stoi na miejscu od początku.
+   Skrypt tylko zaznacza kropkę bieżącej pozycji i włącza nagranie widocznej realizacji. */
+let ios=[];
+function mode(){ios.forEach(x=>x.disconnect());ios=[];
+  wheels.forEach(o=>{if(flat.matches){
+      [...o.items,...o.pvs,...o.hds.map(h=>h.e)].forEach(e=>{e.removeAttribute('style');e.inert=false});
+      const set=i=>{if(i===o.active)return;o.active=i;o.w.querySelectorAll('.dots i').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));o.w.dispatchEvent(new CustomEvent('pozycja',{detail:i}));clips(o)};
+      o.active=-1;set(0);
+      const b=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(o.pvs.indexOf(e.target))}),{rootMargin:'-45% 0px -54% 0px'});
+      o.pvs.forEach(p=>b.observe(p));ios.push(b)}
+    else{o.active=-1;o.v=0;o.fits=o.pvs.map(()=>1);fit(o);o.cur=o.to=aim(o);paint(o)}})}
 /* każdy panel ma własną skalę, policzoną z góry: w trakcie przewijania nic nie zmienia rozmiaru */
-function fit(o){const box=o.w.querySelector('.w-pv');if(!box)return;
+function fit(o){if(flat.matches)return;const box=o.w.querySelector('.w-pv');if(!box)return;
   const avail=innerWidth<=760?SH-box.offsetTop-88:SH-150;
   o.fits=o.pvs.map(p=>{const h=p.offsetHeight;return h>avail?Math.max(.6,avail/h):1});paint(o)}
 /* zdjęcia sąsiednich paneli są dekodowane wcześniej, żeby nie przycinały przy wejściu */
@@ -162,14 +148,14 @@ let rw=innerWidth;addEventListener('resize',()=>{if(flat.matches&&innerWidth===r
 if(window.ResizeObserver)new ResizeObserver(refit).observe(document.body);
 /* linki do pozycji slidera (np. „O mnie” z menu) trafiają na właściwą pozycję */
 const toItem=(h,inst)=>{for(const o of wheels){const i=o.items.findIndex(x=>'#'+x.id===h);if(i>=0){goTo(o,i,inst);return true}}return false};
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(a)auto=performance.now()+3000;   /* link przewija przez slider bez zatrzymania */
-  if(!a||a.closest('.w-item')||a.pathname!==location.pathname||!a.hash)return;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||a.closest('.w-item')||a.pathname!==location.pathname||!a.hash)return;
   if(toItem(a.hash)){e.preventDefault();history.replaceState(null,'',a.hash)}});
 if(location.hash&&wheels.some(o=>o.items.some(x=>'#'+x.id===location.hash))){let mv=false;const go=()=>{if(!mv)toItem(location.hash,true)};
   ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>mv=true,{once:true,passive:true}));requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,150);setTimeout(go,500)})}
-const kick=()=>{guard();const y=scrollY;if(dir>0?y>ext:y<ext)ext=y;else if(Math.abs(y-ext)>TURN){dir=-dir;ext=y}go1()};
-const go1=()=>{if(!running){running=true;last=performance.now();requestAnimationFrame(frame)}};
+const kick=()=>{if(flat.matches)return;const y=scrollY;if(dir>0?y>ext:y<ext)ext=y;else if(Math.abs(y-ext)>TURN){dir=-dir;ext=y}go1()};
+const go1=()=>{if(!running&&!flat.matches){running=true;last=performance.now();requestAnimationFrame(frame)}};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
+if(flat.matches)mode();flat.addEventListener('change',()=>{forget();mode();go1()});
 
 /* kalkulator ceny strony */
 const calc=$('#calc');
@@ -219,12 +205,7 @@ $$('[data-demo=ey]').forEach(d=>{const words=[['el trabajo','praca'],['el gasto'
   new IntersectionObserver(es=>{if(es[0].isIntersecting){d.classList.add('pop');if(!t)t=setInterval(sw,3200)}else{clearInterval(t);t=0}},{threshold:.4}).observe(d)});
 
 /* schematy automatyzacji: kropka biegnie, węzły się zapalają, na końcu powiadomienie */
-$$('[data-flow]').forEach(f=>{const ns=[...f.querySelectorAll('.fn')];let timers=[];
-  const play=()=>{timers.forEach(clearTimeout);timers=[];f.classList.remove('run','done');ns.forEach(n=>n.classList.remove('hit'));void f.offsetWidth;
-    if(reduce){ns.forEach(n=>n.classList.add('hit'));f.classList.add('done');return}
-    ns[0].classList.add('hit');f.classList.add('run');
-    timers.push(setTimeout(()=>ns[1].classList.add('hit'),1100),setTimeout(()=>ns[2].classList.add('hit'),2400),setTimeout(()=>f.classList.add('done'),2700),setTimeout(play,7000))};
-  new IntersectionObserver(es=>{if(es[0].isIntersecting)play();else{timers.forEach(clearTimeout);timers=[]}},{threshold:.5}).observe(f)});
+$$('[data-flow]').forEach(f=>{f.classList.add('done');f.querySelectorAll('.fn').forEach(n=>n.classList.add('hit'))});   /* schemat od razu w całości, bez animacji */
 
 
 /* kopiowanie e-maila */

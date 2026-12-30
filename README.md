@@ -20,8 +20,8 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 
 ## Slider na telefonie (30.12.2026)
 
-- Jedno pociągnięcie palcem to jedna pozycja (`swipe()` w `indeks.js`), rozpęd z sąsiedniej sekcji wygasa na pierwszej pozycji (`guard()`).
-- Ruch rysuje CSS transition, nie skrypt klatka po klatce: tak jest płynnie także w trybie niskiego zużycia baterii.
+- Telefon: zwykłe przewijanie przeglądarki, bez przejmowania palca, `scroll-snap` i przypiętej sceny (próbowane 30.12.2026, na iPhonie blokowało przewijanie).
+- Treść jest widoczna od razu. Bez animacji pojawiania się na całej stronie.
 
 ## Kolor akcji i tytuły (30.12.2026)
 
