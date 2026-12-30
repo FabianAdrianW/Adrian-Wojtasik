@@ -1,5 +1,7 @@
 # Marka: Adrian Wojtasik
 
+> Aktualne kolory i zasady przycisków: [KOLORY.md](KOLORY.md). Jeśli coś się różni, obowiązuje KOLORY.md.
+
 Ten plik mówi, skąd bierze się spójność strony. Każda zmiana w tekstach, zdjęciach, kolorach i animacjach ma potwierdzać zasady poniżej. Element, który ich nie potwierdza, wypada.
 
 ## 1. Zdanie marki

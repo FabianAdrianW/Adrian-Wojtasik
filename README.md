@@ -18,9 +18,16 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
 - Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
+## Slider na telefonie (30.12.2026)
+
+- Jedno pociągnięcie palcem to jedna pozycja (`swipe()` w `indeks.js`), rozpęd z sąsiedniej sekcji wygasa na pierwszej pozycji (`guard()`).
+- Ruch rysuje CSS transition, nie skrypt klatka po klatce: tak jest płynnie także w trybie niskiego zużycia baterii.
+
 ## Kolor akcji i tytuły (30.12.2026)
 
-- `--cta` (miód) ma tylko główna akcja, najwyżej jeden taki przycisk na ekranie. Pasek górny i dolny są czarne, akcje poboczne mają obrys (`.ghost`).
+Biblia kolorów: `docs/KOLORY.md`.
+
+- `--cta` (miód) ma tylko główna akcja, najwyżej jeden taki przycisk na ekranie. Pasek górny i dolny są czarne, akcje poboczne to jasna karta z obrysem (`.ghost`).
 - Tytuł grupy w sliderze: waga 700. Każdy slider ma tytuł.
 
 ## Wersja 9.0: cennik, SEO i GEO (30.12.2026)
