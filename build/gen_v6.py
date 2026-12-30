@@ -194,7 +194,7 @@ GOOGLE = [
  ("g-search", "Search Console", None, gp("Wiesz, czego ludzie szukają, zanim do Ciebie trafią.", G_SEARCH,
    "Zgłaszam stronę do Google, sprawdzam błędy i podpowiadam, jakiej podstrony brakuje.")),
  ("g-szybkosc", "Szybkość", None, gp("Strona otwiera się szybko, także na telefonie.", G_SPEED,
-   "Mierzę ją przed oddaniem w PageSpeed Insights, darmowym narzędziu Google.") + f'<a class="more" href="{PSI}" rel="noopener">Sprawdź ten wynik {ARR}</a>'),
+   "Mierzę ją przed oddaniem w PageSpeed Insights, darmowym narzędziu Google.") + f'<a class="more out" href="{PSI}" rel="noopener">Sprawdź ten wynik {ARR}</a>'),
 ]
 
 # ---------------- strona główna: slider + podgląd ----------------
@@ -286,7 +286,7 @@ ABOUT = f'''
 page("index", head("Strony, programy i automatyzacje dla firm | Adrian Wojtasik",
   "Zajmij się firmą, internet zostaw mi. Strony internetowe, programy i automatyzacje dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski.", ld=LD)
  + hero(["Zajmij się firmą.", "Internet", "zostaw mi."], "Robię strony internetowe, programy i automatyzacje dla firm. Masz jedną osobę, jeden numer telefonu i cenę znaną przed startem.", alt=("cennik.html", "Zobacz cennik"), visual=show(("brama", "alan", "eyelingo", "qmala", "eskander", "tattoo")))
- + wheel(FEEL + HOME, "g-wheel f-wheel lt", [("Pozwól sobie na", 0, 4), ("Zostaw mi", 5, 8)], [5, 9]) + OPINIE_HTML + ABOUT + TECH_HTML + CONTACT + foot())
+ + wheel(FEEL + HOME, "g-wheel f-wheel lt", [("Pozwól sobie na", 0, 4), ("Zostaw mi", 5, 8), ("Sprawdź", 9, 11)], [5, 9]) + OPINIE_HTML + ABOUT + TECH_HTML + CONTACT + foot())
 
 # ---------------- strony + kalkulator ----------------
 def opt(kind, name, val, label, price, desc, w=0, checked=False):
@@ -351,14 +351,14 @@ STRONY = [
 page("strony", head("Strony internetowe Oława, Oleśnica, Wrocław | od 2 500 zł",
   "Strony wizytówki, strony firmowe i sklepy dla firm z Oławy, Oleśnicy, Wrocławia i całej Polski. Projekt od zera, wizytówka od 2 500 zł netto.", cur="strony.html")
  + hero(["Strona, która", "Cię reprezentuje."], "Klient sprawdza Cię w telefonie, zanim zadzwoni. Projektuję od zera wizytówki, strony firmowe i sklepy, które prowadzą go prosto do kontaktu.", ("cennik.html#kalkulator", "Policz cenę"), ("realizacje.html", "Zobacz realizacje"), phones())
- + wheel(STRONY, "lt") + CONTACT + foot())
+ + wheel(STRONY, "lt", [("Co dostajesz", 0, 4)]) + CONTACT + foot())
 
 # ---------------- cennik + kalkulator ----------------
 page("cennik", head("Cennik stron internetowych i kalkulator | Adrian Wojtasik",
   "Ile kosztuje strona internetowa? Wizytówka od 2 500 zł, strona firmowa od 4 500 zł, sklep od 8 000 zł netto. Policz swoją cenę w kalkulatorze.", cur="cennik.html")
  + hero(["Cenę znasz", "przed startem."], "Policz stronę w minutę: rodzaj, liczba podstron i dodatki. Cena nie rośnie, dopóki nie zmieniamy zakresu.", ("#kalkulator", "Policz cenę"), ("#kontakt", "Zapytaj o wycenę"),
    gcard("Cennik", '<ul class="pv-prices">' + "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b, _ in PRICES) + "</ul>", "ceny netto"))
- + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt") + '\n</form>' + CALC_BAR + CONTACT + foot())
+ + '\n<form class="calcf" id="calc" novalidate><div id="kalkulator"></div>' + wheel(CALC_ITEMS, "calc-wheel lt", [("Policz cenę", 0, len(CALC_ITEMS) - 1)]) + '\n</form>' + CALC_BAR + CONTACT + foot())
 
 # ---------------- widoczność: SEO, GEO, narzędzia Google ----------------
 page("widocznosc", head("Pozycjonowanie SEO i GEO dla firm | Oława, Wrocław",
@@ -410,7 +410,7 @@ PROG = [
 page("aplikacje", head("Aplikacje i programy dla firm | Adrian Wojtasik",
   "Programy szyte pod Twoją firmę: rezerwacje, wyceny online, panele dla pracowników. Działają w przeglądarce i na telefonie.", cur="aplikacje.html")
  + hero(["Wszystko masz", "pod kontrolą."], "Rezerwacje, wyceny i zadania w jednym programie, w przeglądarce i na telefonie. Niżej są cztery dema, które możesz kliknąć.", ("#rezerwacje", "Zobacz dema"), ("#kontakt", "Zapytaj o wycenę"), show(("eyelingo",)))
- + wheel(PROG, "dm-wheel lt") + CONTACT + foot())
+ + wheel(PROG, "dm-wheel lt", [("Programy dla firm", 0, len(PROG) - 1)]) + CONTACT + foot())
 
 # ---------------- automatyzacje: schematy ----------------
 def num(n, t): return f'<p class="num"><b>{n}</b> {t}</p>'
@@ -484,7 +484,7 @@ REAL = f'''
   <h1><span class="ln"><span>Realizacje</span></span></h1>
   <p class="lead">Restauracje, fotograf, elektrycy, weterynarz, studio tatuażu. Przy każdej możesz obejrzeć całą stronę i przeczytać, skąd wziął się pomysł.</p>
 </section>
-''' + wheel(RW, "rl-wheel") + f'''
+''' + wheel(RW, "rl-wheel", [("Realizacje", 0, len(RW) - 1)]) + f'''
 <div class="r-end"><p>Następna może być Twoja firma.</p><a class="btn" href="#kontakt">Opisz pomysł {ARR}</a></div>
 </div>
 <dialog class="cs" id="cs" aria-label="Realizacja">

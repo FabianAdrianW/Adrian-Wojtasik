@@ -2,11 +2,15 @@
 @font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";font-weight:700;font-display:swap;src:url(fonts/inter-tight-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Tight";font-weight:700;font-display:swap;src:url(fonts/inter-tight-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
+  /* miód: tylko główna akcja, najwyżej jeden taki przycisk na ekranie. Pasek górny i dolny zostają czarne. */
+  --cta:#f2b134;--cta-h:#e6a01c;--cta-t:#161614;
   /* złamana czerń (grafit) i złamana biel: mniej ostrego kontrastu, ten sam minimalizm */
   --bg:#141413;--bgr:20,20,19;--fg:#eceae4;--fgr:236,234,228;--card:#1e1e1c;
   --mut:rgba(var(--fgr),.72);--faint:rgba(var(--fgr),.55);--dim:rgba(var(--fgr),.44);--hair:rgba(var(--fgr),.16);
@@ -133,6 +137,9 @@ h1 .ln>span{display:inline-block}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;white-space:nowrap;background:var(--fg);color:var(--bg);font-weight:500;font-size:1rem;padding:.95rem 1.6rem;border-radius:99px;transition:gap .5s var(--ease),opacity .3s}
 .btn i{font-style:normal}
+.btn:not(.ghost),.pv .more{background:var(--cta);color:var(--cta-t);transition:gap .5s var(--ease),background .3s}
+.btn:not(.ghost):hover,.pv .more:hover{background:var(--cta-h)}
+.dock .btn:not(.ghost){background:var(--fg);color:var(--bg)}
 .btn:hover{gap:1.1rem}
 .btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--hair)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--fg)}
@@ -224,9 +231,13 @@ html:not(.js) .r-noc{opacity:1}html:not(.js) .r-hero{background:#e9e4da}
 .top nav a[aria-current]{color:var(--fg)}
 
 /* widoczność w Google: tytuł slidera i karty z przykładami */
+.pv .more{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1.4rem;border-radius:99px;font-weight:500;line-height:1.2}
+.pv .more.out,.pv .more.out:hover{background:none;color:var(--fg);box-shadow:inset 0 0 0 1px var(--hair)}.pv .more::after{content:none}.pv .more:hover{gap:1.1rem}
+/* gdzie jestem: gruby tytuł grupy, bieżąca podstrona podkreślona w menu */
+.top nav a[aria-current]{font-weight:600}.top nav a[aria-current]::after{transform:none;height:2px}
 .w-h{position:absolute;z-index:1;left:var(--pad);top:clamp(5.5rem,12svh,7.5rem);margin:0;font-weight:500;font-size:clamp(1.0625rem,1.3vw,1.25rem);line-height:1.3;letter-spacing:-.015em;color:var(--mut)}
 /* „Pozwól sobie na” czyta się jednym zdaniem z aktywną pozycją */
-.f-wheel .w-h,.g-wheel .w-h{font-size:clamp(1.6rem,3.4vw,3.25rem);line-height:1.1;letter-spacing:-.035em;color:var(--fg)}
+.w-h{font-weight:700;font-size:clamp(1.8rem,3.7vw,3.5rem);line-height:1.1;letter-spacing:-.035em;color:var(--fg)}
 .ba{margin:0;display:grid;gap:.6rem}
 .ba div{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1rem;padding:1.3rem 1.5rem;border-radius:16px;line-height:1.5}
 .ba dt{font-size:.875rem;line-height:1.7}.ba dd{margin:0;text-wrap:pretty}
@@ -420,7 +431,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--fg);width:1.05rem;heig
 .cbar b{font-size:1.0625rem;font-weight:600;font-variant-numeric:tabular-nums}
 .cbar .cb-m:empty{display:none}
 .cbar .cb-m,.cbar .cb-t{color:rgba(236,234,228,.6)}
-.cbar .btn{padding:.6rem 1.1rem;font-size:.8125rem;background:#eceae4;color:#141413}
+.cbar .btn{padding:.6rem 1.1rem;font-size:.8125rem}
 
 /* treść */
 .big{font-size:clamp(1.5rem,3vw,2.75rem);line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:0 0 clamp(2rem,5vh,3.5rem);max-width:24ch}
@@ -574,7 +585,8 @@ html:not(.js) .pv{position:static;transform:none;pointer-events:auto;opacity:1;v
   .pv-thumbs{gap:.7rem .6rem}
   .sends .btn{flex:1 1 auto;justify-content:center}
   .w-h{top:4.4rem}
-  .f-wheel .w-h,.g-wheel .w-h{font-size:7vw}
+  .w-h{font-size:7.6vw}
+  .pv .more{padding:.7rem 1.2rem}
   .g-wheel .w-list{inset:13% 0 auto 0;height:26%}.g-wheel .w-pv{top:42%}
   .f-wheel .w-list,.g-wheel .w-list{inset:15.5% 0 auto 0;height:25%}
   .ba div{grid-template-columns:1fr;gap:.15rem;padding:.95rem 1.1rem;border-radius:14px}
@@ -608,6 +620,10 @@ html:not(.js) .pv{position:static;transform:none;pointer-events:auto;opacity:1;v
   .works .th{display:block;order:-1;width:100%;margin-bottom:.5rem;border-radius:4px;aspect-ratio:8/5;object-fit:cover;object-position:top}
   .works{gap:2.5rem}
   .prac-g{grid-template-columns:1fr}.prac .lead{display:none}.prac h1{font-size:9vw}
+}
+@media (max-width:760px){
+  .wheel .w-list{inset:15.5% 0 auto 0;height:25%}
+  .calc-wheel .w-pv,.dm-wheel .w-pv{top:42%}
 }
 @media (max-width:760px) and (max-height:700px){
   .gc .pv-chips,[data-for=google]>.pv-chips{display:none}.gc-map{height:4rem}.gc-st{margin-bottom:0}
