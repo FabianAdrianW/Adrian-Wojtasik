@@ -30,6 +30,12 @@ Biblia kolorów: `docs/KOLORY.md`.
 - `--cta` (miód) ma tylko główna akcja, najwyżej jeden taki przycisk na ekranie. Pasek górny i dolny są czarne, akcje poboczne to jasna karta z obrysem (`.ghost`).
 - Tytuł grupy w sliderze: waga 700. Każdy slider ma tytuł.
 
+## Wersja 9.1: cennik na jednym ekranie (30.12.2026)
+
+- `cennik.html`: slider zastąpiony układem „opcje po lewej, karta po prawej”. Karta stoi obok i pokazuje małą stronę (`MOCK`), do której dokładają się wybory, oraz rachunek pozycja po pozycji z „x” do cofnięcia. Na telefonie rachunek wysuwa się z dolnego paska.
+- `INCLUDED` w `build/gen_v6.py` to jedyna lista „Zawsze w cenie” (Cennik i Strony). SEO, GEO, Profil Firmy i statystyki są w cenie strony. Domena i hosting są poza ceną (`OUT`).
+- Realizacje: „Otwórz stronę” to miodowy przycisk, „Czytaj więcej” ma obrys, „Przewiń” naprawdę przewija.
+
 ## Wersja 9.0: cennik, SEO i GEO (30.12.2026)
 
 - Nowe podstrony: `cennik.html` (kalkulator, podsumowanie) i `widocznosc.html` (SEO, GEO, kontrola pozycji, narzędzia Google). Stare linki ze `strony.html#...` przekierowuje `indeks.js`.

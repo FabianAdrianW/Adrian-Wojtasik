@@ -21,9 +21,10 @@ Proporcje: ok. 60% papier, 30% atrament i grafit, 10% karty i miód.
 
 | Poziom | Wygląd | Gdzie |
 |---|---|---|
-| 1. Główna akcja | miód, napis atramentem, strzałka | pierwszy ekran, każda pozycja slidera, formularz, „Zadzwoń” w „O mnie” |
-| 2. Druga akcja obok głównej | jasna karta z wyraźnym obrysem 1,5 px | „Zobacz cennik”, „Wyślij e-mailem” |
+| 1. Główna akcja | miód, napis atramentem, strzałka | pierwszy ekran, każda pozycja slidera, formularz, „Zadzwoń” w „O mnie”, „Wyślij wycenę”, „Otwórz stronę” w realizacji |
+| 2. Druga akcja obok głównej | jasna karta z wyraźnym obrysem 1,5 px | „Zobacz cennik”, „Wyślij e-mailem”, „Czytaj więcej” w realizacji |
 | 3. Akcja zawsze na ekranie | atrament (na ciemnym: kość) | górny pasek, dolny pasek na telefonie |
+| Opcja do wyboru | karta z obrysem i kółkiem lub kwadratem; wybrana: atrament i ptaszek | Cennik |
 | 4. Link w tekście | podkreślenie | e-mail, WhatsApp, „Kopiuj e-mail” |
 
 ## Zasady

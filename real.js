@@ -41,6 +41,8 @@
   var idle=function(){(window.requestIdleCallback||setTimeout)(ahead)};if(!save){if(d.readyState==='complete')idle();else addEventListener('load',idle)}
   addEventListener('popstate',fromHash);if(location.hash)fromHash();
   cs.querySelectorAll('.win-view').forEach(function(v){v.addEventListener('scroll',function(){if(v.scrollTop>40)v.closest('.win').classList.add('scrolled')},{passive:true})});
+  /* „Przewiń” wygląda jak przycisk, więc nim jest */
+  cs.querySelectorAll('.hint').forEach(function(b){b.addEventListener('click',function(){var v=b.parentNode.querySelector('.win-view:not([hidden])');v.scrollBy({top:v.clientHeight*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
   cs.querySelectorAll('.tabs').forEach(function(t){var bs=t.querySelectorAll('button');
     bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);d.getElementById(x.getAttribute('aria-controls')).hidden=!on})})})});
   d.querySelectorAll('.more-btn').forEach(function(b){var lbl=b.firstChild,orig=lbl&&lbl.nodeType===3?lbl.textContent:null;
