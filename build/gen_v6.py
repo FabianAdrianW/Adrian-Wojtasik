@@ -204,19 +204,27 @@ def thumbs(keys):   # miniatury 640 px (-t): pełne obrazy przycinały przewijan
     return '<div class="pv-thumbs">' + "".join(f'<a href="realizacje.html#{BY[k]["slug"]}"><img src="img/real/{k}-t.webp" alt="{escape(BY[k]["short"])}" loading="lazy" width="640" height="400"><span>{escape(BY[k]["short"])}</span></a>' for k in keys) + "</div>"
 
 # Kolejność sprzedaży: uczucie, potem problem („Dziś”), potem rozwiązanie („Ze mną”). Bez obietnic liczby klientów.
-def feel(big, today, me, href, more):
-    return (f'<p class="pv-big">{big}</p><dl class="ba"><div><dt>Dziś</dt><dd>{today}</dd></div><div><dt>Ze mną</dt><dd>{me}</dd></div></dl>'
+# Zdjęcia scen: img/sceny/ (tools/sceny.py). Podpisu nie mają, bo to ilustracje, a nie zdjęcia klientów.
+def scene(k, alt, w=1280, h=720, sizes="(max-width:760px) 90vw, 608px", cls="pv-img sc", load='loading="lazy" decoding="async"'):
+    return f'<img class="{cls}" src="img/sceny/{k}.webp" srcset="img/sceny/{k}-s.webp 800w, img/sceny/{k}.webp {w}w" sizes="{sizes}" alt="{alt}" width="{w}" height="{h}" {load}>'
+def feel(k, alt, big, today, me, href, more):
+    return (scene(k, alt) + f'<p class="pv-big">{big}</p><dl class="ba"><div><dt>Dziś</dt><dd>{today}</dd></div><div><dt>Ze mną</dt><dd>{me}</dd></div></dl>'
             f'<a class="more" href="{href}">{more} {ARR}</a>')
 FEEL = [
- ("f-spokoj", "spokój", None, feel("Sprawy internetu masz z głowy.",
+ ("f-spokoj", "spokój", None, feel("spokoj", "Kwiaciarka spokojnie układa bukiet, a telefon leży odłożony na blacie",
+   "Sprawy internetu masz z głowy.",
    "Coś przestało działać na stronie i nie wiesz, do kogo zadzwonić.", "Dzwonisz do mnie. W opiece od 150 zł miesięcznie robię aktualizacje, kopie i drobne zmiany.", "cennik.html#k-opieka", "Sprawdź opiekę")),
- ("f-duma", "dumę", None, feel("Podajesz adres strony i nie musisz się tłumaczyć.",
+ ("f-duma", "dumę", None, feel("duma", "Właściciel restauracji pokazuje na telefonie stronę Bramy Oleśnickiej",
+   "Podajesz adres strony i nie musisz się tłumaczyć.",
    "Mówisz klientom, że strona jest stara i niedługo ją poprawisz.", "Dostajesz stronę zaprojektowaną od zera, która pokazuje, jak dobrze pracujesz.", "realizacje.html", "Zobacz realizacje")),
- ("f-pewnosc", "pewność", None, feel("Wiesz, że łatwo Cię znaleźć.",
+ ("f-pewnosc", "pewność", None, feel("pewnosc", "Klientka wchodzi do małego sklepu z ceramiką",
+   "Wiesz, że łatwo Cię znaleźć.",
    "Telefon milczy, a ludzie z okolicy trafiają do konkurencji.", "Strona i Profil Firmy w Google pomagają Cię znaleźć, a do telefonu jest jedno dotknięcie.", "strony.html", "Zobacz strony")),
- ("f-kontrola", "kontrolę", None, feel("Wiesz, co działa, i przestajesz zgadywać.",
+ ("f-kontrola", "kontrolę", None, feel("kontrola", "Dłonie stolarza prowadzą równą linię przy kątowniku",
+   "Wiesz, co działa, i przestajesz zgadywać.",
    "Płacisz za ulotki i reklamy, ale nie wiesz, co przyniosło klienta.", "W prostych statystykach widzisz, skąd przyszły telefony i zapytania.", "widocznosc.html#g-analytics", "Zobacz, co mierzę")),
- ("f-wieczor", "wolny wieczór", None, feel("Zamykasz firmę i naprawdę kończysz pracę.",
+ ("f-wieczor", "wolny wieczór", None, feel("wieczor", "Para z psem idzie polną drogą po pracy",
+   "Zamykasz firmę i naprawdę kończysz pracę.",
    "Po godzinach odpisujesz, umawiasz terminy i przepisujesz dane.", "Rezerwacje, przypomnienia i faktury wysyłają się same.", "automatyzacje.html", "Zobacz automatyzacje")),
 ]
 HOME = [
@@ -448,7 +456,7 @@ def num(n, t): return f'<p class="num"><b>{n}</b> {t}</p>'
 TOOLS = ["Gmail", "Kalendarz Google", "Arkusze Google", "SMS", "Fakturownia", "inFakt", "Messenger", "WhatsApp", "formularze na stronie", "Make", "n8n"]
 page("automatyzacje", head("Automatyzacje dla firm | Adrian Wojtasik",
   "Automatyzacje, które robią powtarzalną pracę za Ciebie: rezerwacje, faktury, raporty i prośby o opinie.", cur="automatyzacje.html")
- + hero(["Po pracy", "masz wolne."], "Automatyzacje przepisują dane, wysyłają przypomnienia i faktury. Zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#rezerwacje", "Zobacz przykłady"), ("#kontakt", "Zapytaj o wycenę"), flow(["Zapytanie", "Arkusz", "E-mail"], ("E-mail · teraz", "Nowe zapytanie: strona dla restauracji, z rezerwacjami.")))
+ + hero(["Po pracy", "masz wolne."], "Automatyzacje przepisują dane, wysyłają przypomnienia i faktury. Zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#rezerwacje", "Zobacz przykłady"), ("#kontakt", "Zapytaj o wycenę"), '<div class="scena-h">' + scene("praca", "Właściciel warsztatu wychodzi do domu, fartuch wisi już na haczyku", 1440, 1080, "(max-width:760px) 92vw, 52vw", "sc", 'fetchpriority="high"') + flow(["Zapytanie", "Arkusz", "E-mail"], ("E-mail · teraz", "Nowe zapytanie: strona dla restauracji, z rezerwacjami.")) + '</div>')
  + split("rezerwacje", "Rezerwacje same trafiają do kalendarza.", "Zapytanie ze strony staje się terminem, a klient dostaje przypomnienie dzień wcześniej.", num("1 SMS", "dzień przed wizytą, wysyła się sam"), flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")))
  + split("faktury", "Zamówienie od razu z fakturą.", "Nic nie przepisujesz. Klient dostaje fakturę, zanim spakujesz paczkę.", num("0 min", "przepisywania danych do faktury"), flow(["Zamówienie", "Faktura", "E-mail"], ("E-mail · teraz", "Faktura FV/12/2026 w załączniku.")), True)
  + split("raport", "Raport, który pisze się sam.", "W piątek rano dostajesz podsumowanie tygodnia w jednej wiadomości.", num("1 wiadomość", "w piątek o 7:00, zamiast szukania po arkuszach"), flow(["Zamówienia", "Zestawienie", "Piątek 7:00"], ("Raport tygodnia", "23 zamówienia · 9 zapytań · 4 terminy")))

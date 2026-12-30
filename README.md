@@ -18,6 +18,13 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Automatyzacje: animowane schematy z powiadomieniem i liczbą (oznaczoną „przykład”).
 - Realizacje: siatka i podgląd całej strony jak na mogetopomoge.pl; dane w `build/projekty.py`, zrzuty w `img/real/` (`<klucz>-cala.webp` cała strona).
 
+## Wersja 9.3: zdjęcia scen (30.12.2026)
+
+- 6 zdjęć z Google Flow w `img/sceny/`: pięć w sliderze „Pozwól sobie na” (spokój, duma, pewność, kontrola, wolny wieczór) i jedno w pierwszym ekranie Automatyzacji.
+- Obróbkę robi `tools/sceny.py` (rozmiary, stonowane barwy, prawdziwa strona Bramy Oleśnickiej w telefonie). W kodzie: `scene()` w `build/gen_v6.py`.
+- Zasady: nigdy jako tło pod tekstem, bez twarzy, bez żółtego (miód jest dla przycisków), bez światła z okna. W Realizacjach i „O mnie” tylko prawdziwe zdjęcia.
+- Na telefonie niższym niż 660 px zdjęcie w Automatyzacjach się chowa, żeby pierwszy ekran się mieścił.
+
 ## Slider na telefonie (30.12.2026)
 
 - Telefon: zwykłe przewijanie przeglądarki, bez przejmowania palca, `scroll-snap` i przypiętej sceny (próbowane 30.12.2026, na iPhonie blokowało przewijanie).
