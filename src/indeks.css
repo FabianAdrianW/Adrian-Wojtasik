@@ -151,14 +151,16 @@ h1 .ln>span{display:inline-block}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip}
 /* Realizacje: jasny początek ściemnia się, gdy wjeżdża pierwsza praca */
 .r-scena{position:relative;isolation:isolate}
-.r-noc{position:sticky;top:0;z-index:-1;height:100svh;margin-bottom:-100svh;background:#141413;opacity:0;transition:opacity .7s;will-change:opacity}
-.noc .r-noc{opacity:1}.r-scena .r-hero{transition:opacity .5s}.noc .r-hero{opacity:0}
+/* tło przyklejone wewnątrz ramki o wysokości sekcji; ujemny margines zamiast ramki wypuszczał je o ekran za nisko i zasłaniał formularz */
+.r-noc{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.r-noc::before{content:"";display:block;position:sticky;top:0;height:100svh;background:#141413;opacity:0;transition:opacity .7s;will-change:opacity}
+.noc .r-noc::before{opacity:1}.r-scena .r-hero{transition:opacity .5s}.noc .r-hero{opacity:0}
 .r-scena :is(.wheel,.r-end){--bg:#141413;--bgr:20,20,19;--fg:#eceae4;--fgr:236,234,228;--card:#1e1e1c;--mut:rgba(236,234,228,.72);--faint:rgba(236,234,228,.55);--dim:rgba(236,234,228,.44);--hair:rgba(236,234,228,.16);--sh:0 40px 80px -50px rgba(0,0,0,.9);color:var(--fg)}
 #scena .r-end{margin:0 var(--pad);padding:4rem 0 clamp(5rem,14svh,8rem)}
 #scena .r-hero{min-height:88svh;align-content:center}
 body:has(#scena) .top::before,body:has(#scena) .top::after{transition-duration:.7s}
 .pv .btn{margin-top:1.4rem}
-html:not(.js) .r-noc{opacity:1}html:not(.js) .r-hero{background:#e9e4da}
+html:not(.js) .r-noc::before{opacity:1}html:not(.js) .r-hero{background:#e9e4da}
 .w-list{list-style:none;margin:0;padding:0}
 .w-list{position:absolute;inset:0 52% 0 0}
 .w-item{position:absolute;left:var(--pad);right:0;top:50%;will-change:transform,opacity}

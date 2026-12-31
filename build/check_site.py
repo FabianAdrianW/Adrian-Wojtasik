@@ -18,6 +18,9 @@ with sync_playwright() as p:
             H=pg.evaluate('document.documentElement.scrollHeight');sw=[]
             for y in range(0,H,1200):
                 pg.evaluate(f'scrollTo(0,{y})');pg.wait_for_timeout(60);sw.append(pg.evaluate('document.documentElement.scrollWidth'))
+            # formularz musi być naprawdę widoczny, nic nie może na nim leżeć
+            pg.evaluate("()=>{const f=document.querySelector('#kontakt #form');if(f)f.scrollIntoView({block:'center',behavior:'instant'})}");pg.wait_for_timeout(900)
+            if not pg.evaluate("()=>{const f=document.querySelector('#kontakt #form input');if(!f)return true;const r=f.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===f}"):err.append('formularz zasłonięty')
             ok=max(sw)<=w and not err;bad+=not ok
             print(f'{page:14}{w:5}', 'ok' if ok else f'FAIL scrollWidth={max(sw)} err={err[:2]}');pg.close()
     # przewijanie w dół nigdy nie może cofać strony ani treści slidera (odbicie) i musi dojść do końca; przerwa co 3 ząbki udaje zwykłe kółko
