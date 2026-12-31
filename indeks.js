@@ -26,20 +26,46 @@ const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
 /* pasek na telefonie: telefon i wycena pod kciukiem, znika przy kalkulatorze i przy formularzu */
 const dock=$('#dock'),kon=$('#kontakt'),cbar=$('#cbar');
 const oMnie=$('#o-mnie'),stos=$('.stos');   /* stos kafli ma własny przycisk i potrzebuje całego ekranu, więc pasek na ten czas znika */
-const dockS=()=>{if(!dock)return;const k=kon?box(kon).t-scrollY<VH*.75:false,g=oMnie&&box(oMnie),om=g&&g.t-scrollY<VH*.7&&g.b-scrollY>VH*.3,s=stos&&flat.matches&&!stos.classList.contains('luz')&&box(stos),st=s&&s.t-scrollY<VH*.5&&s.b-scrollY>VH*.6;
-  dock.classList.toggle('on',scrollY>VH*.55&&!k&&!(cbar&&cbar.classList.contains('on'))&&!om&&!st);
+/* pasek na dole: „Menu” jest zawsze, „Zadzwoń” i „Wycena” chowają się tam, gdzie ekran ma własny przycisk */
+const dockS=()=>{if(!dock||!flat.matches)return;const at=(e,a,b)=>{const g=e&&box(e);return !!g&&g.t-scrollY<a&&g.b-scrollY>b};
+  const st=stos&&!stos.classList.contains('luz')&&at(stos,VH*.5,VH*.6),cb=!!cbar&&cbar.classList.contains('on'),k=kon&&box(kon).t-scrollY<VH*.75;
+  dock.classList.toggle('on',scrollY>VH*.55&&!k&&!cb&&!st&&!at(oMnie,VH*.7,VH*.3));dock.classList.toggle('kol',cb);
+  bar.classList.toggle('cicho',!!stos&&!stos.classList.contains('luz')&&at(stos,barH,barH*2));
   dock.classList.toggle('lt',lts.some(x=>over(x,VH-40)&&!(x===scena&&x.classList.contains('noc'))))};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
-/* menu na telefonie */
+/* menu na telefonie: panel wysuwa się z dołu, a pasek zostaje na wierzchu, więc „Zamknij” jest pod tym samym palcem co „Menu” */
 const mb=$('#mbtn'),menu=$('#menu');
-if(mb&&menu){menu.hidden=false;menu.inert=true;const main=$('#main');
-  const set=o=>{menu.classList.toggle('open',o);menu.inert=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Zamknij':'Menu';document.body.classList.toggle('locked',o);if(main)main.inert=o;
-    if(o){bar.classList.remove('lt')}else onS()};
-  mb.addEventListener('click',()=>set(!menu.classList.contains('open')));
-  menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);mb.focus()}});
+if(mb&&menu){menu.hidden=false;menu.inert=true;const sh=menu.firstElementChild,rest=[$('#main'),bar,$('.foot'),cbar].filter(Boolean),lab=mb.querySelector('span');
+  const isO=()=>menu.classList.contains('open');
+  const set=o=>{sh.style.transform='';menu.classList.toggle('open',o);dock.classList.toggle('open',o);menu.inert=!o;mb.setAttribute('aria-expanded',o);lab.textContent=o?'Zamknij':'Menu';document.body.classList.toggle('locked',o);rest.forEach(x=>x.inert=o)};
+  mb.addEventListener('click',()=>set(!isO()));
+  menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))set(false)});
+  dock.addEventListener('click',e=>{if(e.target.closest('a')&&isO())set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&isO()){set(false);mb.focus()}});
+  /* przeciągnięcie w dół zamyka; działa tylko w otwartym panelu, strony nie dotyka */
+  let y0=null,dy=0;const end=()=>{if(y0===null)return;y0=null;sh.classList.remove('drag');if(dy>70)set(false);else sh.style.transform=''};
+  sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0&&e.touches.length===1?e.touches[0].clientY:null;dy=0},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>6){sh.classList.add('drag');sh.style.transform=`translate3d(0,${dy}px,0)`;if(e.cancelable)e.preventDefault()}},{passive:false});
+  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);
   matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)set(false)})}
+
+/* automatyzacje: wybór branży. Klik, strzałki na klawiaturze, „Następna” albo przesunięcie palcem w bok */
+$$('.br').forEach(w=>{const tb=[...w.querySelectorAll('[role=tab]')],ps=[...w.querySelectorAll('.br-p')],strip=w.querySelector('.br-t'),nx=w.querySelector('.br-n b'),n=tb.length;let i=0;
+  const go=(k,f)=>{i=(k+n)%n;tb.forEach((t,q)=>{t.setAttribute('aria-selected',q===i);t.tabIndex=q===i?0:-1});ps.forEach((p,q)=>{p.classList.toggle('on',q===i);p.inert=q!==i});
+    nx.textContent=tb[(i+1)%n].textContent;if(f)tb[i].focus({preventScroll:true});
+    strip.scrollTo({left:tb[i].offsetLeft-(strip.clientWidth-tb[i].offsetWidth)/2,behavior:reduce?'instant':'smooth'})};
+  /* po zmianie branży z dołu listy wracamy na początek jej przykładów */
+  const up=()=>{const y=w.querySelector('.br-ps').getBoundingClientRect().top-strip.offsetHeight-bar.offsetHeight-8;if(y<-4)scrollBy({top:y,behavior:reduce?'instant':'smooth'})};
+  tb.forEach((t,k)=>t.addEventListener('click',()=>{go(k);up()}));
+  strip.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(i+d,true)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:n-1,true)}});
+  w.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{go(i+ +b.dataset.d);up()}));
+  let x0=0,yy=0;const pw=w.querySelector('.br-ps');
+  pw.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;yy=e.touches[0].clientY},{passive:true});
+  pw.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-yy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*2){go(i+(dx<0?1:-1));up()}},{passive:true});
+  const hash=()=>{const k=ps.findIndex(p=>'#'+p.id===location.hash);if(k>=0){go(k);w.scrollIntoView({behavior:'instant'})}return k>=0};
+  if(!hash())go(0);addEventListener('hashchange',hash);
+  w.querySelectorAll('[data-br]').forEach(a=>a.addEventListener('click',()=>{const m=$('#f-msg');if(m&&(!m.value.trim()||m.value.startsWith('Prowadzę: ')))m.value=a.dataset.br}))});
 
 /* nagrania prawdziwych stron: mniejszy plik na telefonie, przy oszczędzaniu danych zostają zdjęcia */
 const small=innerWidth<=760,save=navigator.connection&&navigator.connection.saveData;
@@ -149,7 +175,7 @@ function clips(o){o.pvs.forEach((p,i)=>{const v=p.querySelector('video[data-clip
   else if(v.src){v.pause();if(i!==o.active){v.classList.remove('go');try{v.currentTime=0}catch(e){}}}})}
 wheels.forEach(o=>{if(o.w.querySelector('video[data-clip]'))new IntersectionObserver(es=>{o.seen=es[0].isIntersecting;clips(o)},{rootMargin:'-20% 0px -20% 0px'}).observe(o.w)});
 /* stos działa tylko wtedy, gdy każdy kafel mieści się na ekranie (duża czcionka, telefon w poziomie): inaczej zwykła lista */
-const stosFit=()=>{if(!stos)return;stos.classList.remove('luz');if(flat.matches)stos.classList.toggle('luz',[...stos.querySelectorAll('.pv')].some(p=>p.offsetHeight+parseFloat(getComputedStyle(p).top)>VH+1))};
+const stosFit=()=>{if(!stos)return;stos.classList.remove('luz');if(flat.matches)stos.classList.toggle('luz',[...stos.querySelectorAll('.pv')].some(p=>p.offsetHeight+parseFloat(getComputedStyle(p).top)>VH-56))};   /* 56 px na dole zajmuje przycisk „Menu” */
 if(stos){stos.addEventListener('focusin',e=>{const p=e.target.closest('.pv'),o=wheels[0],i=o.pvs.indexOf(p);if(flat.matches&&i>=0&&i!==o.active&&e.target.matches(':focus-visible'))goTo(o,i,true)});
   /* zdjęcia stosu pobieramy zaraz po starcie strony, żeby przy szybkim przewijaniu nie było pustych miejsc */
   const zdj=()=>{if(flat.matches)stos.querySelectorAll('img').forEach(m=>{m.loading='eager';if(m.decode)m.decode().catch(()=>{})})};

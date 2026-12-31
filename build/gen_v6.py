@@ -7,6 +7,7 @@ from html import escape
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 os.chdir(os.path.join(HERE, ".."))
 from projekty import P, STATUS, LIVE
+from branze import BRANZE, LISTA, KROKI
 
 # Adres strony: po podpięciu domeny zmień tylko tę linijkę (canonical, og, sitemap, robots)
 SITE = "https://fabianadrianw.github.io/Adrian-Wojtasik/"
@@ -45,12 +46,10 @@ def head(title, desc, cur="", css=("indeks.css",), ld="", url=None, robots=""):
   <nav aria-label="Główna">{nav}</nav>
   <a class="top-tel" href="{TELH}">{TEL}</a>
   <a class="cta-s" href="#kontakt">Zapytaj o wycenę</a>
-  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
-<div class="menu" id="menu" hidden>
+<div class="menu" id="menu" hidden><div class="menu-s" role="dialog" aria-modal="true" aria-label="Menu"><i class="menu-u" aria-hidden="true"></i>
   <nav aria-label="Menu na telefonie">{big}</nav>
-  <div class="menu-b"><a class="btn" href="{TELH}">Zadzwoń: {TEL}</a><a class="more" href="{WA}" rel="noopener">WhatsApp {ARR}</a></div>
-</div>
+</div></div>
 <main id="main">'''
 
 CLIP = {"brama": ("Brama Oleśnicka", "brama-olesnicka"), "alan": ("Alan", "alan"), "eyelingo": ("Eyelingo", "eyelingo"),
@@ -120,7 +119,7 @@ def foot(js=()):
     pages = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     return f'''
 </main>
-<div class="dock" id="dock"><a class="btn ghost" href="{TELH}">Zadzwoń</a><a class="btn" href="#kontakt">Zapytaj o wycenę</a></div>
+<div class="dock" id="dock"><a class="btn ghost" href="{TELH}">Zadzwoń</a><button class="btn mb" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button><a class="btn" href="#kontakt">Wycena</a></div>
 <footer class="foot">
   <p class="sig">Twój partner technologiczny: od prostej wizytówki po zaawansowane systemy.</p>
   <nav class="fl" aria-label="Podstrony">{pages}</nav>
@@ -456,14 +455,23 @@ page("aplikacje", head("Aplikacje i programy dla firm | Adrian Wojtasik",
 # ---------------- automatyzacje: schematy ----------------
 def num(n, t): return f'<p class="num"><b>{n}</b> {t}</p>'
 TOOLS = ["Gmail", "Kalendarz Google", "Arkusze Google", "SMS", "Fakturownia", "inFakt", "Messenger", "WhatsApp", "formularze na stronie", "Make", "n8n"]
+def branza(k, b):
+    i, name, ico, zd, rows, (kan, msg) = b
+    li = "".join(f'<li><h4>{t}</h4><p class="br-d"><span>Dziś</span>{d}</p><p class="br-m"><span>Samo</span>{m}</p></li>' for t, d, m in rows)
+    return (f'<div class="br-p{" on" if k == 0 else ""}" id="branza-{i}" role="tabpanel" aria-labelledby="bt-{i}"><h3>{zd}</h3><ul class="br-l">{li}</ul>'
+            f'<div class="br-f"><p class="br-msg"><b>{kan} <em>przykład</em></b>{msg}</p><a class="btn" href="#kontakt" data-br="Prowadzę: {name}. Interesują mnie: {", ".join(r[0][0].lower() + r[0][1:] for r in rows)}.">Zapytaj o te trzy {ARR}</a></div></div>')
+BRANZE_HTML = ('''
+<section class="sec br lt" id="branze">
+  <div class="sec-h"><h2>Wybierz swoją branżę.</h2></div>
+  <div class="br-g"><div class="br-t" role="tablist" aria-label="Branże">''' + "".join(f'<button type="button" role="tab" id="bt-{b[0]}" aria-controls="branza-{b[0]}" aria-selected="{"true" if k == 0 else "false"}"><svg class="svg-i" viewBox="0 0 24 24" aria-hidden="true"><path d="{b[2]}"/></svg>{b[1]}</button>' for k, b in enumerate(BRANZE))
+ + '</div><div class="br-ps">' + "".join(branza(k, b) for k, b in enumerate(BRANZE)) + f'</div>'
+ + f'<div class="br-n"><button type="button" data-d="-1" aria-label="Poprzednia branża">{SVG_ARROW}</button><button type="button" data-d="1"><span>Następna: <b></b></span>{SVG_ARROW}</button></div></div>\n</section>')
 page("automatyzacje", head("Automatyzacje dla firm | Adrian Wojtasik",
-  "Automatyzacje, które robią powtarzalną pracę za Ciebie: rezerwacje, faktury, raporty i prośby o opinie.", cur="automatyzacje.html")
- + hero(["Po pracy", "masz wolne."], "Automatyzacje przepisują dane, wysyłają przypomnienia i faktury. Zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#rezerwacje", "Zobacz przykłady"), ("#kontakt", "Zapytaj o wycenę"), hero_scene("powrot", "Właściciel pracowni kończy dzień, a córka biegnie do niego z otwartymi ramionami", flow(["Zapytanie", "Arkusz", "E-mail"], ("E-mail · teraz", "Nowe zapytanie: strona dla restauracji, z rezerwacjami."))))
- + split("rezerwacje", "Rezerwacje same trafiają do kalendarza.", "Zapytanie ze strony staje się terminem, a klient dostaje przypomnienie dzień wcześniej.", num("1 SMS", "dzień przed wizytą, wysyła się sam"), flow(["Formularz", "Kalendarz", "SMS"], ("SMS · 18:00", "Przypominamy o wizycie jutro o 10:00.")))
- + split("faktury", "Zamówienie od razu z fakturą.", "Nic nie przepisujesz. Klient dostaje fakturę, zanim spakujesz paczkę.", num("0 min", "przepisywania danych do faktury"), flow(["Zamówienie", "Faktura", "E-mail"], ("E-mail · teraz", "Faktura FV/12/2026 w załączniku.")), True)
- + split("raport", "Raport, który pisze się sam.", "W piątek rano dostajesz podsumowanie tygodnia w jednej wiadomości.", num("1 wiadomość", "w piątek o 7:00, zamiast szukania po arkuszach"), flow(["Zamówienia", "Zestawienie", "Piątek 7:00"], ("Raport tygodnia", "23 zamówienia · 9 zapytań · 4 terminy")))
- + split("opinie", "Więcej opinii w Google.", "Dzień po wizycie klient dostaje krótką prośbę z bezpośrednim linkiem.", num("1 dotknięcie", "i klient jest w oknie opinii Google"), flow(["Wizyta", "Następny dzień", "Prośba o opinię"], ("SMS · wtorek", "Dziękujemy za wizytę! Zostaw opinię w Google.")), True)
- + sec("narzedzia", "Z czym łączę.", "Automatyzacja działa na Twoich kontach i w każdej chwili możesz ją wyłączyć.", '<ul class="chips-l">' + "".join(f"<li>{t}</li>" for t in TOOLS) + "</ul>", "lt")
+  "Automatyzacje dla restauracji, salonu, serwisu, sklepu, gabinetu, fotografa i biura. Zobacz, co robisz dziś ręcznie i co może robić się samo.", cur="automatyzacje.html")
+ + hero(["Po pracy", "masz wolne."], "Automatyzacje przepisują dane, wysyłają przypomnienia i faktury. Zaczynam od pytania: co robisz ręcznie więcej niż raz w tygodniu?", ("#branze", "Zobacz przykłady"), ("#kontakt", "Zapytaj o wycenę"), hero_scene("powrot", "Właściciel pracowni kończy dzień, a córka biegnie do niego z otwartymi ramionami", flow(["Zapytanie", "Arkusz", "E-mail"], ("E-mail · teraz", "Nowe zapytanie: strona dla restauracji, z rezerwacjami."))))
+ + BRANZE_HTML
+ + sec("lista", "Co jeszcze może robić się samo.", "Jeśli czegoś tu nie ma, opisz to własnymi słowami.", '<div class="al">' + "".join(f'<div><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul></div>' for t, l in LISTA) + '</div>', "lt al-s")
+ + sec("jak", "Zaczynamy od jednej rzeczy.", "", '<ol class="ak">' + "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in KROKI) + '</ol><p class="ak-t">Łączę między innymi:</p><ul class="chips-l">' + "".join(f"<li>{t}</li>" for t in TOOLS) + "</ul>", "lt ak-s")
  + CONTACT + foot())
 
 # ---------------- realizacje: jak na mogetopomoge.pl ----------------

@@ -31,6 +31,14 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Telefon: zwykłe przewijanie przeglądarki, bez przejmowania palca, `scroll-snap` i przypiętej sceny (próbowane 30.12.2026, na iPhonie blokowało przewijanie).
 - Treść jest widoczna od razu. Bez animacji pojawiania się na całej stronie.
 
+## Menu na dole telefonu i branże w Automatyzacjach (31.12.2026)
+
+- Pasek `.dock`: „Zadzwoń”, „Menu”, „Wycena”. Na pierwszym ekranie, przy kaflach i przy formularzu zostaje samo „Menu”, w Cenniku kółko obok rachunku. W górnym pasku na telefonie nie ma już menu.
+- Menu wysuwa się z dołu. Zamyka je przycisk, tło, przeciągnięcie w dół i Esc.
+- Przy kaflach „Pozwól sobie na” górny pasek znika, a jego miejsce zajmuje tytuł grupy.
+- Automatyzacje: 7 branż po 3 przykłady, treść w `build/branze.py`. Link do branży: `automatyzacje.html#branza-salon`. Przycisk „Zapytaj o te trzy” wpisuje branżę do formularza.
+- Wiadomości w przykładach są podpisane „przykład”. Nie piszemy o wdrożeniach u klientów, dopóki ich nie ma.
+
 ## Kafle „Pozwól sobie na” na telefonie (31.12.2026)
 
 - Pięć pozycji to kafle (`.stos`), które nakładają się przy przewijaniu. Robi to samo CSS `position:sticky`, więc przewija przeglądarka, bez przejmowania palca.
