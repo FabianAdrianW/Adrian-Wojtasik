@@ -31,6 +31,12 @@ Grafitowe tło (#141413), kremowa biel (#ECEAE4), jeden krój (Inter Tight). Jas
 - Telefon: zwykłe przewijanie przeglądarki, bez przejmowania palca, `scroll-snap` i przypiętej sceny (próbowane 30.12.2026, na iPhonie blokowało przewijanie).
 - Treść jest widoczna od razu. Bez animacji pojawiania się na całej stronie.
 
+## Kafle „Pozwól sobie na” na telefonie (31.12.2026)
+
+- Pięć pozycji to kafle (`.stos`), które nakładają się przy przewijaniu. Robi to samo CSS `position:sticky`, więc przewija przeglądarka, bez przejmowania palca.
+- Gdy kafel nie mieści się na ekranie (bardzo duża czcionka, telefon w poziomie), skrypt dodaje klasę `luz` i zostaje zwykła lista.
+- W tej sekcji dolny pasek się chowa. Zdjęcia kafli pobierają się zaraz po starcie strony.
+
 ## Kolor akcji i tytuły (30.12.2026)
 
 Biblia kolorów: `docs/KOLORY.md`.

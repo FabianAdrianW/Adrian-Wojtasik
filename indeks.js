@@ -25,9 +25,9 @@ const onS=()=>{bar.classList.toggle('scrolled',scrollY>30);
   if(on!==bar.classList.contains('lt')){bar.classList.toggle('lt',on);if(tm)tm.content=on?'#e9e4da':'#141413'}dockS();tk=false};
 /* pasek na telefonie: telefon i wycena pod kciukiem, znika przy kalkulatorze i przy formularzu */
 const dock=$('#dock'),kon=$('#kontakt'),cbar=$('#cbar');
-const oMnie=$('#o-mnie');
-const dockS=()=>{if(!dock)return;const k=kon?box(kon).t-scrollY<VH*.75:false,g=oMnie&&box(oMnie),om=g&&g.t-scrollY<VH*.7&&g.b-scrollY>VH*.3;
-  dock.classList.toggle('on',scrollY>VH*.55&&!k&&!(cbar&&cbar.classList.contains('on'))&&!om);
+const oMnie=$('#o-mnie'),stos=$('.stos');   /* stos kafli ma własny przycisk i potrzebuje całego ekranu, więc pasek na ten czas znika */
+const dockS=()=>{if(!dock)return;const k=kon?box(kon).t-scrollY<VH*.75:false,g=oMnie&&box(oMnie),om=g&&g.t-scrollY<VH*.7&&g.b-scrollY>VH*.3,s=stos&&flat.matches&&!stos.classList.contains('luz')&&box(stos),st=s&&s.t-scrollY<VH*.5&&s.b-scrollY>VH*.6;
+  dock.classList.toggle('on',scrollY>VH*.55&&!k&&!(cbar&&cbar.classList.contains('on'))&&!om&&!st);
   dock.classList.toggle('lt',lts.some(x=>over(x,VH-40)&&!(x===scena&&x.classList.contains('noc'))))};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 
@@ -81,7 +81,12 @@ const wheels=$$('.wheel').map(w=>{
   return o});
 const top=el=>box(el).t,len=o=>{const g=box(o.w);return g.b-g.t-VH};
 const stepPx=o=>len(o)/Math.max(1,o.n-1);
-function goTo(o,i,instant){if(flat.matches){const p=o.pvs[i],g=p.closest('.w-g'),h=g&&g.querySelector('.pv-g');scrollTo({top:Math.max(0,p.getBoundingClientRect().top+scrollY-barH-(h?h.offsetHeight:0)+8),behavior:instant||reduce?'instant':'smooth'});return}
+/* przyklejony kafel zgłasza miejsce, w którym stoi, a nie swoje w układzie: drogę do niego liczymy z wysokości kafli */
+const stosY=(g,i)=>{const c=[...g.querySelectorAll('.pv')],h=g.querySelector('.pv-g');let y=g.getBoundingClientRect().top+scrollY+h.offsetHeight;
+  for(let k=0;k<=i;k++)y+=parseFloat(getComputedStyle(c[k]).marginTop)+(k<i?c[k].offsetHeight:0);return y-parseFloat(getComputedStyle(c[i]).top)};
+function goTo(o,i,instant){if(flat.matches){const p=o.pvs[i],g=p.closest('.w-g'),h=g&&g.querySelector('.pv-g');
+  if(g&&g===stos&&!g.classList.contains('luz')){scrollTo({top:Math.max(0,stosY(g,o.pvs.filter(x=>g.contains(x)).indexOf(p))),behavior:instant||reduce?'instant':'smooth'});return}
+  scrollTo({top:Math.max(0,p.getBoundingClientRect().top+scrollY-barH-(h?h.offsetHeight:0)+8),behavior:instant||reduce?'instant':'smooth'});return}
   scrollTo({top:top(o.w)+i*stepPx(o),behavior:instant||reduce?'instant':'smooth'})}
 const stageH=()=>wheels.length?wheels[0].w.querySelector('.stage').offsetHeight:innerHeight;let SH=stageH();
 const gap=()=>innerWidth<=760?SH*.1:Math.min(Math.max(SH*.15,80),150);
@@ -128,7 +133,8 @@ function mode(){ios.forEach(x=>x.disconnect());ios=[];
       [...o.items,...o.pvs,...o.hds.map(h=>h.e)].forEach(e=>{e.removeAttribute('style');e.inert=false});
       const set=i=>{if(i===o.active)return;o.active=i;o.w.querySelectorAll('.dots i').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));o.w.dispatchEvent(new CustomEvent('pozycja',{detail:i}));clips(o)};
       o.active=-1;set(0);
-      const b=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(o.pvs.indexOf(e.target))}),{rootMargin:'-45% 0px -54% 0px'});
+      /* w stosie kilka kafli leży na tej samej linii: bieżący to ten na wierzchu, czyli ostatni */
+      const na=new Set();const b=new IntersectionObserver(es=>{es.forEach(e=>{const i=o.pvs.indexOf(e.target);if(e.isIntersecting)na.add(i);else na.delete(i)});if(na.size)set(Math.max(...na))},{rootMargin:'-45% 0px -54% 0px'});
       o.pvs.forEach(p=>b.observe(p));ios.push(b)}
     else{o.active=-1;o.v=0;o.fits=o.pvs.map(()=>1);fit(o);o.cur=o.to=aim(o);paint(o)}})}
 /* każdy panel ma własną skalę, policzoną z góry: w trakcie przewijania nic nie zmienia rozmiaru */
@@ -142,7 +148,13 @@ function clips(o){o.pvs.forEach((p,i)=>{const v=p.querySelector('video[data-clip
   if(i===o.active&&o.seen&&!reduce&&!save){if(!v.src){v.src=clipSrc(v.dataset.clip);v.addEventListener('playing',()=>v.classList.add('go'))}const r=v.play();if(r)r.catch(()=>{})}
   else if(v.src){v.pause();if(i!==o.active){v.classList.remove('go');try{v.currentTime=0}catch(e){}}}})}
 wheels.forEach(o=>{if(o.w.querySelector('video[data-clip]'))new IntersectionObserver(es=>{o.seen=es[0].isIntersecting;clips(o)},{rootMargin:'-20% 0px -20% 0px'}).observe(o.w)});
-let fitQ=0;const refit=()=>{if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;forget();SH=stageH();wheels.forEach(fit);onS();go1()})};
+/* stos działa tylko wtedy, gdy każdy kafel mieści się na ekranie (duża czcionka, telefon w poziomie): inaczej zwykła lista */
+const stosFit=()=>{if(!stos)return;stos.classList.remove('luz');if(flat.matches)stos.classList.toggle('luz',[...stos.querySelectorAll('.pv')].some(p=>p.offsetHeight+parseFloat(getComputedStyle(p).top)>VH+1))};
+if(stos){stos.addEventListener('focusin',e=>{const p=e.target.closest('.pv'),o=wheels[0],i=o.pvs.indexOf(p);if(flat.matches&&i>=0&&i!==o.active&&e.target.matches(':focus-visible'))goTo(o,i,true)});
+  /* zdjęcia stosu pobieramy zaraz po starcie strony, żeby przy szybkim przewijaniu nie było pustych miejsc */
+  const zdj=()=>{if(flat.matches)stos.querySelectorAll('img').forEach(m=>{m.loading='eager';if(m.decode)m.decode().catch(()=>{})})};
+  if(document.readyState==='complete')zdj();else addEventListener('load',zdj)}
+let fitQ=0;const refit=()=>{if(!fitQ)fitQ=requestAnimationFrame(()=>{fitQ=0;VH=vh();stosFit();forget();SH=stageH();wheels.forEach(fit);onS();go1()})};
 wheels.forEach(o=>{o.fits=o.pvs.map(()=>1);fit(o);if(window.ResizeObserver){const ro=new ResizeObserver(refit);o.pvs.forEach(p=>ro.observe(p))}});
 let rw=innerWidth;addEventListener('resize',()=>{if(flat.matches&&innerWidth===rw)return;rw=innerWidth;refit()});addEventListener('load',refit);if(document.fonts)document.fonts.ready.then(refit);
 if(window.ResizeObserver)new ResizeObserver(refit).observe(document.body);

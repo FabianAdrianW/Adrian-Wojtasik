@@ -796,3 +796,34 @@ html:not(.js) .pv{position:static;transform:none;pointer-events:auto;opacity:1;v
 @media (max-width:760px) and (max-height:660px){.hero-v .scena-h .gc{margin-top:0}}
 /* .pv-g::before nie może wychodzić na sekcję powyżej (ucinało dół pierwszego ekranu) */
 @media (max-width:760px){.wheel{overflow:clip}}
+
+/* Telefon, „Pozwól sobie na”: kafle nakładają się na siebie jak karty. Robi to samo position:sticky,
+   przewija wyłącznie przeglądarka. Odstęp jest nad kaflem (nie pod), bo dolny margines odklejałby wcześniejsze kafle przed ostatnim. */
+@media (max-width:760px){
+  .stos{--gora:6.4rem;--rabek:.55rem;padding-bottom:4.4rem}
+  .stos .pv,.js .stos .pv{position:sticky;top:calc(var(--gora) + var(--i,0)*var(--rabek));display:flex;flex-direction:column;box-sizing:border-box;
+    min-height:min(100svh - var(--gora) - 3.2rem,37rem);margin-top:24svh;padding:1rem 1rem 1.1rem;border-radius:22px;background:var(--card);
+    box-shadow:0 0 0 1px rgba(var(--fgr),.09),0 -14px 30px -18px rgba(var(--fgr),.32)}
+  .stos .pv:nth-of-type(1){margin-top:.4rem}
+  .stos .pv:nth-of-type(2){--i:1}.stos .pv:nth-of-type(3){--i:2}.stos .pv:nth-of-type(4){--i:3}.stos .pv:nth-of-type(5){--i:4}
+  .stos .pv-t{position:static;margin:0 0 .75rem;padding:0;background:none;font-size:clamp(1.6rem,7.4vw,2.1rem);line-height:1.1}
+  .stos .pv-img{flex:1 1 0;height:0;min-height:6.5rem;aspect-ratio:auto;margin-bottom:.9rem;border-radius:14px;background:rgba(var(--fgr),.08)}
+  .stos .pv-big{margin-bottom:.7rem}
+  .stos .ba div:first-child{padding:0;box-shadow:none}
+  .stos .ba div:last-child{padding:.8rem 1rem}
+  .stos .pv .more{margin-top:.9rem;justify-content:center}
+  .stos.luz .pv{position:static;min-height:0;margin-top:1rem}
+  .stos.luz .pv-img{flex:none;height:auto;aspect-ratio:8/5}
+}
+/* niższy telefon: podpisy „Dziś” i „Ze mną” w jednej linii z tekstem, dzięki temu kafel mieści się w całości, a zdjęcie zostaje większe */
+@media (max-width:760px) and (max-height:700px){
+  .stos{--rabek:.4rem}
+  .stos .pv,.js .stos .pv{padding:.85rem .9rem .9rem;min-height:calc(100svh - var(--gora) - 2.6rem)}
+  .stos .pv-t{margin-bottom:.55rem;font-size:1.6rem}
+  .stos .pv-img{min-height:5.6rem;margin-bottom:.7rem}
+  .stos .pv-big{margin-bottom:.45rem;font-size:1.0625rem;line-height:1.3}
+  .stos .ba{gap:.55rem}.stos .ba div{display:block;font-size:.9375rem;line-height:1.42}
+  .stos .ba :is(dt,dd){display:inline;font-size:inherit;line-height:inherit}.stos .ba dt::after{content:": "}
+  .stos .ba div:last-child{padding:.65rem .85rem}
+  .stos .pv .more{margin-top:.7rem}
+}

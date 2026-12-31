@@ -269,7 +269,7 @@ def wheel(items, cls="", titles=(), gaps=()):
     lis = "".join(li(i, t, h) for i, t, h, _ in items)
     # telefon: nagłówek i treść jedno pod drugim (.pv-g, .pv-t); na komputerze te nagłówki są ukryte
     box = lambda its: "".join(f'\n  <div class="pv" data-for="{i}"><h3 class="pv-t">{t}</h3>{c}</div>' for i, t, _, c in its)
-    pv = "".join(f'\n  <div class="w-g"><h2 class="pv-g" data-from="{a}" data-to="{b}">{t}</h2>{box(items[a:b + 1])}\n  </div>' for t, a, b in titles) or box(items)
+    pv = "".join(f'\n  <div class="w-g{" stos" if "f-wheel" in cls and a == 0 else ""}"><h2 class="pv-g" data-from="{a}" data-to="{b}">{t}</h2>{box(items[a:b + 1])}\n  </div>' for t, a, b in titles) or box(items)
     return f'''
 <section class="wheel {cls}" aria-label="{titles[0][0] if titles else "Spis treści"}" data-gaps="{",".join(map(str, gaps))}">
  <div class="stage">{hs}
